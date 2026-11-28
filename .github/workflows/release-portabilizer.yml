@@ -26,7 +26,7 @@ jobs:
       - name: Build
         shell: pwsh
         run: |
-          $add = @("--add-binary","7z.exe;.","--add-binary","7z.dll;.","--add-binary","innoextract.exe;.","--add-data","dx;dx")
+          $add = @("--add-binary","7z.exe;.","--add-binary","7z.dll;.","--add-binary","innoextract.exe;.","--add-binary","innounp.exe;.","--add-data","dx;dx")
           python -m PyInstaller --noconfirm --clean --onefile --windowed --name Portabilizer --icon "assets\portabilizer.ico" @add portabilizer_v8.py
       - name: Pack
         shell: pwsh
