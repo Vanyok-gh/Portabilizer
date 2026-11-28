@@ -512,6 +512,7 @@ class UnpackerForm : Form
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetClassName(IntPtr h, StringBuilder s, int n);
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
     [DllImport("user32.dll")] static extern bool PostMessage(IntPtr h, uint msg, IntPtr w, IntPtr l);
+    [DllImport("kernel32.dll")] static extern uint GetOEMCP();
 
     static string ClassOf(IntPtr h) { StringBuilder b = new StringBuilder(64); GetClassName(h, b, 64); return b.ToString(); }
     static string TextOf(IntPtr h) { StringBuilder b = new StringBuilder(2048); GetWindowText(h, b, 2048); return b.ToString(); }
@@ -645,6 +646,9 @@ class UnpackerForm : Form
             Console.WriteLine("Usage: Unpacker.exe <repackDir> <binDir> <outputDir> <passwordHex|-> <cfgName> <archive1> [archive2 ...]");
             return 3;
         }
+        // Stdout is a pipe here, not a real console: without this .NET prints non-ASCII
+        // dialog text as question marks. Use the OEM code page the reading side expects.
+        try { Console.OutputEncoding = Encoding.GetEncoding((int)GetOEMCP()); } catch { }
         A = args;
         Application.Run(new UnpackerForm { Width = 300, Height = 100, Text = "Unpacking..." });
         return exitCode;
