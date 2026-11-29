@@ -96,7 +96,7 @@ for xr, tst in ((3000, 2900), (2900, 3000)):          # размеры почт�
     asked = []
     best = P.find_main_exe(d, chooser=lambda o: asked.append(o) or None)
     check(best.relative_to(d).as_posix() == "bin/XR_3DA.exe" and not asked,
-          f"STALKER: главный bin/XR_3DA.exe без вопросов (размеры {xr}/{tst})")
+          f"игра на X-Ray: главный bin/XR_3DA.exe без вопросов (размеры {xr}/{tst})")
 
 # 9. Раскладка Atomic Heart (Unreal Engine, depot 668581): корневая заглушка + Shipping, CrashReportClient отсеян
 d = Path(tempfile.mkdtemp()) / "Atomic Heart" / "App"
