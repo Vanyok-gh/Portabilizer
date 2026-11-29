@@ -46,4 +46,9 @@ with tempfile.TemporaryDirectory() as t:
           "содержимое папки лежит в App")
     check((res / "Launch.bat").is_file(), "Launch.bat создан")
     check((game / "bin" / "engine.exe").is_file(), "исходная папка на месте")
+
+    # полный путь к exe в исходной папке понимается как путь внутри App
+    logs2 = []
+    ok2 = P.portabilize(str(game), str(t / "out2"), logs2.append, "auto", str(game / "bin" / "engine.exe"))
+    check(ok2 is True and not any("вне папки App" in x for x in logs2), f"полный путь исходника принят: {logs2}")
 print(f"OK: {n} проверок")

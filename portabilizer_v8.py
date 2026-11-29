@@ -3471,6 +3471,12 @@ def _portabilize_app_folder(src, target, manual_exe, log, job, info):
         log(f"Не удалось скопировать {src}: {e}")
         return False
     log(f"Скопировано файлов: {n}.")
+    m = (manual_exe or "").strip().strip('"')
+    if m:
+        try:   # полный путь к exe в исходной папке (его даёт диалог выбора файла) -> путь внутри App
+            manual_exe = str(Path(m).resolve().relative_to(Path(src).resolve()))
+        except (ValueError, OSError):
+            pass
     main = resolve_manual(app, manual_exe, log) or find_main_exe(app, log, info.get('chooser'))
     if not main:
         log("Главный exe не найден.")
