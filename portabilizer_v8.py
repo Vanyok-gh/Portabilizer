@@ -4365,7 +4365,14 @@ def gui(_hook=None, start_radical=False):
         ttk.Button(bar, text=tr("Добавить файлы"), command=add_files).pack(side="left", padx=2)
         ttk.Button(bar, text=tr("Убрать"), command=remove).pack(side="left", padx=2)
         ttk.Button(bar, text=tr("Готово"), command=ok).pack(side="right", padx=2)
-    ttk.Button(main_tab, text=tr("Несколько дисков..."), command=multi_dialog).grid(row=0, column=3, padx=4)
+    def pick_folder():
+        """Готовая папка программы или игры: выбирается как источник, а не открывается как файл."""
+        d = filedialog.askdirectory(title=tr("Выберите папку с программой или игрой"))
+        if d:
+            src.set(str(Path(d)))
+
+    ttk.Button(main_tab, text=tr("Выбрать папку..."), command=pick_folder).grid(row=0, column=3, padx=4)
+    ttk.Button(main_tab, text=tr("Несколько дисков..."), command=multi_dialog).grid(row=0, column=4, padx=4)
     row(1, tr("Куда:"), dst, lambda: dst.set(filedialog.askdirectory() or dst.get()))
     row(2, tr("Главный exe:"), mexe, lambda: mexe.set(filedialog.askopenfilename(
         filetypes=[(tr("Программы"), "*.exe"), (tr("Все"), "*.*")]) or mexe.get()))
