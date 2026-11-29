@@ -408,7 +408,7 @@ def extract_isdone(setup, out, log, run_fn, find_tool, run_last=lambda: "") -> b
 
 
 # Исходник распаковщика (x86, собирается csc.exe). Копия проверенного набора скриптов.
-UNPACKER_SOURCE = r'''// ISDone-based unpacker for Inno Setup repacks (xatab style), no admin rights needed.
+UNPACKER_SOURCE = r'''// ISDone-based unpacker for Inno Setup repacks, no admin rights needed.
 // Build:   x86 only (ISDone.dll is 32-bit), then set LARGEADDRESSAWARE (see 05_build_unpacker.ps1)
 // Usage:   Unpacker.exe <repackDir> <binDir> <outputDir> <passwordHex|-> <cfgName> <archive1> [archive2 ...]
 //   repackDir  folder with data*.bin

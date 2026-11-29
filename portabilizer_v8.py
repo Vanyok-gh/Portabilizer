@@ -2728,6 +2728,37 @@ def fix_fsgame_paths(app: Path, log) -> bool:
     return True
 
 
+def ensure_xray_renderer(app: Path, log) -> bool:
+    """Игра на X-Ray 1.6 (есть xrRender_R4.dll) при первом запуске берёт старый рендер DirectX 9, и на части
+    видеокарт (проверено на встроенной Intel UHD 630) он не компилирует шейдеры: "Can't compile shader",
+    затем "Your video card doesn't meet game requirements". Рендер DirectX 11 на том же ПК работает.
+    Если настроек игры (_appdata_\\user.ltx) ещё нет, создаётся файл с рендером DirectX 11. Уже существующий
+    user.ltx не трогается: это выбор пользователя или сборщика репака."""
+    try:
+        root = xray_root(app)
+        if root is None:
+            return False
+        bins = [root / "bin", root]
+        if not any(any(b.glob("xrRender_R4.dll")) for b in bins if b.is_dir()):
+            return False
+        fs = next((q for q in root.iterdir() if q.name.lower() == "fsgame.ltx" and q.is_file()), None)
+        if fs is None or "_appdata_" not in fs.read_bytes().decode("latin-1").lower():
+            return False
+        data = root / "_appdata_"
+        if data.is_dir() and any(q.name.lower() == "user.ltx" for q in data.iterdir()):
+            return False
+        data.mkdir(exist_ok=True)
+        (data / "user.ltx").write_bytes(b"renderer renderer_r4\r\n")
+    except OSError as e:
+        log(f"user.ltx с рендером DirectX 11 не создан: {e}")
+        return False
+    log("Игра на движке X-Ray с поддержкой DirectX 11: в _appdata_\\user.ltx выбран рендер renderer_r4 "
+        "(DirectX 11). Старый рендер DirectX 9 на части видеокарт не компилирует шейдеры, и игра закрывается "
+        "ошибкой про видеокарту. Если видеокарта не поддерживает DirectX 10/11, замените в этом файле "
+        "строку на renderer renderer_r1.")
+    return True
+
+
 # тихие ключи известных установщиков системных компонентов (порядок: более конкретные первыми)
 REDIST_SWITCHES = (("vc_redist", "/quiet /norestart"), ("vcredist", "/quiet /norestart"),
                    ("physx", "/s"), ("dxsetup", "/silent"), ("oalinst", "/silent"),
@@ -2875,6 +2906,8 @@ def finish(target: Path, app: Path, main: Path, log, info=None, direct_unreal=Tr
         notes.append("создан fsgame.ltx (путь сохранений: App\\_appdata_)")
     if fix_fsgame_paths(app, log):
         notes.append("fsgame.ltx: данные игры теперь в App\\_appdata_")
+    if ensure_xray_renderer(app, log):
+        notes.append("X-Ray: выбран рендер DirectX 11 (_appdata_\\user.ltx)")
     dotnet_check(main, target, log)
     sysinst = system_installers(app)
     if sysinst:
@@ -3769,7 +3802,7 @@ def portabilize(exe_path, out_root, log, mode="auto", manual_exe="", job=None, h
 
 # ------------------------------------------------------------------ проверка новой версии
 
-APP_VERSION = "11.2"
+APP_VERSION = "11.3"
 UPDATE_URL = "https://api.github.com/repos/Vanyok-gh/Portabilizer/releases"
 
 
