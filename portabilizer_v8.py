@@ -130,6 +130,7 @@ from pzp_msi import missing_source_files
 import pzp_disc
 import pzp_isc
 import pzp_isdone
+import pzp_pwfinder
 import pzp_multi
 import pzp_relic
 import pzp_sxs
@@ -3337,9 +3338,14 @@ def _portabilize(exe_path, out_root, log, mode, manual_exe, target_override, job
                     do_install = False
 
         if do_install:
-            plan = pzp_isdone.install_plan(kind == "inno", os.name == "nt",
-                                           pzp_isdone.has_external_archives(exe, bins),
-                                           pzp_isdone.find_repack_cfg(exe.parent) is not None)
+            has_external = pzp_isdone.has_external_archives(exe, bins)
+            has_cfg = pzp_isdone.find_repack_cfg(exe.parent) is not None
+            if kind == "inno" and os.name == "nt" and has_external and not has_cfg:
+                # архивы репака рядом, а настроек нет: ищем пароль в скрипте установщика и пишем archives.cfg
+                def run_pw(cmd, lg, ok_codes=(0,)):
+                    return run(cmd, lg, ok_codes=ok_codes, job=job)
+                has_cfg = pzp_pwfinder.autofind_cfg(exe, log, run_pw, find_tool) is not None
+            plan = pzp_isdone.install_plan(kind == "inno", os.name == "nt", has_external, has_cfg)
             installed = False
             if plan["isdone_first"]:
                 log("Рядом лежит archives.cfg: репак распаковывается движком ISDone, без установщика.")
