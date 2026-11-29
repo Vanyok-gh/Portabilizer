@@ -195,8 +195,9 @@ def patch_global(bin_dir, log) -> dict:
 
 
 def tune_cls_ini(text: str) -> str:
-    """Меньше памяти для srep и lolz (на 8 ГБ ОЗУ иначе раздувается файл подкачки и временные файлы)."""
-    text = re.sub(r"Memory=75%-512m", "Memory=50%", text)
+    """Меньше памяти для lolz (на 8 ГБ ОЗУ иначе раздувается файл подкачки и временные файлы).
+    Память srep не трогаем: при распаковке ей нужно не меньше, чем задано в репаке, иначе архив обрывается
+    с 'srep.inside: broken compressed data' (проверено на репаке с 3 архивами, 3.4 ГБ)."""
     text = re.sub(r"MaxThreadsUsage=\d+%", "MaxThreadsUsage=2", text)
     text = re.sub(r"MaxMemoryUsage=\d+%", "MaxMemoryUsage=1024m", text)
     text = text.replace("ldmfDeleteTmp=0", "ldmfDeleteTmp=1")
