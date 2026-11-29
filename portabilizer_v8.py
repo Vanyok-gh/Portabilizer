@@ -3436,7 +3436,48 @@ def _portabilize_multi(sources, out_root, log, mode, manual_exe, job, info):
             info["kind"] = "InstallShield"
             log(f"Диск InstallShield: {isx}. Читаю на месте, рабочая копия диска не нужна.")
             return _portabilize(isx, out_root, log, mode, manual_exe, target, job, info)
+    if len(srcs) == 1 and srcs[0].is_dir() and is_ready_app_folder(srcs[0]):
+        info["kind"] = tr("готовая папка приложения")
+        return _portabilize_app_folder(srcs[0], target, manual_exe, log, job, info)
     return _portabilize_disc_set(srcs, out_root, log, mode, manual_exe, target, job, info)
+
+
+def is_ready_app_folder(folder: Path) -> bool:
+    """Готовая папка программы или игры: внутри есть exe, но нет ни установщика, ни диска (msi, InstallShield).
+    Такую папку не нужно ни распаковывать, ни ставить: её копируют в App как есть."""
+    folder = Path(folder)
+    try:
+        if find_disc_msi(folder) or find_installer(folder):
+            return False
+        return any(p.suffix.lower() == ".exe" for p in folder.rglob("*") if p.is_file())
+    except OSError:
+        return False
+
+
+def _portabilize_app_folder(src, target, manual_exe, log, job, info):
+    """Готовая папка приложения (например, уже распакованная игра) -> App, дальше как у любого результата:
+    главный exe, библиотеки DirectX, Launch.bat."""
+    app = target / "App"
+    log(f"Готовая папка приложения: {src}. Установщика в ней нет, копирую в App.")
+    if job:
+        job.stage = "Копирование папки"
+        job.expected_total = dir_size(src)
+    stop = (lambda: job.cancelled) if job else None
+    try:
+        n = pzp_multi.copy_tree(Path(src), app, stop)
+    except InterruptedError:
+        raise JobCancelled()
+    except OSError as e:
+        log(f"Не удалось скопировать {src}: {e}")
+        return False
+    log(f"Скопировано файлов: {n}.")
+    main = resolve_manual(app, manual_exe, log) or find_main_exe(app, log, info.get('chooser'))
+    if not main:
+        log("Главный exe не найден.")
+        log_exe_candidates(app, log)
+        log("Укажите exe в поле 'Главный exe' (путь внутри папки, например bin\\game.exe) и запустите снова.")
+        return False
+    return finish(target, app, main, log, info, direct_unreal=not (manual_exe or "").strip())
 
 
 def _portabilize_disc_set(srcs, out_root, log, mode, manual_exe, target, job, info):
@@ -3472,8 +3513,8 @@ def _portabilize_disc_set(srcs, out_root, log, mode, manual_exe, target, job, in
                     break
         if msi is None:
             if len(srcs) == 1:
-                log("В папке нет установщика (msi, Inno, NSIS, WiX). Готовые папки приложений пока не поддерживаются: "
-                    "подайте установщик или архив.")
+                log("В папке нет установщика (msi, Inno, NSIS, WiX) и нет ни одного exe: собирать нечего. "
+                    "Подайте установщик, архив или папку с готовой программой.")
             else:
                 log("Установщик не найден ни на одном диске. Проверьте, что выбраны все диски игры.")
             return False

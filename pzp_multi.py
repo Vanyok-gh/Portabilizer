@@ -36,6 +36,22 @@ def link_tree(src: Path, dst: Path, should_stop=None) -> int:
     return n
 
 
+def copy_tree(src: Path, dst: Path, should_stop=None) -> int:
+    """Копирует дерево папок настоящими копиями файлов (не ссылками, как link_tree): игра пишет в свои
+    файлы, и правка копии не должна менять исходник. Возвращает число файлов."""
+    n = 0
+    dst.mkdir(parents=True, exist_ok=True)
+    for cur, dirs, files in os.walk(src):
+        if should_stop and should_stop():
+            raise InterruptedError()
+        rel = Path(cur).relative_to(src)
+        (dst / rel).mkdir(parents=True, exist_ok=True)
+        for f in files:
+            shutil.copy2(Path(cur) / f, dst / rel / f)
+            n += 1
+    return n
+
+
 def disc_root(folder: Path) -> Path:
     """Настоящий корень диска: заходим внутрь, пока в папке лежит только одна подпапка
     (архив, который собрали вместе с внешней папкой, и т.п.)."""
