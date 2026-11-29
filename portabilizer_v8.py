@@ -1665,6 +1665,12 @@ def find_installer(folder: Path):
     isx = find_installshield(folder)
     if isx:
         return isx
+    cands = installer_candidates(folder)
+    return cands[0] if cands else None
+
+
+def installer_candidates(folder: Path) -> list:
+    """Файлы, похожие на установщик (exe Inno/NSIS/WiX, msi, msix), лучший первым."""
     cands = []
     for p in folder.rglob("*"):
         try:
@@ -1686,10 +1692,8 @@ def find_installer(folder: Path):
             cands.append((not looks_like, len(parts), -p.stat().st_size, p))
         except OSError:
             continue
-    if not cands:
-        return None
     cands.sort(key=lambda c: c[:3])
-    return cands[0][3]
+    return [c[3] for c in cands]
 
 
 def find_disc_msi(folder: Path):
@@ -3447,8 +3451,14 @@ def is_ready_app_folder(folder: Path) -> bool:
     Такую папку не нужно ни распаковывать, ни ставить: её копируют в App как есть."""
     folder = Path(folder)
     try:
-        if find_disc_msi(folder) or find_installer(folder):
+        if find_disc_msi(folder) or find_installshield(folder):
             return False
+        for c in installer_candidates(folder):
+            # настоящий установщик: msi/msix, имя setup/install, либо Inno. Остальные exe, которые 7-Zip
+            # опознаёт как архив (у игры это Settings.exe, лаунчеры), установщиком не считаются
+            if c.suffix.lower() != ".exe" or any(w in c.name.lower() for w in ("setup", "install", "inst")) \
+                    or detect_type(c) == "inno":
+                return False
         return any(p.suffix.lower() == ".exe" for p in folder.rglob("*") if p.is_file())
     except OSError:
         return False

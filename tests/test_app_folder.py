@@ -25,6 +25,15 @@ with tempfile.TemporaryDirectory() as t:
     (inst / "setup.exe").write_bytes(b"MZ" + b"\0" * 100 + b"Inno Setup Setup Data" + b"\0" * 1000000)
     check(not P.is_ready_app_folder(inst), "папка с установщиком Inno идёт прежним путём")
 
+    # exe, который 7-Zip опознаёт как NSIS, но называется не по-установочному (лаунчер игры), папку не портит
+    launcher = t / "Launch"; (launcher / "bin").mkdir(parents=True)
+    (launcher / "bin" / "engine.exe").write_bytes(b"MZ" + b"\0" * 2000)
+    (launcher / "Settings.exe").write_bytes(b"Nullsoft" + b"\0" * (600 * 1024))
+    check(P.detect_type(launcher / "Settings.exe") == "nsis", "тестовый лаунчер опознан как nsis")
+    check(P.is_ready_app_folder(launcher), "Settings.exe (nsis по сигнатуре) не делает папку установщиком")
+    (launcher / "Setup.exe").write_bytes(b"Nullsoft" + b"\0" * (600 * 1024))
+    check(not P.is_ready_app_folder(launcher), "Setup.exe (nsis) делает папку установщиком")
+
     # копирование настоящее: правка копии не меняет исходник
     dst = t / "copy"
     cnt = pzp_multi.copy_tree(game, dst)
