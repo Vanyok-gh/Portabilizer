@@ -147,8 +147,9 @@ check(bool(msgs), "patch_global: пишет в лог")
 # --- cls.ini
 ini = "[srep]\nMemory=75%-512m\n[lolz]\nMaxThreadsUsage=100%\nMaxMemoryUsage=75%\nldmfDeleteTmp=0\n"
 t = D.tune_cls_ini(ini)
-check("Memory=50%" in t and "MaxThreadsUsage=2" in t and "MaxMemoryUsage=1024m" in t and "ldmfDeleteTmp=1" in t,
-      "cls.ini: память и потоки уменьшены")
+check("MaxThreadsUsage=2" in t and "MaxMemoryUsage=1024m" in t and "ldmfDeleteTmp=1" in t,
+      "cls.ini: память и потоки lolz уменьшены")
+check("Memory=75%-512m" in t, "cls.ini: память srep не уменьшается (иначе 'broken compressed data')")
 check(D.tune_cls_ini(t) == t, "cls.ini: повторная правка ничего не меняет")
 check(D.tune_cls_ini("[x]\na=1\n") == "[x]\na=1\n", "cls.ini: чужие строки не трогаются")
 
