@@ -113,7 +113,13 @@ def find_calls(d: bytes):
 def candidates_from_script(data: bytes) -> list:
     """Различные непустые пароли из скрипта, надёжные связки раньше эвристических."""
     calls, _ = find_calls(data)
-    calls.sort(key=lambda c: c["kind"] != "strict")
+    # records.inf - список архивов, а не архив: рядом с ним стоит имя файла движка, а не пароль
+    calls = [c for c in calls if not c["archive"].lower().endswith(".inf")]
+    counts = {}
+    for c in calls:
+        counts[c["password_hex"]] = counts.get(c["password_hex"], 0) + 1
+    # надёжные связки раньше эвристических, затем те пароли, что встречаются у большего числа архивов
+    calls.sort(key=lambda c: (c["kind"] != "strict", -counts[c["password_hex"]]))
     out, seen = [], set()
     for c in calls:
         h = c["password_hex"]
@@ -159,7 +165,6 @@ def find_passwords(setup, log, run_fn, find_tool) -> list:
                 if c["password_hex"] not in seen:
                     seen.add(c["password_hex"])
                     found.append(c)
-        found.sort(key=lambda c: c["kind"] != "strict")
         return found[:MAX_CANDIDATES]
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

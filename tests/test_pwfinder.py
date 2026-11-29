@@ -59,6 +59,20 @@ data = PAD + lit_u("{tmp}\\arc.ini") + lit_u("") + lit_u("{src}\\data.bin") + TA
 check(W.candidates_from_script(data) == [], "пустой пароль не считается найденным")
 check(W.candidates_from_script(b"MZ" + b"\x00" * 200) == [], "мусор вместо скрипта: ничего не найдено")
 
+# --- records.inf не архив: имя файла движка рядом с ним не пароль; пароль общий для нескольких архивов важнее
+pw = bytes.fromhex("03050304030517050334353837")
+data = (PAD + lit_a(b"arc.ini") + lit_a(b"CLS-srep.dll") + lit_a(b"{src}\\records.inf")
+        + lit_a(b"{tmp}\\arc.ini") + lit_a(pw) + lit_a(b"{src}\\data.bin")
+        + lit_a(b"{tmp}\\arc.ini") + lit_a(pw) + lit_a(b"{src}\\data1.bin") + TAIL)
+cs = W.candidates_from_script(data)
+check(len(cs) == 1 and cs[0]["password_hex"] == pw.hex().upper(),
+      "records.inf отброшен, найден пароль архивов data*.bin")
+data = (PAD + lit_a(b"{tmp}\\arc.ini") + lit_a(b"Once") + lit_a(b"{src}\\a.bin")
+        + lit_a(b"{tmp}\\arc.ini") + lit_a(b"Twice") + lit_a(b"{src}\\b.bin")
+        + lit_a(b"{tmp}\\arc.ini") + lit_a(b"Twice") + lit_a(b"{src}\\c.bin") + TAIL)
+check([c["password_text"] for c in W.candidates_from_script(data)] == ["Twice", "Once"],
+      "чаще встречающийся пароль идёт первым")
+
 # --- archives.cfg читается pzp_isdone
 txt = W.cfg_text("0A0B", ["data.bin", "data1.bin"])
 r = D.parse_repack_cfg(txt)
