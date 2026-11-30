@@ -1475,9 +1475,28 @@ def unreal_rank(p: Path) -> int:
     try:
         if any((p.parent / p.stem / "Binaries").glob("*/*-Shipping.exe")):
             return 2
+        if _unreal_dev_exes(p):
+            return 2
     except OSError:
         pass
-    return 1 if p.name.lower().endswith("-shipping.exe") else 0
+    if p.name.lower().endswith("-shipping.exe"):
+        return 1
+    try:   # сборка Development: Проект\Binaries\<платформа>\Проект.exe, рядом Проект\Content\Paks
+        if p.parent.parent.name.lower() == "binaries" and (p.parent.parent.parent / "Content" / "Paks").is_dir() \
+                and p.stem.lower() == p.parent.parent.parent.name.lower():
+            return 1
+    except OSError:
+        pass
+    return 0
+
+
+def _unreal_dev_exes(stub: Path):
+    """Exe игры в сборке Development (без -Shipping): Проект\\Binaries\\<платформа>\\Проект.exe при Проект\\Content\\Paks."""
+    proj = stub.parent / stub.stem
+    if not (proj / "Content" / "Paks").is_dir():
+        return []
+    return sorted((proj / "Binaries").glob("*/" + stub.stem + ".exe"),
+                  key=lambda p: (p.parent.name.lower() != "win64", str(p).lower()))
 
 
 def exe_reject_reason(p: Path, folder: Path, allow_console=False):
@@ -2100,9 +2119,39 @@ def unreal_shipping(stub: Path):
     try:
         found = sorted((stub.parent / stub.stem / "Binaries").glob("*/*-Shipping.exe"),
                        key=lambda p: (p.parent.name.lower() != "win64", str(p).lower()))
+        if not found:
+            found = _unreal_dev_exes(stub)   # сборка Development: имя exe без -Shipping
     except OSError:
         return None
     return found[0] if found else None
+
+
+def unreal_without_engine(app: Path):
+    """Имя папки проекта Unreal Engine, если рядом с ней нет папки Engine, иначе None.
+
+    Готовая сборка Unreal: в корне лежат Engine\\ и папка проекта X\\ (X\\Binaries\\Win64, X\\Content\\Paks).
+    Если выбрали только папку проекта, Engine в App не попадает, а игре нужны её библиотеки сразу при старте.
+    Папку проекта узнаём по Binaries\\<платформа>\\*.exe и Content\\Paks (сама App или её подпапка)."""
+    app = Path(app)
+    try:
+        if is_unreal_project(app):
+            return app.name      # сама App - папка проекта: Engine рядом с ней быть не может
+        if (app / "Engine" / "Binaries").is_dir():
+            return None
+        for c in sorted(app.iterdir()):
+            if c.is_dir() and c.name.lower() != "engine" and is_unreal_project(c):
+                return c.name
+    except OSError:
+        pass
+    return None
+
+
+def is_unreal_project(d: Path) -> bool:
+    """Папка проекта Unreal Engine: Binaries\\<платформа>\\*.exe и Content\\Paks."""
+    try:
+        return (Path(d) / "Content" / "Paks").is_dir() and any((Path(d) / "Binaries").glob("*/*.exe"))
+    except OSError:
+        return False
 
 
 def dx_missing(dest: Path, system_root=None) -> bool:
@@ -2908,6 +2957,11 @@ def finish(target: Path, app: Path, main: Path, log, info=None, direct_unreal=Tr
         notes.append("fsgame.ltx: данные игры теперь в App\\_appdata_")
     if ensure_xray_renderer(app, log):
         notes.append("X-Ray: выбран рендер DirectX 11 (_appdata_\\user.ltx)")
+    if unreal_without_engine(app):
+        log("ВНИМАНИЕ: это папка проекта игры на Unreal Engine, а папки Engine рядом нет. Без неё игра "
+            "закрывается сразу после запуска (в логе Saved\\Logs будет «Failed to load DLL ../../../Engine/...»). "
+            "Выберите источником корень сборки: папку, где рядом лежат Engine и папка проекта, или её архив.")
+        notes.append("Unreal: нет папки Engine, игра не запустится")
     dotnet_check(main, target, log)
     sysinst = system_installers(app)
     if sysinst:
@@ -3506,8 +3560,20 @@ def _portabilize_app_folder(src, target, manual_exe, log, job, info):
         job.stage = "Копирование папки"
         job.expected_total = dir_size(src)
     stop = (lambda: job.cancelled) if job else None
+    engine = Path(src).parent / "Engine"
+    unreal_engine = is_unreal_project(src) and (engine / "Binaries").is_dir()
     try:
-        n = pzp_multi.copy_tree(Path(src), app, stop)
+        if unreal_engine:
+            # папка проекта Unreal: Engine лежит рядом с ней (в родительской папке), игре нужны оба, и имя
+            # папки проекта должно остаться прежним, поэтому App\<Проект> + App\Engine
+            log(f"Папка проекта Unreal Engine: рядом найдена Engine ({engine}), беру её тоже. "
+                f"Структура в App: {Path(src).name}\\ и Engine\\.")
+            if job:
+                job.expected_total += dir_size(engine)
+            n = pzp_multi.copy_tree(Path(src), app / Path(src).name, stop)
+            n += pzp_multi.copy_tree(engine, app / "Engine", stop)
+        else:
+            n = pzp_multi.copy_tree(Path(src), app, stop)
     except InterruptedError:
         raise JobCancelled()
     except OSError as e:
@@ -3518,6 +3584,8 @@ def _portabilize_app_folder(src, target, manual_exe, log, job, info):
     if m:
         try:   # полный путь к exe в исходной папке (его даёт диалог выбора файла) -> путь внутри App
             manual_exe = str(Path(m).resolve().relative_to(Path(src).resolve()))
+            if unreal_engine:
+                manual_exe = str(Path(Path(src).name) / manual_exe)
         except (ValueError, OSError):
             pass
     main = resolve_manual(app, manual_exe, log) or find_main_exe(app, log, info.get('chooser'))
