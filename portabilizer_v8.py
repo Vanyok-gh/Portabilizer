@@ -2105,6 +2105,30 @@ def unreal_shipping(stub: Path):
     return found[0] if found else None
 
 
+def unreal_without_engine(app: Path):
+    """Имя папки проекта Unreal Engine, если рядом с ней нет папки Engine, иначе None.
+
+    Готовая сборка Unreal: в корне лежат Engine\\ и папка проекта X\\ (X\\Binaries\\Win64, X\\Content\\Paks).
+    Если выбрали только папку проекта, Engine в App не попадает, а игре нужны её библиотеки сразу при старте.
+    Папку проекта узнаём по Binaries\\<платформа>\\*.exe и Content\\Paks (сама App или её подпапка)."""
+    app = Path(app)
+
+    def is_project(d: Path) -> bool:
+        return (d / "Content" / "Paks").is_dir() and any((d / "Binaries").glob("*/*.exe"))
+
+    try:
+        if is_project(app):
+            return app.name      # сама App - папка проекта: Engine рядом с ней быть не может
+        if (app / "Engine" / "Binaries").is_dir():
+            return None
+        for c in sorted(app.iterdir()):
+            if c.is_dir() and c.name.lower() != "engine" and is_project(c):
+                return c.name
+    except OSError:
+        pass
+    return None
+
+
 def dx_missing(dest: Path, system_root=None) -> bool:
     """True, если xinput1_3.dll (DirectX June 2010) нет ни в системе, ни рядом с игрой."""
     root = system_root or os.environ.get("SystemRoot") or ""
@@ -2908,6 +2932,11 @@ def finish(target: Path, app: Path, main: Path, log, info=None, direct_unreal=Tr
         notes.append("fsgame.ltx: данные игры теперь в App\\_appdata_")
     if ensure_xray_renderer(app, log):
         notes.append("X-Ray: выбран рендер DirectX 11 (_appdata_\\user.ltx)")
+    if unreal_without_engine(app):
+        log("ВНИМАНИЕ: это папка проекта игры на Unreal Engine, а папки Engine рядом нет. Без неё игра "
+            "закрывается сразу после запуска (в логе Saved\\Logs будет «Failed to load DLL ../../../Engine/...»). "
+            "Выберите источником корень сборки: папку, где рядом лежат Engine и папка проекта, или её архив.")
+        notes.append("Unreal: нет папки Engine, игра не запустится")
     dotnet_check(main, target, log)
     sysinst = system_installers(app)
     if sysinst:
