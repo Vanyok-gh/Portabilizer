@@ -308,21 +308,44 @@ def exe_can_run(exe) -> bool:
     return True
 
 
+POWERSHELL_RUNNER = r'''
+public static class PzpRunner
+{
+    // ISDone (Delphi) требует много стека, а в главном потоке PowerShell его мало (Runtime error 202,
+    // код 0xC00000FD): поэтому Main распаковщика идёт в отдельном STA-потоке с большим стеком.
+    public static int Run(string[] a)
+    {
+        int code = 1;
+        System.Threading.Thread t = new System.Threading.Thread(delegate ()
+        {
+            System.Reflection.MethodInfo m = typeof(UnpackerForm).GetMethod("Main",
+                System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+            code = (int)m.Invoke(null, new object[] { a });
+        }, 64 * 1024 * 1024);
+        t.SetApartmentState(System.Threading.ApartmentState.STA);
+        t.Start();
+        t.Join();
+        return code;
+    }
+}
+'''
+
+
 def powershell_launcher_text(src: Path) -> str:
-    """Скрипт PowerShell: собирает исходник распаковщика в памяти и вызывает его Main(args).
-    Нового exe не создаётся, поэтому политика запрета запуска не срабатывает."""
+    """Скрипт PowerShell: собирает исходник распаковщика в памяти и вызывает его Main(args) в потоке
+    с большим стеком. Нового exe не создаётся, поэтому политика запрета запуска не срабатывает."""
     q = str(src).replace("'", "''")
-    return (
-        "# Запуск распаковщика без нового exe: C# собирается внутри 32-битного PowerShell\r\n"
-        "$ErrorActionPreference = 'Stop'\r\n"
-        f"$src = [IO.File]::ReadAllText('{q}')\r\n"
-        "$types = Add-Type -TypeDefinition $src -Language CSharp "
-        "-ReferencedAssemblies 'System.Windows.Forms','System.Drawing' -PassThru\r\n"
-        "$t = $types | Where-Object { $_.Name -eq 'UnpackerForm' } | Select-Object -First 1\r\n"
-        "$m = $t.GetMethod('Main', [Reflection.BindingFlags]'Public,NonPublic,Static')\r\n"
-        "$code = $m.Invoke($null, @(,[string[]]$args))\r\n"
-        "exit [int]$code\r\n"
-    )
+    lines = [
+        "# Запуск распаковщика без нового exe: C# собирается внутри 32-битного PowerShell",
+        "$ErrorActionPreference = 'Stop'",
+        f"$src = [IO.File]::ReadAllText('{q}')",
+        "$src += @'",
+        POWERSHELL_RUNNER.strip("\n"),
+        "'@",
+        "Add-Type -TypeDefinition $src -Language CSharp -ReferencedAssemblies 'System.Windows.Forms','System.Drawing'",
+        "exit [int][PzpRunner]::Run([string[]]$args)",
+    ]
+    return "\r\n".join(lines) + "\r\n"
 
 
 def unpacker_command(exe, work: Path, log):

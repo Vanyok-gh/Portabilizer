@@ -19,9 +19,11 @@ def check(cond, msg):
 
 # --- текст скрипта
 t = D.powershell_launcher_text(Path(r"C:\Users\x\ISDone_work\src\Unpacker.cs"))
-check("Add-Type" in t and "-PassThru" in t, "скрипт собирает код через Add-Type")
-check("'UnpackerForm'" in t and "GetMethod('Main'" in t, "скрипт вызывает Main класса UnpackerForm")
-check("exit [int]$code" in t, "код выхода Main передаётся наружу")
+check("Add-Type" in t, "скрипт собирает код через Add-Type")
+check("typeof(UnpackerForm).GetMethod(\"Main\"" in t, "раннер вызывает Main класса UnpackerForm")
+check("64 * 1024 * 1024" in t and "SetApartmentState" in t, "Main идёт в STA-потоке с большим стеком")
+check("exit [int][PzpRunner]::Run([string[]]$args)" in t, "код выхода Main передаётся наружу")
+check(t.count("@'") == 1 and "\r\n'@\r\n" in t, "here-string закрыт в начале строки")
 check("System.Windows.Forms" in t, "подключена System.Windows.Forms")
 check(r"ReadAllText('C:\Users\x\ISDone_work\src\Unpacker.cs')" in t, "путь к исходнику подставлен")
 t2 = D.powershell_launcher_text(Path(r"C:\Users\O'Neil\src\Unpacker.cs"))
