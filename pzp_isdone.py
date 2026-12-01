@@ -452,6 +452,10 @@ def extract_isdone(setup, out, log, run_fn, find_tool, run_last=lambda: "") -> b
             cmd = launch + [str(folder), str(bin_dir), str(out), password_hex, name] + archives
             t0 = time.monotonic()
             ok = run_fn(cmd, log)
+            if ok and dialog_texts(run_last()):
+                # ISDone показала окно ошибки (например, Runtime error 202), а код выхода при этом 0
+                log("ISDone показала окно ошибки: распаковка не считается удавшейся.")
+                ok = False
             took = time.monotonic() - t0
             kill_leftovers()
             if ok:
