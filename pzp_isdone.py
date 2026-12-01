@@ -288,6 +288,28 @@ def build_unpacker(work: Path, bin_dir: Path, log, run_fn):
     return str(exe)
 
 
+def exe_can_run(exe) -> bool:
+    """Запускается ли собранный exe. На школьных и рабочих компьютерах политика может запрещать запуск
+    любых свежесобранных или изменённых exe (WinError 5, «Отказано в доступе»), даже простейших.
+    Без аргументов распаковщик сразу печатает подсказку и завершается, так что проверка безопасна."""
+    try:
+        subprocess.run([str(exe)], capture_output=True, stdin=subprocess.DEVNULL, timeout=60)
+    except subprocess.TimeoutExpired:
+        return True
+    except OSError:
+        return False
+    return True
+
+
+BLOCKED_MESSAGE = (
+    "Windows не разрешает запуск собранного распаковщика (WinError 5, «Отказано в доступе»): на этом "
+    "компьютере политика запрещает запуск новых и изменённых программ. "
+    "Распаковка репака на ISDone здесь невозможна: ей нужны и свежесобранный распаковщик, и "
+    "компрессоры с правкой, которые такая политика тоже блокирует. Сделайте портативную папку на другом "
+    "компьютере, где такого запрета нет, и перенесите её сюда."
+)
+
+
 def dialog_texts(tail: str) -> list:
     """Тексты окон ошибок ISDone, которые распаковщик прочитал и закрыл (строки 'ISDone dialog [заголовок]: текст')."""
     return [ln.strip() for ln in tail.splitlines() if ln.strip().startswith("ISDone dialog")]
@@ -362,6 +384,9 @@ def extract_isdone(setup, out, log, run_fn, find_tool, run_last=lambda: "") -> b
         unpacker = build_unpacker(work, bin_dir, log, run_fn)
         if not unpacker:
             return False
+        if not exe_can_run(unpacker):
+            log(BLOCKED_MESSAGE)
+            return False
         cands = cfg_candidates(bin_dir, cfg["cfg_name"])
         if not cands:
             log("В установщике нет конфигурации архивов (arc.ini / arc,1.ini).")
@@ -373,6 +398,10 @@ def extract_isdone(setup, out, log, run_fn, find_tool, run_last=lambda: "") -> b
             cmd = [unpacker, str(folder), str(bin_dir), str(out), password_hex, name] + archives
             t0 = time.monotonic()
             ok = run_fn(cmd, log)
+            if ok and dialog_texts(run_last()):
+                # ISDone показала окно ошибки (например, Runtime error 202), а код выхода при этом 0
+                log("ISDone показала окно ошибки: распаковка не считается удавшейся.")
+                ok = False
             took = time.monotonic() - t0
             kill_leftovers()
             if ok:
