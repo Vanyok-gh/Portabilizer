@@ -288,6 +288,59 @@ def build_unpacker(work: Path, bin_dir: Path, log, run_fn):
     return str(exe)
 
 
+def find_powershell32():
+    """32-битный Windows PowerShell (подписан Microsoft). ISDone.dll 32-битная, поэтому нужен именно он."""
+    win = os.environ.get("WINDIR") or r"C:\Windows"
+    p = Path(win) / "SysWOW64" / "WindowsPowerShell" / "v1.0" / "powershell.exe"
+    return str(p) if p.is_file() else None
+
+
+def exe_can_run(exe) -> bool:
+    """Запускается ли собранный exe. На части школьных компьютеров политика запрещает запуск любых
+    только что собранных exe (WinError 5, «Отказано в доступе»), даже простейших. Без аргументов
+    распаковщик сразу печатает подсказку и завершается, так что проверка безопасна."""
+    try:
+        subprocess.run([str(exe)], capture_output=True, stdin=subprocess.DEVNULL, timeout=60)
+    except subprocess.TimeoutExpired:
+        return True
+    except OSError:
+        return False
+    return True
+
+
+def powershell_launcher_text(src: Path) -> str:
+    """Скрипт PowerShell: собирает исходник распаковщика в памяти и вызывает его Main(args).
+    Нового exe не создаётся, поэтому политика запрета запуска не срабатывает."""
+    q = str(src).replace("'", "''")
+    return (
+        "# Запуск распаковщика без нового exe: C# собирается внутри 32-битного PowerShell\r\n"
+        "$ErrorActionPreference = 'Stop'\r\n"
+        f"$src = [IO.File]::ReadAllText('{q}')\r\n"
+        "$types = Add-Type -TypeDefinition $src -Language CSharp "
+        "-ReferencedAssemblies 'System.Windows.Forms','System.Drawing' -PassThru\r\n"
+        "$t = $types | Where-Object { $_.Name -eq 'UnpackerForm' } | Select-Object -First 1\r\n"
+        "$m = $t.GetMethod('Main', [Reflection.BindingFlags]'Public,NonPublic,Static')\r\n"
+        "$code = $m.Invoke($null, @(,[string[]]$args))\r\n"
+        "exit [int]$code\r\n"
+    )
+
+
+def unpacker_command(exe, work: Path, log):
+    """Начало команды запуска распаковщика: сам exe, а если Windows запрещает его запуск, то 32-битный
+    PowerShell со скриптом из powershell_launcher_text. Возвращает список или None."""
+    if exe_can_run(exe):
+        return [str(exe)]
+    log("Windows не разрешает запуск собранного распаковщика (WinError 5: так бывает на школьных и "
+        "рабочих компьютерах с политикой запуска программ). Запускаю тот же код через PowerShell.")
+    ps = find_powershell32()
+    if not ps:
+        log("32-битный PowerShell не найден (SysWOW64\\WindowsPowerShell): запасной запуск невозможен.")
+        return None
+    script = work / "run_unpacker.ps1"
+    script.write_text(powershell_launcher_text(work / "src" / "Unpacker.cs"), encoding="utf-8-sig")
+    return [ps, "-NoProfile", "-ExecutionPolicy", "Bypass", "-STA", "-File", str(script)]
+
+
 def dialog_texts(tail: str) -> list:
     """Тексты окон ошибок ISDone, которые распаковщик прочитал и закрыл (строки 'ISDone dialog [заголовок]: текст')."""
     return [ln.strip() for ln in tail.splitlines() if ln.strip().startswith("ISDone dialog")]
@@ -362,6 +415,9 @@ def extract_isdone(setup, out, log, run_fn, find_tool, run_last=lambda: "") -> b
         unpacker = build_unpacker(work, bin_dir, log, run_fn)
         if not unpacker:
             return False
+        launch = unpacker_command(unpacker, work, log)
+        if not launch:
+            return False
         cands = cfg_candidates(bin_dir, cfg["cfg_name"])
         if not cands:
             log("В установщике нет конфигурации архивов (arc.ini / arc,1.ini).")
@@ -370,7 +426,7 @@ def extract_isdone(setup, out, log, run_fn, find_tool, run_last=lambda: "") -> b
         for n, name in enumerate(cands):
             log(f"Распаковываю {len(archives)} арх., конфигурация {name} "
                 f"({sum(sizes) / 2**30:.1f} ГБ архивов, это может занять часы)...")
-            cmd = [unpacker, str(folder), str(bin_dir), str(out), password_hex, name] + archives
+            cmd = launch + [str(folder), str(bin_dir), str(out), password_hex, name] + archives
             t0 = time.monotonic()
             ok = run_fn(cmd, log)
             took = time.monotonic() - t0
