@@ -2808,6 +2808,73 @@ def ensure_xray_renderer(app: Path, log) -> bool:
     return True
 
 
+# Управление по умолчанию в Чистом небе (X-Ray 1.5): строки user.ltx, которые игра сама записывает по кнопке
+# «По умолчанию» в настройках. Снято с настоящей игры; нужно, когда default_controls.ltx упакован в gamedata.db*.
+XRAY_CS_BINDS = (
+    "unbindall\r\n"
+    "bind left kLEFT\r\n"
+    "bind right kRIGHT\r\n"
+    "bind up kUP\r\n"
+    "bind down kDOWN\r\n"
+    "bind jump kSPACE\r\n"
+    "bind crouch kLCONTROL\r\n"
+    "bind accel kLSHIFT\r\n"
+    "bind sprint_toggle kX\r\n"
+    "bind forward kW\r\n"
+    "bind back kS\r\n"
+    "bind lstrafe kA\r\n"
+    "bind rstrafe kD\r\n"
+    "bind llookout kQ\r\n"
+    "bind rlookout kE\r\n"
+    "bind cam_zoom_in kADD\r\n"
+    "bind cam_zoom_out kSUBTRACT\r\n"
+    "bind torch kL\r\n"
+    "bind night_vision kN\r\n"
+    "bind show_detector kO\r\n"
+    "bind wpn_1 k1\r\n"
+    "bind wpn_2 k2\r\n"
+    "bind wpn_3 k3\r\n"
+    "bind wpn_4 k4\r\n"
+    "bind wpn_5 k5\r\n"
+    "bind wpn_6 k6\r\n"
+    "bind artefact k7\r\n"
+    "bind wpn_next kY\r\n"
+    "bind wpn_fire mouse1\r\n"
+    "bind wpn_zoom mouse2\r\n"
+    "bind wpn_reload kR\r\n"
+    "bind wpn_func kV\r\n"
+    "bind wpn_firemode_prev k9\r\n"
+    "bind wpn_firemode_next k0\r\n"
+    "bind pause kPAUSE\r\n"
+    "bind drop kG\r\n"
+    "bind use kF\r\n"
+    "bind scores kTAB\r\n"
+    "bind chat kCOMMA\r\n"
+    "bind chat_team kPERIOD\r\n"
+    "bind screenshot kF12\r\n"
+    "bind quit kESCAPE\r\n"
+    "bind console kGRAVE\r\n"
+    "bind inventory kI\r\n"
+    "bind buy_menu kB\r\n"
+    "bind skin_menu kO\r\n"
+    "bind team_menu kU\r\n"
+    "bind active_jobs kP\r\n"
+    "bind map kM\r\n"
+    "bind contacts kH\r\n"
+    "bind vote_begin kF5\r\n"
+    "bind vote kF6\r\n"
+    "bind vote_yes kF7\r\n"
+    "bind vote_no kF8\r\n"
+    "bind speech_menu_0 kC\r\n"
+    "bind speech_menu_1 kZ\r\n"
+    "bind use_bandage kRBRACKET\r\n"
+    "bind use_medkit kLBRACKET\r\n"
+    "bind quick_save kF5\r\n"
+    "bind quick_load kF9\r\n"
+    "bind alife_command kK\r\n"
+)
+
+
 def ensure_xray_controls(app: Path, log) -> bool:
     """Игры на X-Ray (Чистое небо и другие): управление записывается в _appdata_\\user.ltx только после нажатия
     «По умолчанию» в настройках. Без этого файла (или без строк bind в нём) клавиши ничего не делают, и игрок,
@@ -2829,14 +2896,17 @@ def ensure_xray_controls(app: Path, log) -> bool:
         src = next((q for q in sorted((root / "gamedata").rglob("*"), key=lambda x: len(x.parts))
                     if q.name.lower() == "default_controls.ltx" and q.is_file()), None) \
             if (root / "gamedata").is_dir() else None
-        if src is None:
-            log("В игре на X-Ray нет файла default_controls.ltx в папке gamedata (данные, вероятно, в gamedata.db*). "
-                "Если при первом запуске клавиши не работают, один раз откройте Настройки → Управление и нажмите "
-                "«По умолчанию».")
-            return False
-        binds = src.read_bytes()
+        binds = src.read_bytes() if src is not None else b""
         if not re.search(rb"(?im)^\s*bind\s", binds):
-            return False
+            bins = [root / "bin", root]
+            has = lambda dll: any(any(b.glob(dll)) for b in bins if b.is_dir())  # noqa: E731
+            if has("xrRender_R3.dll") and not has("xrRender_R4.dll"):  # Чистое небо
+                binds = XRAY_CS_BINDS.encode("ascii")
+            else:
+                log("В игре на X-Ray нет открытого файла default_controls.ltx (данные, вероятно, в gamedata.db*). "
+                    "Если при первом запуске клавиши не работают, один раз откройте Настройки → Управление "
+                    "и нажмите «По умолчанию».")
+                return False
         data.mkdir(exist_ok=True)
         body = old.rstrip(b"\r\n") + (b"\r\n" if old.strip() else b"") + binds.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
         if not body.endswith(b"\r\n"):
@@ -2845,7 +2915,7 @@ def ensure_xray_controls(app: Path, log) -> bool:
     except OSError as e:
         log(f"Управление по умолчанию в user.ltx не записано: {e}")
         return False
-    log("Игра на движке X-Ray: в _appdata_\\user.ltx записано управление по умолчанию из default_controls.ltx. "
+    log("Игра на движке X-Ray: в _appdata_\\user.ltx записано управление по умолчанию. "
         "Без него клавиши работали бы только после нажатия «По умолчанию» в настройках.")
     return True
 

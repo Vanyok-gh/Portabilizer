@@ -18,12 +18,14 @@ def check(cond, msg):
 BINDS = b"unbindall\nbind forward kW\nbind back kS\n"
 
 
-def game(controls=True, fsgame="$app_data_root$ = true| false| $fs_root$| _appdata_\\\r\n", user=None):
+def game(controls=True, dll=None, fsgame="$app_data_root$ = true| false| $fs_root$| _appdata_\\\r\n", user=None):
     app = Path(tempfile.mkdtemp()) / "App"
     (app / "bin").mkdir(parents=True)
     (app / "bin" / "xrEngine.exe").write_bytes(b"MZ")
     if fsgame is not None:
         (app / "fsgame.ltx").write_text(fsgame, encoding="ascii")
+    if dll:
+        (app / "bin" / dll).write_bytes(b"MZ")
     if controls:
         (app / "gamedata" / "config").mkdir(parents=True)
         (app / "gamedata" / "config" / "default_controls.ltx").write_bytes(BINDS)
@@ -59,6 +61,15 @@ check(not P.ensure_xray_controls(game(fsgame="$app_data_root$ = true| false| C:\
 e = Path(tempfile.mkdtemp()) / "App"
 e.mkdir()
 check(not P.ensure_xray_controls(e, logs.append), "не игра на X-Ray: ничего")
+
+cs = game(controls=False, dll="xrRender_R3.dll")
+check(P.ensure_xray_controls(cs, logs.append), "Чистое небо без открытого default_controls.ltx: шаблон записан")
+b = (cs / "_appdata_" / "user.ltx").read_bytes()
+check(b.startswith(b"unbindall\r\n") and b"bind forward kW\r\n" in b and b"bind wpn_fire mouse1\r\n" in b,
+      "в шаблоне есть unbindall, ходьба и стрельба")
+check(b"renderer" not in b and b"vid_mode" not in b and b"mm_net_srv_name" not in b, "чужих настроек в шаблоне нет")
+cop = game(controls=False, dll="xrRender_R4.dll")
+check(not P.ensure_xray_controls(cop, logs.append), "версия с R4 (Зов Припяти): шаблон не применяется")
 
 print("\nПровалов:", len(fails))
 sys.exit(1 if fails else 0)
