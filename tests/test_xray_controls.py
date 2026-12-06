@@ -62,14 +62,14 @@ e = Path(tempfile.mkdtemp()) / "App"
 e.mkdir()
 check(not P.ensure_xray_controls(e, logs.append), "не игра на X-Ray: ничего")
 
-cs = game(controls=False, dll="xrRender_R3.dll")
-check(P.ensure_xray_controls(cs, logs.append), "Чистое небо без открытого default_controls.ltx: шаблон записан")
-b = (cs / "_appdata_" / "user.ltx").read_bytes()
+old15 = game(controls=False, dll="xrRender_R3.dll")
+check(P.ensure_xray_controls(old15, logs.append), "X-Ray 1.5 без открытого default_controls.ltx: шаблон записан")
+b = (old15 / "_appdata_" / "user.ltx").read_bytes()
 check(b.startswith(b"unbindall\r\n") and b"bind forward kW\r\n" in b and b"bind wpn_fire mouse1\r\n" in b,
       "в шаблоне есть unbindall, ходьба и стрельба")
 check(b"renderer" not in b and b"vid_mode" not in b and b"mm_net_srv_name" not in b, "чужих настроек в шаблоне нет")
-cop = game(controls=False, dll="xrRender_R4.dll")
-check(not P.ensure_xray_controls(cop, logs.append), "версия с R4 (Зов Припяти): шаблон не применяется")
+r4 = game(controls=False, dll="xrRender_R4.dll")
+check(not P.ensure_xray_controls(r4, logs.append), "версия с R4 (X-Ray 1.6): шаблон не применяется")
 
 print("\nПровалов:", len(fails))
 sys.exit(1 if fails else 0)
