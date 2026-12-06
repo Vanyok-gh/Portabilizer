@@ -2808,6 +2808,48 @@ def ensure_xray_renderer(app: Path, log) -> bool:
     return True
 
 
+def ensure_xray_controls(app: Path, log) -> bool:
+    """Игры на X-Ray (Чистое небо и другие): управление записывается в _appdata_\\user.ltx только после нажатия
+    «По умолчанию» в настройках. Без этого файла (или без строк bind в нём) клавиши ничего не делают, и игрок,
+    нажавший сразу «Играть», выходит из игры только по Alt+F4. Если в данных игры лежит default_controls.ltx
+    (папка gamedata\\config), строки управления из него переносятся в user.ltx. Уже настроенное игроком
+    управление (в user.ltx есть строки bind) не трогается."""
+    try:
+        root = xray_root(app)
+        if root is None:
+            return False
+        fs = next((q for q in root.iterdir() if q.name.lower() == "fsgame.ltx" and q.is_file()), None)
+        if fs is None or "_appdata_" not in fs.read_bytes().decode("latin-1").lower():
+            return False
+        data = root / "_appdata_"
+        user = next((q for q in data.iterdir() if q.name.lower() == "user.ltx"), None) if data.is_dir() else None
+        old = user.read_bytes() if user else b""
+        if re.search(rb"(?im)^\s*bind\s", old):
+            return False
+        src = next((q for q in sorted((root / "gamedata").rglob("*"), key=lambda x: len(x.parts))
+                    if q.name.lower() == "default_controls.ltx" and q.is_file()), None) \
+            if (root / "gamedata").is_dir() else None
+        if src is None:
+            log("В игре на X-Ray нет файла default_controls.ltx в папке gamedata (данные, вероятно, в gamedata.db*). "
+                "Если при первом запуске клавиши не работают, один раз откройте Настройки → Управление и нажмите "
+                "«По умолчанию».")
+            return False
+        binds = src.read_bytes()
+        if not re.search(rb"(?im)^\s*bind\s", binds):
+            return False
+        data.mkdir(exist_ok=True)
+        body = old.rstrip(b"\r\n") + (b"\r\n" if old.strip() else b"") + binds.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+        if not body.endswith(b"\r\n"):
+            body += b"\r\n"
+        (data / "user.ltx").write_bytes(body)
+    except OSError as e:
+        log(f"Управление по умолчанию в user.ltx не записано: {e}")
+        return False
+    log("Игра на движке X-Ray: в _appdata_\\user.ltx записано управление по умолчанию из default_controls.ltx. "
+        "Без него клавиши работали бы только после нажатия «По умолчанию» в настройках.")
+    return True
+
+
 # тихие ключи известных установщиков системных компонентов (порядок: более конкретные первыми)
 REDIST_SWITCHES = (("vc_redist", "/quiet /norestart"), ("vcredist", "/quiet /norestart"),
                    ("physx", "/s"), ("dxsetup", "/silent"), ("oalinst", "/silent"),
@@ -2957,6 +2999,8 @@ def finish(target: Path, app: Path, main: Path, log, info=None, direct_unreal=Tr
         notes.append("fsgame.ltx: данные игры теперь в App\\_appdata_")
     if ensure_xray_renderer(app, log):
         notes.append("X-Ray: выбран рендер DirectX 11 (_appdata_\\user.ltx)")
+    if ensure_xray_controls(app, log):
+        notes.append("X-Ray: управление по умолчанию записано в _appdata_\\user.ltx")
     if unreal_without_engine(app):
         log("ВНИМАНИЕ: это папка проекта игры на Unreal Engine, а папки Engine рядом нет. Без неё игра "
             "закрывается сразу после запуска (в логе Saved\\Logs будет «Failed to load DLL ../../../Engine/...»). "
