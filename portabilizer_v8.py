@@ -2808,9 +2808,9 @@ def ensure_xray_renderer(app: Path, log) -> bool:
     return True
 
 
-# Управление по умолчанию в Чистом небе (X-Ray 1.5): строки user.ltx, которые игра сама записывает по кнопке
+# Управление по умолчанию в X-Ray 1.5: строки user.ltx, которые игра сама записывает по кнопке
 # «По умолчанию» в настройках. Снято с настоящей игры; нужно, когда default_controls.ltx упакован в gamedata.db*.
-XRAY_CS_BINDS = (
+XRAY_15_BINDS = (
     "unbindall\r\n"
     "bind left kLEFT\r\n"
     "bind right kRIGHT\r\n"
@@ -2876,7 +2876,7 @@ XRAY_CS_BINDS = (
 
 
 def ensure_xray_controls(app: Path, log) -> bool:
-    """Игры на X-Ray (Чистое небо и другие): управление записывается в _appdata_\\user.ltx только после нажатия
+    """Игры на X-Ray: управление записывается в _appdata_\\user.ltx только после нажатия
     «По умолчанию» в настройках. Без этого файла (или без строк bind в нём) клавиши ничего не делают, и игрок,
     нажавший сразу «Играть», выходит из игры только по Alt+F4. Если в данных игры лежит default_controls.ltx
     (папка gamedata\\config), строки управления из него переносятся в user.ltx. Уже настроенное игроком
@@ -2900,8 +2900,8 @@ def ensure_xray_controls(app: Path, log) -> bool:
         if not re.search(rb"(?im)^\s*bind\s", binds):
             bins = [root / "bin", root]
             has = lambda dll: any(any(b.glob(dll)) for b in bins if b.is_dir())  # noqa: E731
-            if has("xrRender_R3.dll") and not has("xrRender_R4.dll"):  # Чистое небо
-                binds = XRAY_CS_BINDS.encode("ascii")
+            if has("xrRender_R3.dll") and not has("xrRender_R4.dll"):  # X-Ray 1.5
+                binds = XRAY_15_BINDS.encode("ascii")
             else:
                 log("В игре на X-Ray нет открытого файла default_controls.ltx (данные, вероятно, в gamedata.db*). "
                     "Если при первом запуске клавиши не работают, один раз откройте Настройки → Управление "
