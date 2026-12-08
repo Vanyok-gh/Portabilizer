@@ -132,6 +132,7 @@ import pzp_isc
 import pzp_isdone
 import pzp_defender
 import pzp_gog
+import pzp_look
 import pzp_pwfinder
 import pzp_multi
 import pzp_relic
@@ -4047,7 +4048,7 @@ def portabilize(exe_path, out_root, log, mode="auto", manual_exe="", job=None, h
 
 # ------------------------------------------------------------------ проверка новой версии
 
-APP_VERSION = "11.8"
+APP_VERSION = "11.9"
 UPDATE_URL = "https://api.github.com/repos/Vanyok-gh/Portabilizer/releases"
 
 
@@ -4348,61 +4349,65 @@ def contrast(a: str, b: str) -> float:
 
 def make_theme_from_color(accent: str, kind: str = "dark", bg_tint=None, name="Мой цвет",
                           radical=False) -> dict:
-    """Полная палитра из одного выбранного цвета (и необязательного оттенка фона).
-    Цвета подгоняются так, чтобы текст везде читался (контраст не ниже 4,5:1)."""
+    """Полная палитра из одного выбранного цвета.
+
+    bg_tint задан: фон становится этого цвета, а светлая или тёмная тема выбирается по нему самому
+    (kind не важен). bg_tint=None: фон нейтральный серый, светлый или тёмный по kind.
+    Яркость подгоняется только настолько, чтобы текст читался."""
     import colorsys
     if not _is_hex(accent):
         raise ValueError("цвет должен быть вида #rrggbb")
     rgb = lambda h: tuple(int(h.lstrip("#")[i:i + 2], 16) / 255 for i in (0, 2, 4))   # noqa
     hexc = lambda r, g, b: "#%02x%02x%02x" % tuple(round(max(0, min(1, v)) * 255) for v in (r, g, b))  # noqa
-    ah, _al, asat = colorsys.rgb_to_hls(*rgb(accent))
-    th = colorsys.rgb_to_hls(*rgb(bg_tint if _is_hex(bg_tint) else accent))[0]
-    dark = kind == "dark"
-    sat = 0.22 if dark else 0.30
-    hls = lambda h, l, sa: hexc(*colorsys.hls_to_rgb(h, l, sa))                       # noqa
-    if dark:
-        bg, surface, surface2 = hls(th, 0.10, sat), hls(th, 0.14, sat), hls(th, 0.20, sat)
-        fg, border, sel_bg = hls(th, 0.93, 0.25), hls(th, 0.28, sat), hls(ah, 0.30, max(asat, .35))
-        sel_fg = "#ffffff"
-        ok, warn, danger = "#6fd08a", "#f0b45a", "#ff8088"
-    else:
-        bg, surface, surface2 = hls(th, 0.96, sat), "#ffffff", hls(th, 0.89, sat)
-        fg, border, sel_bg = hls(th, 0.11, 0.30), hls(th, 0.78, sat), hls(ah, 0.86, max(asat, .45))
-        sel_fg = hls(th, 0.11, 0.30)
-        ok, warn, danger = "#1a7f37", "#8a5a00", "#b3261e"
-    if dark:                                    # выделение: белый текст на нём должен читаться
-        sh, sl, ss = colorsys.rgb_to_hls(*rgb(sel_bg))
-        for _ in range(40):
-            if contrast("#ffffff", sel_bg) >= 4.6:
+    hls = lambda h, l, sa: hexc(*colorsys.hls_to_rgb(h, max(0.0, min(1.0, l)), sa))   # noqa
+
+    def readable(color, backs, need, up):
+        """Тот же цвет, но светлее (up) или темнее, пока не станет читаться на всех backs."""
+        h, l, sa = colorsys.rgb_to_hls(*rgb(color))
+        for _ in range(60):
+            if min(contrast(color, x) for x in backs) >= need:
                 break
-            sl = max(0.0, sl - 0.02)
-            sel_bg = hls(sh, sl, ss)
-    # акцент: подгоняем яркость, чтобы белый текст на нём читался
+            l = max(0.0, min(1.0, l + (0.02 if up else -0.02)))
+            color = hls(h, l, sa)
+        return color
+
+    if _is_hex(bg_tint):
+        th, tl, sat = colorsys.rgb_to_hls(*rgb(bg_tint))
+        dark = contrast("#ffffff", bg_tint) > contrast("#000000", bg_tint)
+        bg = readable(bg_tint, ["#ffffff" if dark else "#000000"], 8.0, up=not dark)
+        tl = colorsys.rgb_to_hls(*rgb(bg))[1]
+    else:
+        th, sat, dark = 0.0, 0.0, kind == "dark"
+        tl = 0.10 if dark else 0.96
+        bg = hls(th, tl, sat)
+    # поля и кнопки чуть отличаются от фона: в тёмной теме светлее, в светлой поля светлее, кнопки темнее
+    surface = hls(th, tl + 0.04, sat)
+    surface2 = hls(th, tl + 0.09 if dark else tl - 0.08, sat)
+    border = hls(th, tl + 0.18 if dark else tl - 0.20, sat)
+    backs = [bg, surface, surface2]
+    fg = readable(hls(th, 0.95 if dark else 0.08, min(sat, 0.30)), backs, 4.5, up=dark)
+    muted = readable(hls(th, 0.75 if dark else 0.25, min(sat, 0.20)), backs, 4.5, up=dark)
+    ok, warn, danger = (("#6fd08a", "#f0b45a", "#ff8088") if dark else ("#1a7f37", "#8a5a00", "#b3261e"))
+    ok, warn, danger = (readable(x, [bg, surface], 4.5, up=dark) for x in (ok, warn, danger))
+    dis = hls(th, 0.45, min(sat, 0.10))
+
+    # акцент: белый текст на нём должен читаться. Серый цвет остаётся серым, а не превращается в красный
     h, l, sa = colorsys.rgb_to_hls(*rgb(accent))
-    sa = max(sa, 0.45)
-    acc = hls(h, l, sa)
-    for _ in range(40):
-        if contrast("#ffffff", acc) >= 4.6:
-            break
-        l = max(0.0, l - 0.02)
-        acc = hls(h, l, sa)
-    hover = hls(h, max(0.0, l - 0.05), sa)
+    if sa >= 0.08:
+        sa = max(sa, 0.45)
+    acc = readable(hls(h, l, sa), ["#ffffff"], 4.6, up=False)
+    l = colorsys.rgb_to_hls(*rgb(acc))[1]
+    hover = hls(h, l - 0.05, sa)
     if contrast("#ffffff", hover) < 4.5:
         hover = acc
-    # второстепенный текст: двигаем яркость, пока не станет читаться на фоне и на полях
-    mh = th
-    ml = 0.70 if dark else 0.34
-    muted = hls(mh, ml, 0.12)
-    for _ in range(40):
-        if min(contrast(muted, bg), contrast(muted, surface), contrast(muted, surface2)) >= 4.5:
-            break
-        ml = min(1.0, ml + 0.02) if dark else max(0.0, ml - 0.02)
-        muted = hls(mh, ml, 0.12)
-    dis = hls(th, 0.45, 0.10)
-    t = dict(name=name, kind=kind, r=bool(radical), bg=bg, surface=surface, surface2=surface2, fg=fg,
-             muted=muted, border=border, accent=acc, accent_fg="#ffffff", hover=hover,
-             sel_bg=sel_bg, sel_fg=sel_fg, ok=ok, warn=warn, danger=danger, dis=dis)
-    return t
+    if dark:
+        sel_bg, sel_fg = readable(hls(h, 0.30, sa), ["#ffffff"], 4.6, up=False), "#ffffff"
+    else:
+        sel_bg = hls(h, 0.86, sa)
+        sel_fg = readable(hls(th, 0.11, min(sat, 0.30)), [sel_bg], 4.5, up=False)
+    return dict(name=name, kind="dark" if dark else "light", r=bool(radical), bg=bg, surface=surface,
+                surface2=surface2, fg=fg, muted=muted, border=border, accent=acc, accent_fg="#ffffff",
+                hover=hover, sel_bg=sel_bg, sel_fg=sel_fg, ok=ok, warn=warn, danger=danger, dis=dis)
 
 
 def ttk_style_spec(c: dict) -> list:
@@ -5622,6 +5627,52 @@ def gui(_hook=None, start_radical=False):
         set_lang_icon(t is None)
         lang_canvas.configure(bg=(t["bg"] if t else default_bg))
         draw_swatches(t)
+        apply_size()
+        show_background()
+
+    # --- размер, прозрачность, картинка фоном
+    base_fonts, bg_state = {}, {"img": None, "labels": []}
+    bg_file = app_dir() / "themes" / "background.png"
+
+    def apply_size():
+        pct = pzp_look.setting(settings, "ui_scale", pzp_look.SCALES, 100)
+        try:
+            from tkinter import font as tkfont
+            for name in pzp_look.FONTS:
+                f = tkfont.nametofont(name)
+                base = base_fonts.setdefault(name, int(f.cget("size")))
+                f.configure(size=round(base * pct / 100))
+            style.configure("Treeview", rowheight=round(20 * pct / 100))
+        except Exception:                                   # noqa: BLE001 - нет такого шрифта: размер прежний
+            pass
+
+    def apply_alpha():
+        pct = pzp_look.setting(settings, "ui_alpha", pzp_look.ALPHAS, 0)
+        try:
+            root.attributes("-alpha", 1 - pct / 100)
+        except Exception:                                   # noqa: BLE001
+            pass
+
+    def load_background():
+        bg_state["img"] = None
+        if bg_file.is_file():
+            try:
+                bg_state["img"] = tk.PhotoImage(file=str(bg_file))
+            except Exception:                               # noqa: BLE001 - повреждённый файл
+                pass
+
+    def show_background():
+        """Картинка лежит под элементами каждой вкладки: видна там, где их нет."""
+        for w in bg_state["labels"]:
+            w.destroy()
+        bg_state["labels"] = []
+        if bg_state["img"] is None:
+            return
+        for tab in (main_tab, hist_tab, diag_tab, ver_tab, iso_tab, look_tab, lang_tab):
+            w = tk.Label(tab, image=bg_state["img"], borderwidth=0)
+            w.place(x=0, y=0, relwidth=1, relheight=1)
+            w.lower()
+            bg_state["labels"].append(w)
 
     look_tab.grid_columnconfigure(1, weight=1)
     ttk.Label(look_tab, wraplength=820, text=(
@@ -5721,17 +5772,18 @@ def gui(_hook=None, start_radical=False):
         accent = res[1]
         tint = None
         if messagebox.askyesno(tr("Свой цвет"), tr("Подкрасить в этот цвет и фон окна?\n\nДа - фон "
-                               "получит лёгкий оттенок выбранного цвета.\nНет - фон останется "
+                               "станет выбранного цвета.\nНет - фон останется "
                                "нейтральным, цвет будет только у кнопок и акцентов."), parent=root):
             tint = accent
-        else:
-            tint = "#808080"
         kind = base["kind"]
         try:
             t = make_theme_from_color(accent, kind, bg_tint=tint, name=tr("Мой цвет"))
         except ValueError as e:
             messagebox.showwarning(tr("Свой цвет"), str(e), parent=root)
             return
+        use_my_theme(t)
+
+    def use_my_theme(t):
         d = app_dir() / "themes"
         try:
             d.mkdir(exist_ok=True)
@@ -5748,6 +5800,55 @@ def gui(_hook=None, start_radical=False):
         save_settings(settings)
         sync_look_vars()
         apply_theme()
+
+    def pick_picture():
+        path = filedialog.askopenfilename(parent=root, filetypes=[(tr("Картинки"), "*.png *.jpg *.jpeg *.bmp")])
+        if not path:
+            return
+        try:
+            pzp_look.save_png(Path(path), bg_file)
+            load_background()
+            if bg_state["img"] is None:
+                raise ValueError(tr("картинка не читается"))
+            main, accent = pzp_look.palette(pzp_look.sample(bg_state["img"]))
+        except Exception as e:                              # noqa: BLE001
+            messagebox.showwarning("Portabilizer", tr("Не удалось использовать картинку: {0}", e), parent=root)
+            return
+        use_my_theme(make_theme_from_color(accent, bg_tint=main, name=tr("Мой цвет")))
+
+    def drop_picture():
+        try:
+            bg_file.unlink()
+        except OSError:
+            pass
+        load_background()
+        show_background()
+
+    size_var, alpha_var = tk.StringVar(), tk.StringVar()
+    size_var.set(f"{pzp_look.setting(settings, 'ui_scale', pzp_look.SCALES, 100)} %")
+    alpha_var.set(f"{pzp_look.setting(settings, 'ui_alpha', pzp_look.ALPHAS, 0)} %")
+
+    def on_size_alpha(_e=None):
+        settings["ui_scale"] = int(size_var.get().split()[0])
+        settings["ui_alpha"] = int(alpha_var.get().split()[0])
+        save_settings(settings)
+        apply_size()
+        apply_alpha()
+
+    for i, (lab, var, values) in enumerate(((tr("Размер интерфейса:"), size_var, pzp_look.SCALES),
+                                            (tr("Прозрачность окна:"), alpha_var, pzp_look.ALPHAS)), start=8):
+        ttk.Label(look_tab, text=lab).grid(row=i, column=0, sticky="w", padx=12, pady=6)
+        cb = ttk.Combobox(look_tab, textvariable=var, state="readonly", width=10,
+                          values=[f"{v} %" for v in values])
+        cb.grid(row=i, column=1, sticky="w", padx=4)
+        cb.bind("<<ComboboxSelected>>", on_size_alpha)
+        combos.append(cb)
+    pic = ttk.Frame(look_tab)
+    pic.grid(row=10, column=0, columnspan=3, sticky="w", padx=12, pady=(10, 4))
+    ttk.Button(pic, text=tr("Выбрать картинку фоном..."), command=pick_picture).pack(side="left", padx=(0, 8))
+    ttk.Button(pic, text=tr("Убрать картинку"), command=drop_picture).pack(side="left")
+    load_background()
+    apply_alpha()
 
     bt = ttk.Frame(look_tab)
     bt.grid(row=6, column=0, columnspan=3, sticky="w", padx=12, pady=(14, 4))
