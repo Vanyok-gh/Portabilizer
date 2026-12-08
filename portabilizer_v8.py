@@ -130,6 +130,7 @@ from pzp_msi import missing_source_files
 import pzp_disc
 import pzp_isc
 import pzp_isdone
+import pzp_defender
 import pzp_pwfinder
 import pzp_multi
 import pzp_relic
@@ -3305,6 +3306,29 @@ def report_location(target: Path, app: Path, log):
         log("Папки с файлами пусты.")
 
 
+# ------------------------------------------------------------ проверка на вирусы
+
+def av_check(paths, log, job, info):
+    """Проверка Microsoft Defender. Без info["av_prompt"] (вызов из кода и тестов) ничего не делает."""
+    prompt = info.get("av_prompt")
+    if not prompt:
+        return
+    if job:
+        job.stage = "Проверка на вирусы"
+        job.progress = None
+    pzp_defender.check(paths, log, prompt, job)
+    if job and job.cancelled:
+        raise JobCancelled()
+
+
+def av_sources(exe: Path) -> list:
+    """Что проверить до начала работы: файл, остальные тома архива и .bin рядом с установщиком."""
+    files = [f for f in source_group(exe) if f.is_file()]
+    if exe.suffix.lower() == ".exe":
+        files += [b for b in sorted(exe.parent.glob("*.bin")) if b.is_file() and b not in files]
+    return files
+
+
 # ------------------------------------------------------------ основная логика
 
 def _portabilize(exe_path, out_root, log, mode, manual_exe, target_override, job, info):
@@ -3451,6 +3475,7 @@ def _portabilize(exe_path, out_root, log, mode, manual_exe, target_override, job
                     return False
                 info["chained"] = True
                 info["search_root"] = str(staging)
+                av_check([staging], log, job, info)      # до запуска вложенного установщика
                 ok = _portabilize(staging / rel, out_root, log, mode, manual_exe,
                                   target, job, info)
                 if ok:
@@ -3750,6 +3775,7 @@ def _portabilize_disc_set(srcs, out_root, log, mode, manual_exe, target, job, in
                 log("Установщик не найден ни на одном диске. Проверьте, что выбраны все диски игры.")
             return False
         log(f"Установщик: {msi.relative_to(staging)}")
+        av_check([staging], log, job, info)
         ok = _portabilize(msi, out_root, log, mode, manual_exe, target, job, info)
         keep = bool(ok)
         return ok
@@ -3885,7 +3911,8 @@ def apply_slim(target: Path, log, job=None, options=None, run_cmd=None):
 
 
 def portabilize(exe_path, out_root, log, mode="auto", manual_exe="", job=None, history=None,
-                chooser=None, radical=False, confirmed=False, dx_prompt=None, shortcut_prompt=None):
+                chooser=None, radical=False, confirmed=False, dx_prompt=None, shortcut_prompt=None,
+                av_prompt=None):
     """Главная функция: конвертация + учёт в истории + поддержка паузы/отмены через job.
 
     radical=True (режим R): после успешной сборки удаляет исходный файл и временные копии.
@@ -3928,7 +3955,8 @@ def portabilize(exe_path, out_root, log, mode="auto", manual_exe="", job=None, h
                           main_exe="", note="", radical=bool(radical))
     info = {"set_target": (lambda p: history.update(rec["id"], target=p)) if rec
             else (lambda p: None), "chooser": chooser, "radical": bool(radical),
-            "dx_prompt": dx_prompt, "shortcut_prompt": shortcut_prompt}
+            "dx_prompt": dx_prompt, "shortcut_prompt": shortcut_prompt,
+            "av_prompt": av_prompt}
     ok, status = False, "failed"
     try:
         if job:
@@ -3936,10 +3964,17 @@ def portabilize(exe_path, out_root, log, mode="auto", manual_exe="", job=None, h
                 raise JobCancelled()
             if mode != "launcher":
                 job.watch(Path(out_root).resolve())
+        if mode != "launcher":
+            av_check([Path(x) for x in multi] if multi else (av_sources(exe) if exe and exe.is_file() else []),
+                     log, job, info)
         if multi:
             ok = _portabilize_multi(multi, out_root, log, mode, manual_exe, job, info)
         else:
             ok = _portabilize(exe_path, out_root, log, mode, manual_exe, None, job, info)
+        # после распаковки, даже неудачной, и обязательно до удаления исходника в режиме R
+        if mode != "launcher" and info.get("target") and Path(info["target"]).is_dir() \
+                and not (job and job.cancelled):
+            av_check([Path(info["target"])], log, job, info)
         if job and job.cancelled:
             status = "canceled"
         else:
@@ -3963,6 +3998,10 @@ def portabilize(exe_path, out_root, log, mode="auto", manual_exe="", job=None, h
         if ok and mode == "launcher" and rec:
             history.update(rec["id"], target=str((Path(out_root).resolve()
                                                    / f"{clean_stem(exe)}_portable")))
+    except pzp_defender.ScanStop as e:
+        log(f"Остановлено проверкой на вирусы: {e}. Ничего из результата не запускайте.")
+        info.setdefault("notes", []).append(f"проверка на вирусы: {e}")
+        ok, status = False, "failed"
     except JobCancelled:
         if job and not job.cancelled:
             job.cancel()
@@ -3984,7 +4023,7 @@ def portabilize(exe_path, out_root, log, mode="auto", manual_exe="", job=None, h
 
 # ------------------------------------------------------------------ проверка новой версии
 
-APP_VERSION = "11.6"
+APP_VERSION = "11.7"
 UPDATE_URL = "https://api.github.com/repos/Vanyok-gh/Portabilizer/releases"
 
 
@@ -4709,6 +4748,50 @@ def gui(_hook=None, start_radical=False):
         text += tr("\n\nЕсли папку потом переместить, запустите Create_Shortcut.bat из неё: ярлык создастся заново.")
         return bool(ask_ui("askyesno", tr("Ярлык на рабочем столе"), text, icon="question"))
 
+    def av_ui(kind, res):
+        """Вызывается из рабочего потока."""
+        if kind == "failed":
+            return bool(ask_ui("askyesno", tr("Проверить не удалось"),
+                               tr("Microsoft Defender не смог проверить:\n{0}\n\nПричина: {1}\n\nЭто НЕ означает, что файл чистый. Продолжить без проверки?", res.target, res.reason),
+                               icon="warning", default="no"))
+        ev, out = threading.Event(), {"v": "stop"}
+
+        def show():
+            win = tk.Toplevel(root)
+            win.title(tr("Найдены угрозы"))
+            win.transient(root)
+
+            def pick(value):
+                if value == "continue" and not messagebox.askyesno(
+                        tr("Найдены угрозы"), tr("Точно продолжить? Файл с угрозой может навредить компьютеру."),
+                        icon="warning", default="no", parent=win):
+                    return
+                out["v"] = value
+                win.destroy()
+                ev.set()
+            files = "\n".join(str(f) for f in res.files[:10]) or str(res.target)
+            if len(res.files) > 10:
+                files += tr("\n  ... и ещё {0}", len(res.files) - 10)
+            ttk.Label(win, wraplength=560, justify="left",
+                      text=tr("Угрозы:\n{0}\n\nФайлы:\n{1}\n\n«Удалить» стирает эти файлы навсегда. Закрытие окна останавливает работу и ничего не трогает.", "\n".join(res.threats), files)).pack(padx=16, pady=(16, 8))
+            row_ = ttk.Frame(win)
+            row_.pack(pady=(4, 16))
+            first = ttk.Button(row_, text=tr("Удалить"), command=lambda: pick("delete"), default="active")
+            first.pack(side="left", padx=5)
+            ttk.Button(row_, text=tr("В карантин"), command=lambda: pick("quarantine")).pack(side="left", padx=5)
+            ttk.Button(row_, text=tr("Всё равно продолжить"), command=lambda: pick("continue")).pack(side="left", padx=5)
+            win.bind("<Return>", lambda e: pick("delete"))
+            win.protocol("WM_DELETE_WINDOW", lambda: pick("stop"))
+            first.focus_set()
+            try:
+                win.attributes("-topmost", True)
+                win.grab_set()
+            except Exception:                            # noqa: BLE001
+                pass
+        root.after(0, show)
+        ev.wait()
+        return out["v"]
+
     def set_buttons(st):
         on, off = ["!disabled"], ["disabled"]
         btn_start.state(off if st != "idle" else on)
@@ -4941,7 +5024,8 @@ def gui(_hook=None, start_radical=False):
                 state["t0"] = time.time()
                 ok = portabilize(src_p, dst_p, log, mode, mexe.get(), job=job, history=history,
                                  chooser=choose_exe_ui, radical=radical, confirmed=radical,
-                                 dx_prompt=dx_ui, shortcut_prompt=shortcut_ui)
+                                 dx_prompt=dx_ui, shortcut_prompt=shortcut_ui,
+                                 av_prompt=av_ui if os.name == "nt" else None)
             except Exception as e:  # noqa
                 log(f"Ошибка: {e}")
             finally:
@@ -5926,6 +6010,21 @@ def cli(argv):
                 print("Остановлено. Освободите место, выберите другой диск или добавьте --force.")
                 return 1
 
+    on_threat = opts.get("on-threat", "stop").lower()
+    if on_threat not in ("stop", "delete", "quarantine", "continue"):
+        print("--on-threat принимает: stop, delete, quarantine, continue")
+        return 1
+    if on_threat == "continue" and "yes" not in opts:
+        print("--on-threat=continue требует ещё и --yes. Ничего не сделано.")
+        return 1
+
+    def av_cli(kind, res):
+        if kind == "failed":
+            if "unscanned-ok" not in opts:
+                print("Чтобы работать без проверки, добавьте --unscanned-ok.")
+            return "unscanned-ok" in opts
+        return on_threat
+
     job = Job(auto_cancel_on_low_space=True, on_event=lambda kind, text: print(
         text + " Работа остановлена, чтобы не забить диск."))
 
@@ -5945,7 +6044,7 @@ def cli(argv):
         return 1
     ok = portabilize(pos[0], out, log, mode, opts.get("exe", ""), job=job, history=history,
                      radical=radical, confirmed=radical and "yes" in opts,
-                     dx_prompt=lambda text: dxo)
+                     dx_prompt=lambda text: dxo, av_prompt=av_cli if os.name == "nt" else None)
     return 0 if ok else 1
 
 
