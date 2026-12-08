@@ -131,6 +131,7 @@ import pzp_disc
 import pzp_isc
 import pzp_isdone
 import pzp_defender
+import pzp_gog
 import pzp_pwfinder
 import pzp_multi
 import pzp_relic
@@ -1391,6 +1392,23 @@ def silent_install(exe: Path, kind: str, app: Path, log, job=None) -> bool:
     if not ok:
         log("Установщик завершился с ошибкой. Проверьте, что .bin файлы лежат рядом с setup.exe.")
     return ok and any(app.iterdir())
+
+
+def gog_extract(exe: Path, app: Path, log, job=None) -> bool:
+    """Игра из .bin установщика GOG (тома RAR), без запуска установщика."""
+    inno = find_tool("innoextract.exe", "innoextract")
+    seven = find_tool("7z.exe", "7z", "7zz")          # 7za не умеет RAR
+    if not inno or not seven:
+        log("GOG: нужны innoextract и 7-Zip (7z.exe + 7z.dll).")
+        return False
+    if job:
+        job.stage = "Распаковка"
+
+    def run_gog(cmd, lg):
+        ok = run(cmd, lg, job=job, track_progress=True)
+        run_gog.last = run.last
+        return ok
+    return pzp_gog.extract(exe, app, log, run_gog, inno, seven)
 
 
 def isdone_extract(exe: Path, app: Path, log, job=None) -> bool:
@@ -3530,6 +3548,12 @@ def _portabilize(exe_path, out_root, log, mode, manual_exe, target_override, job
                 log("Не удалось распаковать. Возможно, установщик нестандартный "
                     "(тогда нужен виртуализатор вроде Cameyo / Turbo Studio).")
                 return False
+            gog = kind == "inno" and bool(pzp_gog.rar_parts(exe))
+            if gog:
+                log("Установщик GOG: игра лежит в .bin (тома RAR), распаковываю их без запуска установщика.")
+                if not gog_extract(exe, app, log, job):
+                    log("Распаковать .bin от GOG не удалось. Установщик не запускаю, чтобы не было запроса прав.")
+                    return False
             if kind == "installshield":
                 info.setdefault("notes", []).extend(ISC_NOTES)
             for c in info.pop("placed_cabs", []):      # чужие кабинеты нужны были только msiexec, в образ диска 1 не попадут
@@ -3545,7 +3569,7 @@ def _portabilize(exe_path, out_root, log, mode, manual_exe, target_override, job
                 log(f"Для дисковой игры главным выбран {main.name} (оригинальный Launcher.exe без прав администратора не запускается).")
             main = main or find_main_exe(app, log, info.get('chooser'))
 
-            if mode == "auto" and can_install:
+            if mode == "auto" and can_install and not gog:
                 got = dir_size(app)
                 if not main:
                     log("После распаковки главный exe не найден.")
@@ -4023,7 +4047,7 @@ def portabilize(exe_path, out_root, log, mode="auto", manual_exe="", job=None, h
 
 # ------------------------------------------------------------------ проверка новой версии
 
-APP_VERSION = "11.7"
+APP_VERSION = "11.8"
 UPDATE_URL = "https://api.github.com/repos/Vanyok-gh/Portabilizer/releases"
 
 
