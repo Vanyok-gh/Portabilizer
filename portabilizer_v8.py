@@ -4086,7 +4086,7 @@ def portabilize(exe_path, out_root, log, mode="auto", manual_exe="", job=None, h
 
 # ------------------------------------------------------------------ проверка новой версии
 
-APP_VERSION = "11.14"
+APP_VERSION = "11.15"
 UPDATE_URL = "https://api.github.com/repos/Vanyok-gh/Portabilizer/releases"
 
 
@@ -6277,7 +6277,7 @@ def qt_available() -> bool:
 
 def run_gui(start_radical=False, window=None):
     """Открывает окно: новое на Qt (по умолчанию, если есть PySide6) или старое на Tkinter.
-    Смена языка перезапускает старое окно, кнопки «Полный режим» / «Новое окно (Qt)» переключают окна."""
+    Смена языка перезапускает окно, кнопки «Полный режим» / «Новое окно (Qt)» / «Включить версию (R)» переключают окна."""
     RESTART["radical"] = start_radical
     want = window or ("classic" if start_radical else load_settings().get("window", "qt"))
     while True:
@@ -6288,9 +6288,13 @@ def run_gui(start_radical=False, window=None):
                 want = portabilizer_qt.main() or "done"
             except Exception:                              # noqa: BLE001 - Qt не поднялся, открываем старое окно
                 want = "classic"
-            if want != "classic":
-                break
-            continue
+            if want == "classic_r":
+                RESTART["radical"], want = True, "classic"
+            if want in ("qt", "classic"):
+                if want == "qt":
+                    init_language(load_settings())         # язык мог смениться
+                continue
+            break
         RESTART.update(flag=False, qt=False)
         gui(start_radical=RESTART["radical"])
         if RESTART["qt"]:

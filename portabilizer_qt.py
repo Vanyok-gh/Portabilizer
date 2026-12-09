@@ -1,8 +1,7 @@
-"""Новое окно Portabilizer на Qt (первый этап): вкладки «Конвертер» и «Оформление».
+"""Окно Portabilizer на Qt: все вкладки полной версии, кроме режима R и нескольких дисков.
 
-Портирование делает тот же portabilize(), что и в старом окне. История уже здесь; диагностика,
-версии, ISO, языки, несколько дисков, режим R пока только в старом окне.
-Запуск: Portabilizer-qt.bat. Нужен PySide6.
+Портирование делает тот же portabilize(), что и в старом окне. Режим R и «Несколько дисков» остаются в старом окне
+(кнопка «Полный режим»). Запуск из исходников: Portabilizer-qt.bat. Нужен PySide6.
 """
 import json
 import math
@@ -20,6 +19,7 @@ import portabilizer_v8 as P
 import pzp_look
 import pzp_qt_look as QL
 from pzp_qt_history import HistoryTab
+from pzp_qt_tabs import DiagTab, IsoTab, LangTab, VersionTab
 
 RUNS = (("Авто (без UAC, если exe просит админа)", "auto"), ("Всегда без UAC", "noadmin"),
         ("Всегда с UAC (как в оригинале)", "admin"))
@@ -62,6 +62,7 @@ class Window(QWidget):
         self.setWindowTitle(f"Portabilizer {P.APP_VERSION}")
         self.resize(900, 660)
         self.settings = P.load_settings()
+        P.init_language(self.settings)
         self.history = P.History()
         self.job = None
         self.phase = 0.0
@@ -70,13 +71,18 @@ class Window(QWidget):
 
         self.log = P.make_logger(self.bridge.line.emit)
         tabs = self.tabs = QTabWidget()
-        tabs.addTab(self.converter_tab(), "Конвертер")
+        tabs.addTab(self.converter_tab(), P.tr("Конвертер"))
         self.history_tab = HistoryTab(self)
         tabs.addTab(self.history_tab, P.tr("История"))
-        tabs.addTab(self.look_tab(), "Оформление")
+        self.diag_tab, self.version_tab = DiagTab(self), VersionTab(self)
+        tabs.addTab(self.diag_tab, P.tr("Диагностика"))
+        tabs.addTab(self.version_tab, P.tr("Версии"))
+        tabs.addTab(IsoTab(self), P.tr("Образ ISO"))
+        tabs.addTab(self.look_tab(), P.tr("Оформление"))
+        tabs.addTab(LangTab(self), P.tr("Язык"))
         self.switch = None
-        full = QPushButton("Полный режим")
-        full.setToolTip("Старое окно: диагностика, версии, образ ISO, язык, режим R")
+        full = QPushButton(P.tr("Полный режим"))
+        full.setToolTip(P.tr("Старое окно Tkinter: режим R, несколько дисков"))
         full.clicked.connect(self.to_classic)
         tabs.setCornerWidget(full)
         outer = QVBoxLayout(self)
@@ -84,6 +90,7 @@ class Window(QWidget):
         outer.addWidget(tabs)
         self.bridge.line.connect(self.log_box.appendPlainText)
         self.restyle()
+        QTimer.singleShot(2500, self.version_tab.check)
 
         for ms, slot in ((33, self.animate), (300, self.show_progress)):
             timer = QTimer(self)
@@ -525,6 +532,7 @@ class Window(QWidget):
 
 
 def main():
+    """Окно Qt. Возвращает, что открыть дальше: "qt" (после смены языка), "classic", "classic_r" или None."""
     app = QApplication(sys.argv)
     win = Window()
     win.show()

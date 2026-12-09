@@ -47,6 +47,14 @@ for name in ("PySide6", "PySide6.QtCore", "PySide6.QtGui", "PySide6.QtWidgets"):
 sys.modules["PySide6.QtCore"].Signal = Signal
 sys.modules["PySide6.QtCore"].QObject = Obj
 
+
+class Timer(Obj):
+    @staticmethod
+    def singleShot(ms, fn): pass
+
+
+sys.modules["PySide6.QtCore"].QTimer = Timer
+
 import portabilizer_v8 as P
 tmp = Path(tempfile.mkdtemp())
 P.app_dir = lambda: tmp
@@ -75,4 +83,23 @@ w.size_alpha("ui_alpha", w.alpha_box)
 check(P.load_settings()["ui_alpha"] == 30, "прозрачность окна")
 w.reload_themes()
 check("my_color" in w.themes and "qt_blue" in w.themes, "список тем обновился")
+import pzp_qt_tabs as T
+check(T.iso_defaults("C:/Games/Disc One") == ("DISC_ONE", "C:/Games/Disc One.iso"), "метка и файл образа по имени папки")
+check(len(T.iso_defaults("x" * 50)[0]) <= 32, "метка не длиннее 32")
+# язык: выбор сохраняет настройку и закрывает окно с переходом в Qt
+w.job = None
+closed = []
+w.close = lambda: closed.append(1)
+lang = next(c for c, _n in P.LANGS if c != P.get_lang())
+lt = T.LangTab(w)
+lt.choose(lang)
+check(P.load_settings()["language"] == lang and w.switch == "qt" and closed, "смена языка сохраняется, окно перезапускается")
+w.job = object(); closed.clear()
+lt.choose("ru" if lang != "ru" else "en")
+check(not closed, "во время задачи язык не меняется")
+w.job = None
+# версии: R открывает полное окно
+vt = w.version_tab
+vt.switch(True)
+check(w.switch == "classic_r", "версия R переключает на полное окно")
 print(f"qt окно: {ok[0]} проверок пройдено")
