@@ -4048,7 +4048,7 @@ def portabilize(exe_path, out_root, log, mode="auto", manual_exe="", job=None, h
 
 # ------------------------------------------------------------------ проверка новой версии
 
-APP_VERSION = "11.9"
+APP_VERSION = "11.10"
 UPDATE_URL = "https://api.github.com/repos/Vanyok-gh/Portabilizer/releases"
 
 
@@ -5661,18 +5661,50 @@ def gui(_hook=None, start_radical=False):
             except Exception:                               # noqa: BLE001 - повреждённый файл
                 pass
 
+    fit = {"size": None, "job": None, "n": 0}
+
     def show_background():
-        """Картинка лежит под элементами каждой вкладки: видна там, где их нет."""
+        """Картинка на всё окно, подогнанная по размеру. Каждая вкладка показывает свой кусок
+        той же картинки, поэтому она выглядит единой под всеми элементами."""
         for w in bg_state["labels"]:
             w.destroy()
-        bg_state["labels"] = []
-        if bg_state["img"] is None:
+        bg_state["labels"], bg_state["fit"], fit["size"] = [], None, None
+        if bg_state["img"] is not None:
+            refit()
+
+    def refit(_e=None):
+        if fit["job"]:
+            root.after_cancel(fit["job"])
+        fit["job"] = root.after(250, do_fit)
+
+    def do_fit():
+        fit["job"] = None
+        if bg_state["img"] is None or not bg_file.is_file():
             return
-        for tab in (main_tab, hist_tab, diag_tab, ver_tab, iso_tab, look_tab, lang_tab):
-            w = tk.Label(tab, image=bg_state["img"], borderwidth=0)
-            w.place(x=0, y=0, relwidth=1, relheight=1)
-            w.lower()
-            bg_state["labels"].append(w)
+        w, h = root.winfo_width(), root.winfo_height()
+        if w < 50 or h < 50 or fit["size"] == (w, h):
+            return
+        fit["n"] += 1
+        out = bg_file.with_name(f"background_fit{fit['n'] % 2}.png")
+        try:
+            pzp_look.cover_png(bg_file, out, w, h)
+            img = tk.PhotoImage(file=str(out))
+        except Exception:                                   # noqa: BLE001 - остаётся прежняя картинка
+            return
+        fit["size"], bg_state["fit"] = (w, h), img
+        if not bg_state["labels"]:
+            for tab in (main_tab, hist_tab, diag_tab, ver_tab, iso_tab, look_tab, lang_tab):
+                lab = tk.Label(tab, borderwidth=0)
+                lab.tab = tab
+                lab.lower()
+                bg_state["labels"].append(lab)
+        for lab in bg_state["labels"]:
+            lab.configure(image=img)
+            lab.place(x=root.winfo_rootx() - lab.tab.winfo_rootx(), y=root.winfo_rooty() - lab.tab.winfo_rooty())
+            lab.lower()
+
+    root.bind("<Configure>", lambda e: refit() if e.widget is root else None, add="+")
+    nb.bind("<<NotebookTabChanged>>", lambda e: root.after(50, lambda: bg_state["labels"] and fit.update(size=None) or refit()), add="+")
 
     look_tab.grid_columnconfigure(1, weight=1)
     ttk.Label(look_tab, wraplength=820, text=(
