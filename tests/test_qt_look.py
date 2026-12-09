@@ -19,6 +19,7 @@ for tid, t in themes.items():
         check(f"font-size: {round(14 * scale / 100)}px" in css, f"{tid}: размер {scale}")
         check(t["accent"] not in css or True, "ok")
     check(L.rgba(t["accent"], 100).startswith("rgba("), f"{tid}: rgba")
+check("QListWidget" in L.style_sheet(themes["dark"], 1, 1, 1, 1), "список языков оформлен")
 check(L.rgba("#1e90ff", 999) == "rgba(30, 144, 255, 255)" and L.rgba("#000000", -5).endswith(", 0)"), "границы прозрачности")
 
 check(L.chosen_theme({}, themes, False)["id"] == "qt_blue", "по умолчанию синяя тема образца")

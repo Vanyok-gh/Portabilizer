@@ -27,10 +27,12 @@ QPushButton {{ background: {rgba(t['accent'], button)}; color: {t['accent_fg']};
                border: 1px solid {rgba(t['border'], 200)}; border-radius: 8px; padding: 8px 16px; }}
 QPushButton:hover {{ background: {t['hover']}; }}
 QPushButton:disabled {{ color: {rgba(t['accent_fg'], 110)}; }}
-QLineEdit, QPlainTextEdit, QComboBox, QProgressBar, QTableWidget {{ background: {rgba(t['surface'], field)};
+QLineEdit, QPlainTextEdit, QComboBox, QProgressBar, QTableWidget, QListWidget {{ background: {rgba(t['surface'], field)};
                border: 1px solid {rgba(t['border'], 200)}; border-radius: 6px; padding: 5px; }}
 QComboBox QAbstractItemView {{ background: {t['surface']}; color: {t['fg']};
                selection-background-color: {t['sel_bg']}; selection-color: {t['sel_fg']}; }}
+QListWidget::item {{ padding: 6px; }}
+QListWidget::item:selected {{ background: {t['sel_bg']}; color: {t['sel_fg']}; }}
 QTableWidget {{ gridline-color: {rgba(t['border'], 120)}; selection-background-color: {t['sel_bg']};
                selection-color: {t['sel_fg']}; }}
 QHeaderView::section {{ background: {rgba(t['surface2'], tab)}; color: {t['fg']}; border: none; padding: 5px; }}
