@@ -93,6 +93,7 @@ Portabilizer делает из установщика готовую папку:
 с `Portabilizer.exe` в архиве лежат `Portabilizer.bat` и `Portabilizer (R).bat` - запасной способ запустить
 программу. Если exe заблокирован совсем (`Access is denied`), bat скажет об этом и сам откроет Portabilizer через
 Python, когда он установлен и рядом (или в папке `source`, `..\source`, на уровень выше) лежит `portabilizer_v8.py`.
+В архиве релиза папка `source` уже есть: исходники и всё нужное для запуска без exe (нужен Python с Tkinter).
 
 Если не открывается и `Portabilizer.exe` через bat (политика запрещает любые неподписанные exe), а на компьютере
 установлен Python с Tkinter, запустите `Portabilizer-py.bat`: он стартует `portabilizer_v8.py` напрямую, без exe.

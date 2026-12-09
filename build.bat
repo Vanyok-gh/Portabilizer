@@ -70,7 +70,7 @@ if exist "dx\*.cab" set ADD=%ADD% --add-data "dx;dx"
 if not exist "dx\*.cab" echo ВНИМАНИЕ: папка dx с cab-файлами не найдена: DirectX-библиотеки не будут вшиты. Положите dx рядом с build.bat (или потом рядом с Portabilizer.exe).
 if not exist "7z.exe" if not exist "tools\7z.exe" echo ВНИМАНИЕ: 7z.exe не найден. Без него Portabilizer не распакует архивы. Положите 7z.exe и 7z.dll рядом с build.bat и соберите заново.
 echo [2/3] Собираю exe, это займёт минуту-две...
-python -m PyInstaller --noconfirm --clean --onefile --windowed --name Portabilizer --hidden-import portabilizer_qt --hidden-import pzp_qt_history --exclude-module PySide6.QtWebEngineCore --exclude-module PySide6.QtQml --exclude-module PySide6.QtQuick --exclude-module PySide6.Qt3DCore --exclude-module PySide6.QtMultimedia --icon "assets\portabilizer.ico" %ADD% portabilizer_v8.py
+python -m PyInstaller --noconfirm --clean --onefile --windowed --name Portabilizer --hidden-import portabilizer_qt --hidden-import pzp_qt_history --hidden-import pzp_qt_look --hidden-import pzp_qt_tabs --exclude-module PySide6.QtWebEngineCore --exclude-module PySide6.QtQml --exclude-module PySide6.QtQuick --exclude-module PySide6.Qt3DCore --exclude-module PySide6.QtMultimedia --icon "assets\portabilizer.ico" %ADD% portabilizer_v8.py
 if errorlevel 1 goto fail
 echo [3/3] Готовлю ярлык Portabilizer (R) и запасной запуск через bat...
 copy /Y "assets\portabilizer_R.ico" "dist\portabilizer_R.ico" >nul
