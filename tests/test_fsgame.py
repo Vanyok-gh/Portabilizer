@@ -68,6 +68,33 @@ check(wd([], ["gamedata"], "bin/other.exe") == Path("bin"), "рабочая па
 check(wd([], []) == Path("bin"), "рабочая папка: нет данных X-Ray - папка exe")
 check(wd([], ["data"], "bin/game.exe") == Path("."), "рабочая папка: прежнее правило с data работает")
 
+# папка данных игры из fsgame.ltx должна существовать (Чистое небо: assertion path_exist($app_data_root$))
+def ad(text, exe="bin/xrEngine.exe", files=("gamedata.db0",)):
+    app = Path(tempfile.mkdtemp()) / "App" / "game"
+    (app / "bin").mkdir(parents=True)
+    (app / exe).write_bytes(b"MZ")
+    for n in files:
+        (app / n).write_bytes(b"x")
+    (app / "fsgame.ltx").write_bytes(text.encode("latin-1"))
+    return app.parent, app
+
+
+lg = []
+top, g = ad("$app_data_root$ = false| false| $fs_root$| _appdata_\\\r\n")
+check(P.ensure_appdata_dir(top, lg.append) == g / "_appdata_" and (g / "_appdata_").is_dir(), "папка данных создана")
+check(P.ensure_appdata_dir(top, lg.append) is None, "уже есть: ничего не делаем")
+top, g = ad("$app_data_root$ = true| false| $fs_root$| Data\\_appdata_\\\r\n")
+check(P.ensure_appdata_dir(top, lg.append) == g / "Data" / "_appdata_" and (g / "Data" / "_appdata_").is_dir(), "вложенный путь")
+top, g = ad(";$app_data_root$ = true| false| $fs_root$| old\\\r\n$app_data_root$ = true| false| $fs_root$| new\\\r\n")
+check(P.ensure_appdata_dir(top, lg.append) == g / "new" and not (g / "old").exists(), "закомментированная строка пропускается")
+top, g = ad("$app_data_root$ = true| false| $fs_root$| ..\\..\\evil\\\r\n")
+check(P.ensure_appdata_dir(top, lg.append) is None, "выход за пределы игры: не создаём")
+top, g = ad("$app_data_root$ = true| false| C:\\Users\\X\\Docs\\\r\n")
+check(P.ensure_appdata_dir(top, lg.append) is None, "чужой абсолютный путь: не трогаем")
+top, g = ad("$game_data$ = false| true| $fs_root$| gamedata\\\r\n")
+check(P.ensure_appdata_dir(top, lg.append) is None, "нет строки $app_data_root$: ничего")
+check(P.ensure_appdata_dir(Path(tempfile.mkdtemp()), lg.append) is None, "нет игры X-Ray: ничего")
+
 # абсолютный путь данных игры из установщика
 ABS = (";abbreviation = recurs|notif|root|add\r\n"
        "$game_data$ = false| true| $fs_root$| gamedata\r\n"

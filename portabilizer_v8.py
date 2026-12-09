@@ -2797,6 +2797,42 @@ def fix_fsgame_paths(app: Path, log) -> bool:
     return True
 
 
+_APPDATA_FULL = re.compile(r"^\s*\$app_data_root\$\s*=\s*([^|\r\n]*)\|\s*([^|\r\n]*)\|\s*([^|\r\n]*)(?:\|\s*([^\r\n]*))?")
+
+
+def ensure_appdata_dir(app: Path, log):
+    """X-Ray (Чистое небо и другие) падает на старте с "assertion failed ... path_exist($app_data_root$)",
+    если папки данных игры из fsgame.ltx (сохранения, логи, user.ltx) нет: движок сам её не создаёт.
+    Установщик делает её при установке, а из архива или распаковки без установщика она не приходит.
+    Читает $app_data_root$ в fsgame.ltx и создаёт эту папку, если путь внутри игры ($fs_root$). Возвращает путь или None."""
+    try:
+        root = xray_root(app)
+        if root is None:
+            return None
+        f = next((q for q in root.iterdir() if q.name.lower() == "fsgame.ltx" and q.is_file()), None)
+        if f is None:
+            return None
+        for line in f.read_bytes().decode("latin-1").splitlines():
+            if line.lstrip().startswith(";"):
+                continue
+            m = _APPDATA_FULL.match(line)
+            if not m:
+                continue
+            base, add = m.group(3).strip(), (m.group(4) or "").strip().strip("\\/")
+            if base.lower() != "$fs_root$" or not add or ".." in add.replace("\\", "/").split("/") or _ABS_PATH.match(add):
+                return None
+            path = root.joinpath(*[x for x in add.replace("\\", "/").split("/") if x])
+            if path.exists():
+                return None
+            path.mkdir(parents=True, exist_ok=True)
+            log(f"Папка данных игры из fsgame.ltx не существовала, создана: {path.relative_to(app)}. Без неё "
+                "движок X-Ray закрывается ошибкой path_exist($app_data_root$).")
+            return path
+    except OSError as e:
+        log(f"Папка данных игры не создана: {e}")
+    return None
+
+
 def ensure_xray_renderer(app: Path, log) -> bool:
     """Игра на X-Ray 1.6 (есть xrRender_R4.dll) при первом запуске берёт старый рендер DirectX 9, и на части
     видеокарт (проверено на встроенной Intel UHD 630) он не компилирует шейдеры: "Can't compile shader",
@@ -3087,6 +3123,8 @@ def finish(target: Path, app: Path, main: Path, log, info=None, direct_unreal=Tr
         notes.append("создан fsgame.ltx (путь сохранений: App\\_appdata_)")
     if fix_fsgame_paths(app, log):
         notes.append("fsgame.ltx: данные игры теперь в App\\_appdata_")
+    if ensure_appdata_dir(app, log):
+        notes.append("X-Ray: создана папка данных игры из fsgame.ltx")
     if ensure_xray_renderer(app, log):
         notes.append("X-Ray: выбран рендер DirectX 11 (_appdata_\\user.ltx)")
     if ensure_xray_controls(app, log):
@@ -4048,7 +4086,7 @@ def portabilize(exe_path, out_root, log, mode="auto", manual_exe="", job=None, h
 
 # ------------------------------------------------------------------ проверка новой версии
 
-APP_VERSION = "11.13"
+APP_VERSION = "11.14"
 UPDATE_URL = "https://api.github.com/repos/Vanyok-gh/Portabilizer/releases"
 
 
