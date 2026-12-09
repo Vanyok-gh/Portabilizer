@@ -4,41 +4,31 @@
 версии, ISO, языки, несколько дисков, режим R пока только в старом окне.
 Запуск: Portabilizer-qt.bat. Нужен PySide6.
 """
+import json
 import math
 import sys
 import threading
 from pathlib import Path
 
 from PySide6.QtCore import QObject, QPointF, Qt, QTimer, Signal
-from PySide6.QtGui import QColor, QPainter, QPixmap, QRadialGradient
-from PySide6.QtWidgets import (QApplication, QCheckBox, QComboBox, QFileDialog, QGridLayout, QHBoxLayout,
+from PySide6.QtGui import QColor, QImage, QPainter, QPixmap, QRadialGradient
+from PySide6.QtWidgets import (QApplication, QCheckBox, QColorDialog, QComboBox, QFileDialog, QFrame, QGridLayout, QHBoxLayout,
                                QInputDialog, QLabel, QLineEdit, QMessageBox, QPlainTextEdit, QProgressBar,
                                QPushButton, QSlider, QTabWidget, QVBoxLayout, QWidget)
 
 import portabilizer_v8 as P
+import pzp_look
+import pzp_qt_look as QL
 from pzp_qt_history import HistoryTab
 
+RUNS = (("Авто (без UAC, если exe просит админа)", "auto"), ("Всегда без UAC", "noadmin"),
+        ("Всегда с UAC (как в оригинале)", "admin"))
+OPTIONS = (("tga_png", "Скриншоты игры: TGA в PNG после выхода"),
+           ("nofso", "Отключить оптимизацию во весь экран (старые игры)"),
+           ("slim_trim", "Убрать лишнее (установщики VC/DirectX, чужие Readme)"),
+           ("slim_compress", "Сжать папку средствами NTFS"))
 MODES = (("Авто", "auto"), ("Только распаковка", "extract"), ("Только установка (в App)", "install"),
          ("Только Launch.bat", "launcher"))
-
-STYLE = """
-QWidget {{ color: white; font-size: 14px; }}
-QDialog {{ background: #14202c; }}
-QTabWidget::pane {{ background: rgba(10, 20, 30, {panel}); border: 1px solid rgba(255,255,255,50); border-radius: 8px; }}
-QTabBar::tab {{ background: rgba(255,255,255,{tab}); padding: 8px 18px; margin-right: 3px;
-                border-top-left-radius: 8px; border-top-right-radius: 8px; }}
-QTabBar::tab:selected {{ background: rgba(40, 140, 220, {button}); }}
-QPushButton {{ background: rgba(40, 140, 220, {button}); border: 1px solid rgba(255,255,255,80);
-               border-radius: 8px; padding: 8px 16px; }}
-QPushButton:hover {{ background: rgba(70, 170, 250, 230); }}
-QPushButton:disabled {{ color: rgba(255,255,255,100); }}
-QLineEdit, QPlainTextEdit, QComboBox, QProgressBar {{ background: rgba(0, 0, 0, {field});
-               border: 1px solid rgba(255,255,255,60); border-radius: 6px; padding: 5px; }}
-QComboBox QAbstractItemView {{ background: #14202c; }}
-QProgressBar::chunk {{ background: rgba(60, 200, 130, {button}); border-radius: 4px; }}
-QTabWidget QStackedWidget > QWidget {{ background: transparent; }}
-"""
-
 
 class Bridge(QObject):
     """Связь рабочего потока с окном: журнал и вопросы."""
@@ -118,9 +108,22 @@ class Window(QWidget):
                 box.addWidget(b)
             g.addLayout(box, row, 2)
         self.mode = QComboBox()
-        self.mode.addItems([m[0] for m in MODES])
-        g.addWidget(QLabel("Режим:"), 3, 0)
+        self.mode.addItems([P.tr(m[0]) for m in MODES])
+        g.addWidget(QLabel(P.tr("Режим:")), 3, 0)
         g.addWidget(self.mode, 3, 1)
+        self.run = QComboBox()
+        self.run.addItems([P.tr(r[0]) for r in RUNS])
+        self.run.setCurrentIndex(next((i for i, r in enumerate(RUNS) if r[1] == self.settings.get("run_policy", "auto")), 0))
+        self.run.currentIndexChanged.connect(lambda i: self.remember("run_policy", RUNS[i][1]))
+        g.addWidget(QLabel(P.tr("Запуск:")), 4, 0)
+        g.addWidget(self.run, 4, 1)
+        opts = QGridLayout()
+        for i, (key, text) in enumerate(OPTIONS):
+            box = QCheckBox(P.tr(text))
+            box.setChecked(bool(self.settings.get(key, False)))
+            box.toggled.connect(lambda on, k=key: self.remember(k, on))
+            opts.addWidget(box, i // 2, i % 2)
+        g.addLayout(opts, 5, 0, 1, 3)
         buttons = QHBoxLayout()
         self.start_btn, self.cancel_btn = QPushButton("Сделать портативным"), QPushButton("Прервать")
         self.start_btn.clicked.connect(self.start)
@@ -129,57 +132,187 @@ class Window(QWidget):
         buttons.addWidget(self.start_btn)
         buttons.addWidget(self.cancel_btn)
         buttons.addStretch()
-        g.addLayout(buttons, 4, 0, 1, 3)
+        g.addLayout(buttons, 6, 0, 1, 3)
         self.status = QLabel("")
-        g.addWidget(self.status, 5, 0, 1, 3)
+        g.addWidget(self.status, 7, 0, 1, 3)
         self.bar = QProgressBar()
         self.bar.setValue(0)
-        g.addWidget(self.bar, 6, 0, 1, 3)
+        g.addWidget(self.bar, 8, 0, 1, 3)
         self.log_box = QPlainTextEdit()
         self.log_box.setReadOnly(True)
-        g.addWidget(self.log_box, 7, 0, 1, 3)
+        g.addWidget(self.log_box, 9, 0, 1, 3)
         return tab
 
     def look_tab(self):
         tab = QWidget()
-        v = QVBoxLayout(tab)
-        v.addWidget(QLabel("Прозрачность кнопок, вкладок и панелей:"))
-        self.slider = QSlider(Qt.Horizontal)
-        self.slider.setRange(0, 90)
-        self.slider.setValue(int(self.settings.get("qt_alpha", 45)))
-        self.slider.valueChanged.connect(lambda value: (self.remember("qt_alpha", value), self.restyle()))
-        v.addWidget(self.slider)
+        g = QGridLayout(tab)
+        self.themes = QL.all_themes()
+        self.theme_boxes = []
+        rows = ((P.tr("Тема:"), "appearance", self.appearance_choices),
+                (P.tr("Тёмная красная (R):"), "dark_r", lambda: self.red_choices("dark")),
+                (P.tr("Светлая красная (R):"), "light_r", lambda: self.red_choices("light")))
+        for r, (label, key, getter) in enumerate(rows):
+            box = QComboBox()
+            g.addWidget(QLabel(label), r, 0)
+            g.addWidget(box, r, 1, 1, 2)
+            box.activated.connect(lambda _i, k=key, b=box: self.theme_chosen(k, b))
+            self.theme_boxes.append((box, key, getter))
+        self.swatches = QHBoxLayout()
+        g.addLayout(self.swatches, 3, 0, 1, 3)
+        self.swatch_note = QLabel("")
+        self.swatch_note.setWordWrap(True)
+        g.addWidget(self.swatch_note, 4, 0, 1, 3)
         row = QHBoxLayout()
-        for text, slot in (("Выбрать картинку...", self.pick_picture), ("Убрать картинку", self.drop_picture)):
+        for text, slot in ((P.tr("Выбрать свой цвет..."), self.pick_color), (P.tr("Открыть папку themes"), self.open_themes),
+                           (P.tr("Обновить список тем"), self.reload_themes)):
             b = QPushButton(text)
             b.clicked.connect(slot)
             row.addWidget(b)
         row.addStretch()
-        v.addLayout(row)
-        self.moving = QCheckBox("Движущийся фон (когда нет картинки)")
+        g.addLayout(row, 5, 0, 1, 3)
+
+        self.scale_box, self.alpha_box = QComboBox(), QComboBox()
+        self.scale_box.addItems([f"{v} %" for v in pzp_look.SCALES])
+        self.alpha_box.addItems([f"{v} %" for v in pzp_look.ALPHAS])
+        self.scale_box.setCurrentText(f"{pzp_look.setting(self.settings, 'ui_scale', pzp_look.SCALES, 100)} %")
+        self.alpha_box.setCurrentText(f"{pzp_look.setting(self.settings, 'ui_alpha', pzp_look.ALPHAS, 0)} %")
+        self.scale_box.activated.connect(lambda _i: self.size_alpha("ui_scale", self.scale_box))
+        self.alpha_box.activated.connect(lambda _i: self.size_alpha("ui_alpha", self.alpha_box))
+        g.addWidget(QLabel(P.tr("Размер интерфейса:")), 6, 0)
+        g.addWidget(self.scale_box, 6, 1)
+        g.addWidget(QLabel(P.tr("Прозрачность окна:")), 7, 0)
+        g.addWidget(self.alpha_box, 7, 1)
+
+        g.addWidget(QLabel(P.tr("Прозрачность кнопок, вкладок и панелей:")), 8, 0, 1, 3)
+        self.slider = QSlider(Qt.Horizontal)
+        self.slider.setRange(0, 90)
+        self.slider.setValue(int(self.settings.get("qt_alpha", 45)))
+        self.slider.valueChanged.connect(lambda value: (self.remember("qt_alpha", value), self.restyle()))
+        g.addWidget(self.slider, 9, 0, 1, 3)
+        row = QHBoxLayout()
+        for text, slot in ((P.tr("Выбрать картинку..."), self.pick_picture), (P.tr("Убрать картинку"), self.drop_picture)):
+            b = QPushButton(text)
+            b.clicked.connect(slot)
+            row.addWidget(b)
+        row.addStretch()
+        g.addLayout(row, 10, 0, 1, 3)
+        self.moving = QCheckBox(P.tr("Движущийся фон (когда нет картинки)"))
         self.moving.setChecked(bool(self.settings.get("qt_animate", True)))
         self.moving.toggled.connect(lambda on: self.remember("qt_animate", on))
-        v.addWidget(self.moving)
-        v.addStretch()
+        g.addWidget(self.moving, 11, 0, 1, 3)
+        g.setRowStretch(12, 1)
+        g.setColumnStretch(1, 1)
+        self.fill_theme_boxes()
         return tab
 
     # ------------------------------------------------------------ оформление
+    def appearance_choices(self):
+        d = {P.trx(v): k for k, v in P.APPEARANCES.items()}
+        d[P.trx(QL.SAMPLE["name"])] = "qt_blue"
+        for tid, t in self.themes.items():
+            if not t.get("r") and t.get("user"):
+                d[P.trx(t["name"]) + P.tr(" (своя)")] = tid
+        return d
+
+    def red_choices(self, kind):
+        return {P.trx(t["name"]) + (P.tr(" (своя)") if t.get("user") else ""): tid
+                for tid, t in self.themes.items() if t.get("r") and t["kind"] == kind}
+
+    def fill_theme_boxes(self):
+        defaults = {"appearance": "qt_blue", "dark_r": "dark_r_charcoal", "light_r": "light_r"}
+        for box, key, getter in self.theme_boxes:
+            choices = getter()
+            box.clear()
+            box.addItems(list(choices))
+            now = self.settings.get(key, defaults[key])
+            box.setCurrentText(next((n for n, k in choices.items() if k == now), next(iter(choices), "")))
+
+    def theme_chosen(self, key, box):
+        choices = next(g for b, k, g in self.theme_boxes if k == key)()
+        self.remember(key, choices.get(box.currentText(), self.settings.get(key)))
+        self.restyle()
+
+    def reload_themes(self):
+        self.themes = QL.all_themes()
+        self.fill_theme_boxes()
+        self.restyle()
+
+    def open_themes(self):
+        d = P.app_dir() / "themes"
+        try:
+            d.mkdir(exist_ok=True)
+            ex = d / P.tr("_пример.json")
+            if not ex.exists():
+                t = {k: v for k, v in self.themes["dark_r_charcoal"].items() if k not in ("id", "user")}
+                t["name"] = P.tr("Моя тема")
+                ex.write_text(json.dumps(t, ensure_ascii=False, indent=2), encoding="utf-8")
+            P.reveal(d)
+        except OSError as e:
+            self.info("Portabilizer", P.tr("Не удалось открыть папку: {0}", e))
+
+    def use_color(self, accent, tint):
+        try:
+            s = P.load_settings()
+            QL.apply_color(s, accent, tint, self.theme["kind"])
+            P.save_settings(s)
+        except (ValueError, OSError) as e:
+            self.info(P.tr("Свой цвет"), str(e))
+            return
+        self.settings = P.load_settings()
+        self.reload_themes()
+
+    def pick_color(self):
+        col = QColorDialog.getColor(QColor(self.theme["accent"]), self, P.tr("Главный цвет (кнопки, прогресс)"))
+        if not col.isValid():
+            return
+        tint = self.question(P.tr("Свой цвет"), P.tr("Подкрасить в этот цвет и фон окна?\n\nДа - фон станет выбранного цвета.\n"
+                                                    "Нет - фон останется нейтральным, цвет будет только у кнопок и акцентов."),
+                             [(P.tr("Да"), True), (P.tr("Нет"), False)], False)
+        self.use_color(col.name(), col.name() if tint else None)
+
+    def size_alpha(self, key, box):
+        self.remember(key, int(box.currentText().split()[0]))
+        self.restyle()
+
+    def restyle(self):
+        self.settings = P.load_settings()
+        self.theme = QL.chosen_theme(self.settings, self.themes, P.system_prefers_dark())
+        k = 1 - self.slider.value() / 100
+        scale = pzp_look.setting(self.settings, "ui_scale", pzp_look.SCALES, 100)
+        self.setStyleSheet(QL.style_sheet(self.theme, int(210 * k), int(90 * k), int(230 * k), int(170 * k), scale))
+        self.setWindowOpacity(1 - pzp_look.setting(self.settings, "ui_alpha", pzp_look.ALPHAS, 0) / 100)
+        while self.swatches.count():
+            item = self.swatches.takeAt(0)
+            if item.widget():
+                item.widget().deleteLater()
+        for role in QL.SHADES:
+            sw = QFrame()
+            sw.setFixedSize(34, 22)
+            sw.setStyleSheet(f"background: {self.theme[role]}; border: 1px solid {self.theme['border']};")
+            self.swatches.addWidget(sw)
+        self.swatches.addStretch()
+        self.swatch_note.setText(P.tr("Сейчас: ") + P.trx(self.theme["name"]) + P.tr(
+            ". Цвета: фон, поля, кнопки, текст, второстепенный, акцент, успех, предупреждение, ошибка."))
+        self.update()
+
     def remember(self, key, value):
         self.settings = P.load_settings()
         self.settings[key] = value
         P.save_settings(self.settings)
 
-    def restyle(self):
-        k = 1 - self.slider.value() / 100
-        self.setStyleSheet(STYLE.format(panel=int(210 * k), tab=int(90 * k), button=int(230 * k),
-                                        field=int(170 * k)))
-
     def pick_picture(self):
-        path, _ = QFileDialog.getOpenFileName(self, "Картинка", "", "Картинки (*.png *.jpg *.jpeg *.bmp)")
-        if path:
-            self.picture = QPixmap(path)
-            self.remember("qt_picture", path)
-            self.update()
+        path, _ = QFileDialog.getOpenFileName(self, P.tr("Картинка"), "", P.tr("Картинки") + " (*.png *.jpg *.jpeg *.bmp)")
+        if not path:
+            return
+        pix = QPixmap(path)
+        if pix.isNull():
+            self.info("Portabilizer", P.tr("Не удалось использовать картинку: {0}", P.tr("картинка не читается")))
+            return
+        self.picture = pix
+        self.remember("qt_picture", path)
+        small = pix.toImage().scaled(64, 64, Qt.IgnoreAspectRatio, Qt.SmoothTransformation).convertToFormat(QImage.Format_RGB32)
+        main, accent = pzp_look.palette(QL.image_sample(small))     # цвета окна и кнопок под картинку
+        self.use_color(accent, main)
 
     def drop_picture(self):
         self.picture = QPixmap()
@@ -198,12 +331,12 @@ class Window(QWidget):
             img = self.picture.scaled(w, h, Qt.KeepAspectRatioByExpanding, Qt.SmoothTransformation)
             p.drawPixmap((w - img.width()) // 2, (h - img.height()) // 2, img)
             return
-        p.fillRect(self.rect(), QColor("#0b1622"))
-        for i, color in enumerate(("#1e90ff", "#9b4dff", "#00c896")):
+        p.fillRect(self.rect(), QColor(self.theme["bg"]))
+        for i, color in enumerate(QL.blobs(self.theme)):
             a = self.phase * (1 + i * 0.35) + i * 2.1
             center = QPointF(w * (0.5 + 0.4 * math.cos(a)), h * (0.5 + 0.4 * math.sin(a * 1.3)))
             grad = QRadialGradient(center, max(w, h) * 0.55)
-            grad.setColorAt(0, QColor(color))
+            grad.setColorAt(0, QColor(color).darker(150) if self.theme["kind"] == "light" else QColor(color))
             grad.setColorAt(1, QColor(0, 0, 0, 0))
             p.fillRect(self.rect(), grad)
 
@@ -320,6 +453,7 @@ class Window(QWidget):
         mode = MODES[self.mode.currentIndex()][1]
         exe = self.main_exe.text()
         s = self.settings = P.load_settings()
+        P.RUN_POLICY["value"] = s.get("run_policy", "auto")
         P.COMPAT_OPTIONS["nofso"] = bool(s.get("nofso"))
         P.SHOT_OPTIONS["png"] = bool(s.get("tga_png"))
         P.SLIM_OPTIONS["trim"] = bool(s.get("slim_trim"))
