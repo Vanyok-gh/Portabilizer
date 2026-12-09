@@ -79,3 +79,38 @@ def palette(pixels) -> tuple:
     if not vivid(accent):
         accent = main
     return "#%02x%02x%02x" % mean[main], "#%02x%02x%02x" % mean[accent]
+
+
+_COVER = r"""
+$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.Drawing
+$img = [System.Drawing.Image]::FromFile($env:PZ_SRC)
+$w = [int]$env:PZ_W; $h = [int]$env:PZ_H
+$k = [Math]::Max($w / $img.Width, $h / $img.Height)
+$bmp = New-Object System.Drawing.Bitmap $w, $h
+$g = [System.Drawing.Graphics]::FromImage($bmp)
+$g.InterpolationMode = 'HighQualityBicubic'
+$g.DrawImage($img, [int](($w - $img.Width * $k) / 2), [int](($h - $img.Height * $k) / 2),
+             [int]($img.Width * $k) + 1, [int]($img.Height * $k) + 1)
+$bmp.Save($env:PZ_DST, [System.Drawing.Imaging.ImageFormat]::Png)
+$g.Dispose(); $bmp.Dispose(); $img.Dispose()
+"""
+
+
+def cover_png(src: Path, dst: Path, width: int, height: int) -> None:
+    """PNG ровно width x height: картинка растянута так, чтобы закрыть всё, лишнее обрезано по краям."""
+    width, height = max(1, int(width)), max(1, int(height))
+    if os.name == "nt":
+        r = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", _COVER],
+                           env=dict(os.environ, PZ_SRC=str(Path(src).resolve()), PZ_DST=str(Path(dst).resolve()),
+                                    PZ_W=str(width), PZ_H=str(height)),
+                           capture_output=True, timeout=60, creationflags=0x08000000)
+        if r.returncode or not Path(dst).is_file():
+            raise ValueError(r.stderr.decode("oem", errors="replace").strip()[:300])
+        return
+    from PIL import Image                                   # вне Windows только для проверок
+    im = Image.open(src).convert("RGB")
+    k = max(width / im.width, height / im.height)
+    im = im.resize((max(width, round(im.width * k)), max(height, round(im.height * k))))
+    left, top = (im.width - width) // 2, (im.height - height) // 2
+    im.crop((left, top, left + width, top + height)).save(dst, "PNG")

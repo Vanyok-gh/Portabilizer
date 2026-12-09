@@ -27,4 +27,17 @@ class Img:
 
 
 check(set(L.sample(Img())) == {(1, 2, 3)}, "оба вида ответа Tk")
+
+import tempfile
+try:
+    from PIL import Image
+except ImportError:
+    Image = None
+if Image:
+    d = Path(tempfile.mkdtemp())
+    Image.new("RGB", (406, 390), (200, 50, 50)).save(d / "a.png")
+    for w, h in ((880, 640), (300, 900), (1920, 1080)):
+        L.cover_png(d / "a.png", d / "o.png", w, h)
+        check(Image.open(d / "o.png").size == (w, h), f"картинка на всё окно {w}x{h}")
+
 print(f"оформление: {n[0]} проверок пройдено")
