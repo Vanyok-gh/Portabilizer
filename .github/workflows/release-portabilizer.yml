@@ -22,12 +22,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install pyinstaller psutil
+      - run: python -m pip install pyinstaller psutil PySide6
       - name: Build
         shell: pwsh
         run: |
           $add = @("--add-binary","7z.exe;.","--add-binary","7z.dll;.","--add-binary","innoextract.exe;.","--add-binary","innounp.exe;.","--add-data","dx;dx")
-          python -m PyInstaller --noconfirm --clean --onefile --windowed --name Portabilizer --icon "assets\portabilizer.ico" @add portabilizer_v8.py
+          python -m PyInstaller --noconfirm --clean --onefile --windowed --name Portabilizer --hidden-import portabilizer_qt --hidden-import pzp_qt_history --exclude-module PySide6.QtWebEngineCore --exclude-module PySide6.QtQml --exclude-module PySide6.QtQuick --exclude-module PySide6.Qt3DCore --exclude-module PySide6.QtMultimedia --icon "assets\portabilizer.ico" @add portabilizer_v8.py
       - name: Pack
         shell: pwsh
         run: |

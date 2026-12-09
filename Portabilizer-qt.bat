@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-rem Новое окно Portabilizer на Qt. Старое окно: Portabilizer-py.bat
+rem Запуск нового окна из исходников. В Portabilizer.exe оно уже вшито и открывается по умолчанию. Старое окно: Portabilizer-py.bat или --classic
 cd /d "%~dp0"
 python -c "import PySide6" 2>nul
 if errorlevel 1 (

@@ -58,8 +58,8 @@ if not exist "assets\portabilizer.ico" (
   pause
   exit /b 1
 )
-echo [1/3] Ставлю pyinstaller и psutil...
-python -m pip install --upgrade pyinstaller psutil
+echo [1/3] Ставлю pyinstaller, psutil и PySide6 (новое окно)...
+python -m pip install --upgrade pyinstaller psutil PySide6
 if errorlevel 1 goto fail
 set "ADD="
 if exist "7z.exe" (set ADD=%ADD% --add-binary "7z.exe;.") else if exist "tools\7z.exe" set ADD=%ADD% --add-binary "tools\7z.exe;."
@@ -70,7 +70,7 @@ if exist "dx\*.cab" set ADD=%ADD% --add-data "dx;dx"
 if not exist "dx\*.cab" echo ВНИМАНИЕ: папка dx с cab-файлами не найдена: DirectX-библиотеки не будут вшиты. Положите dx рядом с build.bat (или потом рядом с Portabilizer.exe).
 if not exist "7z.exe" if not exist "tools\7z.exe" echo ВНИМАНИЕ: 7z.exe не найден. Без него Portabilizer не распакует архивы. Положите 7z.exe и 7z.dll рядом с build.bat и соберите заново.
 echo [2/3] Собираю exe, это займёт минуту-две...
-python -m PyInstaller --noconfirm --clean --onefile --windowed --name Portabilizer --icon "assets\portabilizer.ico" %ADD% portabilizer_v8.py
+python -m PyInstaller --noconfirm --clean --onefile --windowed --name Portabilizer --hidden-import portabilizer_qt --hidden-import pzp_qt_history --exclude-module PySide6.QtWebEngineCore --exclude-module PySide6.QtQml --exclude-module PySide6.QtQuick --exclude-module PySide6.Qt3DCore --exclude-module PySide6.QtMultimedia --icon "assets\portabilizer.ico" %ADD% portabilizer_v8.py
 if errorlevel 1 goto fail
 echo [3/3] Готовлю ярлык Portabilizer (R) и запасной запуск через bat...
 copy /Y "assets\portabilizer_R.ico" "dist\portabilizer_R.ico" >nul
