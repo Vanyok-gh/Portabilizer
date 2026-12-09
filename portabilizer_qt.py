@@ -1,7 +1,7 @@
 """Новое окно Portabilizer на Qt (первый этап): вкладки «Конвертер» и «Оформление».
 
-Портирование делает тот же portabilize(), что и в старом окне. Остальное (история, диагностика,
-версии, ISO, языки, несколько дисков, режим R) пока только в старом окне.
+Портирование делает тот же portabilize(), что и в старом окне. История уже здесь; диагностика,
+версии, ISO, языки, несколько дисков, режим R пока только в старом окне.
 Запуск: Portabilizer-qt.bat. Нужен PySide6.
 """
 import math
@@ -16,6 +16,7 @@ from PySide6.QtWidgets import (QApplication, QCheckBox, QComboBox, QFileDialog, 
                                QPushButton, QSlider, QTabWidget, QVBoxLayout, QWidget)
 
 import portabilizer_v8 as P
+from pzp_qt_history import HistoryTab
 
 MODES = (("Авто", "auto"), ("Только распаковка", "extract"), ("Только установка (в App)", "install"),
          ("Только Launch.bat", "launcher"))
@@ -77,8 +78,11 @@ class Window(QWidget):
         self.picture = QPixmap(str(self.settings.get("qt_picture", "")))
         self.bridge = Bridge()
 
-        tabs = QTabWidget()
+        self.log = P.make_logger(self.bridge.line.emit)
+        tabs = self.tabs = QTabWidget()
         tabs.addTab(self.converter_tab(), "Конвертер")
+        self.history_tab = HistoryTab(self)
+        tabs.addTab(self.history_tab, P.tr("История"))
         tabs.addTab(self.look_tab(), "Оформление")
         outer = QVBoxLayout(self)
         outer.setContentsMargins(20, 20, 20, 20)
@@ -220,6 +224,20 @@ class Window(QWidget):
             self.main_exe.setText(path)
 
     # ------------------------------------------------------------ вопросы во время работы
+    def info(self, title, text):
+        self.question(title, text, [], None)
+
+    def fill_and_start(self, rec):
+        """«Повторить» из истории: подставить источник, режим и папку и запустить."""
+        self.src.setText(rec.get("source", ""))
+        for i, (_n, value) in enumerate(MODES):
+            if value == rec.get("mode", "auto"):
+                self.mode.setCurrentIndex(i)
+        if rec.get("target"):
+            self.dst.setText(str(Path(rec["target"]).parent))
+        self.tabs.setCurrentIndex(0)
+        self.start()
+
     def question(self, title, text, buttons, default):
         """Окно с кнопками. buttons: [(надпись, ответ)]. Закрытие окна даёт default."""
         box = QMessageBox(self)
@@ -341,6 +359,7 @@ class Window(QWidget):
         self.bar.setRange(0, 100)
         self.bar.setValue(100 if ok else 0)
         self.status.setText("Готово." if ok else "Не получилось. Подробности в журнале.")
+        self.history_tab.refresh()
 
     def cancel(self):
         if self.job and self.question("Прервать?", "Остановить работу?", [("Остановить", True)], False) and self.job:
