@@ -95,6 +95,16 @@ top, g = ad("$game_data$ = false| true| $fs_root$| gamedata\\\r\n")
 check(P.ensure_appdata_dir(top, lg.append) is None, "нет строки $app_data_root$: ничего")
 check(P.ensure_appdata_dir(Path(tempfile.mkdtemp()), lg.append) is None, "нет игры X-Ray: ничего")
 
+# запасной вариант: заменить fsgame.ltx стандартным
+top, g = ad("$app_data_root$ = true| false| $fs_root$| mine\\\r\n")
+check(P.replace_fsgame(top, lg.append), "fsgame.ltx заменён")
+check((g / "fsgame.ltx").read_bytes() == P.FSGAME_LTX.encode("ascii") and (g / "_appdata_").is_dir(), "стандартный файл и папка данных")
+check((g / "fsgame.ltx.orig").read_bytes().startswith(b"$app_data_root$ = true| false| $fs_root$| mine"), "прежний сохранён как .orig")
+check(not P.replace_fsgame(top, lg.append) and len(list(g.glob("fsgame.ltx*"))) == 2, "повтор ничего не меняет")
+top, g = ad("custom", files=())
+check(not P.replace_fsgame(top, lg.append) and (g / "fsgame.ltx").read_text() == "custom", "нет данных игры: не трогаем")
+check(not P.replace_fsgame(Path(tempfile.mkdtemp()), lg.append), "нет игры X-Ray: ничего")
+
 # абсолютный путь данных игры из установщика
 ABS = (";abbreviation = recurs|notif|root|add\r\n"
        "$game_data$ = false| true| $fs_root$| gamedata\r\n"

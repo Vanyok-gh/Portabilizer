@@ -2022,7 +2022,7 @@ SHOT_OPTIONS = {"png": False}      # создавать флаг конверт�
 INVOKER_LINE = 'rem exe requires admin: run without UAC prompt (RunAsInvoker)\r\nset "__COMPAT_LAYER=RunAsInvoker"\r\n'
 
 
-COMPAT_OPTIONS = {"nofso": False}   # отключить оптимизацию во весь экран (чёрный экран у старых игр на Windows 10/11)
+COMPAT_OPTIONS = {"nofso": False, "force_fsgame": False}   # отключить оптимизацию во весь экран (чёрный экран у старых игр на Windows 10/11)
 FSO_LAYER = "DISABLEDXMAXIMIZEDWINDOWEDMODE"
 
 
@@ -2747,6 +2747,34 @@ def ensure_fsgame(app: Path, log) -> bool:
     return True
 
 
+def replace_fsgame(app: Path, log) -> bool:
+    """Запасной вариант, если игра на X-Ray не стартует из-за путей в fsgame.ltx (у разных раздач он разный):
+    кладёт стандартный fsgame.ltx (данные игры в App\\_appdata_), а прежний сохраняет как fsgame.ltx.orig."""
+    try:
+        root = xray_root(app)
+        if root is None:
+            return False
+        has_data = (root / "gamedata").is_dir() or any(root.glob("gamedata.db*")) or any(root.glob("gamedata.xdb*"))
+        if not has_data:
+            return False
+        f = root / "fsgame.ltx"
+        if f.is_file():
+            if f.read_bytes() == FSGAME_LTX.encode("ascii"):
+                (root / "_appdata_").mkdir(exist_ok=True)
+                return False
+            orig = root / "fsgame.ltx.orig"
+            if not orig.exists():
+                shutil.copy2(f, orig)
+        f.write_bytes(FSGAME_LTX.encode("ascii"))
+        (root / "_appdata_").mkdir(exist_ok=True)
+    except OSError as e:
+        log(f"fsgame.ltx не заменён: {e}")
+        return False
+    log("fsgame.ltx заменён стандартным (по вашей галочке): сохранения, настройки и логи лягут в App\\_appdata_. "
+        "Прежний файл сохранён как fsgame.ltx.orig.")
+    return True
+
+
 def xray_root(app: Path):
     """Корень игры на движке X-Ray (папка выше bin, где лежит fsgame.ltx) или None, если такой игры нет."""
     exe = next((p for p in sorted(app.rglob("*"), key=lambda x: (len(x.relative_to(app).parts), str(x).lower()))
@@ -3119,6 +3147,8 @@ def finish(target: Path, app: Path, main: Path, log, info=None, direct_unreal=Tr
             notes.append(f"нет {name} {ver}")
     if needs_admin:
         notes.append("exe требует админа: Launch.bat идёт через RunAsInvoker")
+    if COMPAT_OPTIONS.get("force_fsgame") and replace_fsgame(app, log):
+        notes.append("fsgame.ltx заменён стандартным (App\\_appdata_)")
     if ensure_fsgame(app, log):
         notes.append("создан fsgame.ltx (путь сохранений: App\\_appdata_)")
     if fix_fsgame_paths(app, log):
@@ -4086,7 +4116,7 @@ def portabilize(exe_path, out_root, log, mode="auto", manual_exe="", job=None, h
 
 # ------------------------------------------------------------------ проверка новой версии
 
-APP_VERSION = "11.15"
+APP_VERSION = "11.16"
 UPDATE_URL = "https://api.github.com/repos/Vanyok-gh/Portabilizer/releases"
 
 
@@ -4721,6 +4751,8 @@ def gui(_hook=None, start_radical=False):
     orow.add(ttk.Checkbutton(orow, text=tr("Убрать лишнее (установщики VC/DirectX, чужие Readme)"), variable=trim_var))
     comp_var = tk.BooleanVar(value=bool(settings.get("slim_compress", False)))
     orow.add(ttk.Checkbutton(orow, text=tr("Сжать папку средствами NTFS"), variable=comp_var))
+    fsg_var = tk.BooleanVar(value=bool(settings.get("force_fsgame", False)))
+    orow.add(ttk.Checkbutton(orow, text=tr("X-Ray: заменить fsgame.ltx стандартным (если игра не стартует из-за путей)"), variable=fsg_var))
 
     hint = (tr("Файл: exe, msi, msix/appx, архив (rar, zip, 7z...). Главный exe - необязательно: "
             "имя (App.exe), путь внутри App или файл из папки App. "
@@ -5000,6 +5032,10 @@ def gui(_hook=None, start_radical=False):
             return
         mode = mode_names.get(mode_var.get(), "auto")
         RUN_POLICY["value"] = run_names.get(run_var.get(), "auto")
+        COMPAT_OPTIONS["force_fsgame"] = bool(fsg_var.get())
+        if settings.get("force_fsgame", False) != COMPAT_OPTIONS["force_fsgame"]:
+            settings["force_fsgame"] = COMPAT_OPTIONS["force_fsgame"]
+            save_settings(settings)
         COMPAT_OPTIONS["nofso"] = bool(fso_var.get())
         if settings.get("nofso", False) != COMPAT_OPTIONS["nofso"]:
             settings["nofso"] = COMPAT_OPTIONS["nofso"]
@@ -6200,6 +6236,7 @@ def cli(argv):
         print("--run принимает: auto, noadmin, admin")
         return 1
     COMPAT_OPTIONS["nofso"] = "nofso" in opts
+    COMPAT_OPTIONS["force_fsgame"] = "force-fsgame" in opts
     log = make_logger(print)
     radical = "radical" in opts
     if radical and "yes" not in opts:

@@ -26,7 +26,8 @@ RUNS = (("Авто (без UAC, если exe просит админа)", "auto"
 OPTIONS = (("tga_png", "Скриншоты игры: TGA в PNG после выхода"),
            ("nofso", "Отключить оптимизацию во весь экран (старые игры)"),
            ("slim_trim", "Убрать лишнее (установщики VC/DirectX, чужие Readme)"),
-           ("slim_compress", "Сжать папку средствами NTFS"))
+           ("slim_compress", "Сжать папку средствами NTFS"),
+           ("force_fsgame", "X-Ray: заменить fsgame.ltx стандартным (если игра не стартует из-за путей)"))
 MODES = (("Авто", "auto"), ("Только распаковка", "extract"), ("Только установка (в App)", "install"),
          ("Только Launch.bat", "launcher"))
 
@@ -462,6 +463,7 @@ class Window(QWidget):
         s = self.settings = P.load_settings()
         P.RUN_POLICY["value"] = s.get("run_policy", "auto")
         P.COMPAT_OPTIONS["nofso"] = bool(s.get("nofso"))
+        P.COMPAT_OPTIONS["force_fsgame"] = bool(s.get("force_fsgame"))
         P.SHOT_OPTIONS["png"] = bool(s.get("tga_png"))
         P.SLIM_OPTIONS["trim"] = bool(s.get("slim_trim"))
         P.SLIM_OPTIONS["compress"] = bool(s.get("slim_compress"))
@@ -533,7 +535,7 @@ class Window(QWidget):
 
 def main():
     """Окно Qt. Возвращает, что открыть дальше: "qt" (после смены языка), "classic", "classic_r" или None."""
-    app = QApplication(sys.argv)
+    app = QApplication.instance() or QApplication(sys.argv)   # при смене языка окно открывается заново
     win = Window()
     win.show()
     app.exec()
