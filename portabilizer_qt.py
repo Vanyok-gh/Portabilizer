@@ -84,6 +84,11 @@ class Window(QWidget):
         self.history_tab = HistoryTab(self)
         tabs.addTab(self.history_tab, P.tr("История"))
         tabs.addTab(self.look_tab(), "Оформление")
+        self.switch = None
+        full = QPushButton("Полный режим")
+        full.setToolTip("Старое окно: диагностика, версии, образ ISO, язык, режим R")
+        full.clicked.connect(self.to_classic)
+        tabs.setCornerWidget(full)
         outer = QVBoxLayout(self)
         outer.setContentsMargins(20, 20, 20, 20)
         outer.addWidget(tabs)
@@ -224,6 +229,16 @@ class Window(QWidget):
             self.main_exe.setText(path)
 
     # ------------------------------------------------------------ вопросы во время работы
+    def to_classic(self):
+        if self.job:
+            self.info("Portabilizer", "Сначала дождитесь конца задачи или прервите её.")
+            return
+        s = P.load_settings()
+        s["window"] = "classic"
+        P.save_settings(s)
+        self.switch = "classic"
+        self.close()
+
     def info(self, title, text):
         self.question(title, text, [], None)
 
@@ -379,8 +394,9 @@ def main():
     app = QApplication(sys.argv)
     win = Window()
     win.show()
-    return app.exec()
+    app.exec()
+    return win.switch
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(0 if main() != "classic" else P.run_gui(window="classic"))

@@ -4048,7 +4048,7 @@ def portabilize(exe_path, out_root, log, mode="auto", manual_exe="", job=None, h
 
 # ------------------------------------------------------------------ проверка новой версии
 
-APP_VERSION = "11.11"
+APP_VERSION = "11.12"
 UPDATE_URL = "https://api.github.com/repos/Vanyok-gh/Portabilizer/releases"
 
 
@@ -4241,7 +4241,7 @@ def load_settings(path=None) -> dict:
         return {}
 
 
-RESTART = {"flag": False, "geometry": "", "radical": False}   # смена языка перезапускает окно (см. run_gui)
+RESTART = {"flag": False, "geometry": "", "radical": False, "qt": False}   # смена языка перезапускает окно (см. run_gui)
 
 
 def init_language(settings: dict) -> str:
@@ -5888,6 +5888,16 @@ def gui(_hook=None, start_radical=False):
                command=pick_my_color).pack(side="left", padx=(0, 8))
     ttk.Button(bt, text=tr("Открыть папку themes"), command=open_themes_folder).pack(side="left")
     ttk.Button(bt, text=tr("Обновить список тем"), command=reload_themes).pack(side="left", padx=8)
+    if qt_available():
+        def to_qt():
+            if state["job"]:
+                messagebox.showinfo("Portabilizer", tr("Сначала дождитесь конца задачи или прервите её."), parent=root)
+                return
+            settings["window"] = "qt"
+            save_settings(settings)
+            RESTART.update(flag=True, qt=True)
+            root.destroy()
+        ttk.Button(bt, text=tr("Новое окно (Qt)"), command=to_qt).pack(side="left")
     ttk.Label(look_tab, wraplength=820, style="Muted.TLabel", text=(
         tr("Свои темы: положите файл .json в папку themes рядом с программой (образец "
         "_пример.json создаётся кнопкой выше). В нём цвета в виде #rrggbb, название, "
@@ -6218,20 +6228,47 @@ def attach_console():
         pass
 
 
-def run_gui(start_radical=False):
-    """Открывает окно; смена языка закрывает его и открывает заново (версия R сохраняется)."""
+def qt_available() -> bool:
+    """Есть ли PySide6 (в Portabilizer.exe он вшит) и новое окно рядом."""
+    try:
+        import importlib.util
+        return importlib.util.find_spec("PySide6") is not None and importlib.util.find_spec("portabilizer_qt") is not None
+    except (ImportError, ValueError):
+        return False
+
+
+def run_gui(start_radical=False, window=None):
+    """Открывает окно: новое на Qt (по умолчанию, если есть PySide6) или старое на Tkinter.
+    Смена языка перезапускает старое окно, кнопки «Полный режим» / «Новое окно (Qt)» переключают окна."""
     RESTART["radical"] = start_radical
+    want = window or ("classic" if start_radical else load_settings().get("window", "qt"))
     while True:
-        RESTART["flag"] = False
+        if want == "qt" and qt_available():
+            sys.modules.setdefault("portabilizer_v8", sys.modules[__name__])   # тот же модуль, не вторая копия
+            try:
+                import portabilizer_qt
+                want = portabilizer_qt.main() or "done"
+            except Exception:                              # noqa: BLE001 - Qt не поднялся, открываем старое окно
+                want = "classic"
+            if want != "classic":
+                break
+            continue
+        RESTART.update(flag=False, qt=False)
         gui(start_radical=RESTART["radical"])
-        if not RESTART["flag"]:
+        if RESTART["qt"]:
+            want = "qt"
+        elif not RESTART["flag"]:
             break
+        else:
+            want = "classic"
 
 
 if __name__ == "__main__":
     args = sys.argv[1:]
     if [a.lower() for a in args] == ["--r"]:      # ярлык «Portabilizer (R)»: окно сразу в версии R
         run_gui(start_radical=True)
+    elif [a.lower() for a in args] in (["--classic"], ["--qt"]):
+        run_gui(window=args[0].lower()[2:])
     elif args:
         attach_console()
         sys.exit(cli(args))
