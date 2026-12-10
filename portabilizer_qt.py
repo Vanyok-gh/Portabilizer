@@ -413,6 +413,19 @@ class Window(QWidget):
                 f"Microsoft Defender не смог проверить:\n{res.target}\n\nПричина: {res.reason}\n\n"
                 "Это НЕ означает, что файл чистый.", [("Продолжить без проверки", True)], False))
 
+        if kind == "suspicious":
+            def suspicious():
+                choice = self.question(
+                    "Подозрительный файл",
+                    f"Антивирус считает файл подозрительным:\n{res.target}\n\n" + "\n".join(res.threats),
+                    [("Открыть антивирус", "open"), ("Продолжить на свой риск", "go")], "stop")
+                if choice == "go" and not self.question(
+                        "Подозрительный файл", "Точно продолжить? Файл может навредить компьютеру.",
+                        [("Да, продолжить", True)], False):
+                    return False
+                return {"open": "open", "go": True}.get(choice, False)
+            return self.bridge.ask(suspicious)
+
         def threats():
             files = "\n".join(str(f) for f in res.files[:10]) or str(res.target)
             choice = self.question(
