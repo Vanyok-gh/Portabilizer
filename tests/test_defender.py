@@ -88,10 +88,32 @@ try:
     real = D.check.__defaults__
     D.check.__defaults__ = (None, fake, real[2])
     P.portabilize(str(src), str(tmp / "out"), lambda m: None, av_prompt=lambda k, r: "stop")
-    check(seen[0] == src and seen[-1].name == "app_portable" and len(seen) == 2, f"порядок проверок {seen}")
+    check([x.name for x in seen] == ["app_portable"], f"архив отдельно не сканируется {seen}")
+
+    # установщик (не архив) по-прежнему проверяется до запуска
+    plain = tmp / "tool.exe"; plain.write_bytes(b"MZ" + b"0" * 100)
+    seen.clear()
+    P.portabilize(str(plain), str(tmp / "out3"), lambda m: None, av_prompt=lambda k, r: "stop")
+    check(seen[0] == plain and len(seen) == 2, f"exe: до и после {seen}")
     D.check.__defaults__ = (None, lambda p, j=None: threat(p, [p]), real[2])
-    ok = P.portabilize(str(src), str(tmp / "out2"), lambda m: None, av_prompt=lambda k, r: "stop")
-    check(not ok and src.exists() and not (tmp / "out2" / "app_portable").exists(), "угроза: распаковки нет")
+    ok = P.portabilize(str(plain), str(tmp / "out2"), lambda m: None, av_prompt=lambda k, r: "stop")
+    check(not ok and plain.exists() and not (tmp / "out2" / "tool_portable").exists(), "угроза в exe: работы нет")
+
+    # архив с установщиком: распакованное проверяется до установщика и после работы повторно не сканируется
+    D.check.__defaults__ = (None, fake, real[2])
+    def fake_chain(exe, kind, out, log, job=None):
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "setup.exe").write_bytes(b"MZ" + b"0" * 100)
+        return True
+    keep = P.extract, P.find_disc_msi
+    P.extract = fake_chain
+    P.find_disc_msi = lambda d: d / "setup.exe" if (d / "setup.exe").is_file() and d.name == "App" else None
+    seen.clear()
+    ok = P.portabilize(str(src), str(tmp / "out4"), lambda m: None, av_prompt=lambda k, r: "stop")
+    P.extract, P.find_disc_msi = keep
+    names = [x.name for x in seen]
+    check(ok and names[0] == "Extracted_archive" and names.count("Extracted_archive") == 1 and "App" in names[1:]
+          and "app_portable" not in names, f"архив с установщиком: {names}")
     D.check.__defaults__ = real
 finally:
     shutil.rmtree(tmp, ignore_errors=True)

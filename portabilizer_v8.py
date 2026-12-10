@@ -3472,6 +3472,21 @@ def av_sources(exe: Path) -> list:
     return files
 
 
+def result_paths(target: Path, staging_checked: bool) -> list:
+    """Что проверить после работы. Если распакованный архив (Extracted_archive) уже проверен перед запуском
+    установщика из него, второй раз он не проверяется: только остальное содержимое папки результата."""
+    if not staging_checked:
+        return [target]
+    out = []
+    for p in sorted(target.iterdir()):
+        if p.is_dir():
+            if p.name != "Extracted_archive" and any(q.is_file() for q in p.rglob("*")):
+                out.append(p)
+        elif p.suffix.lower() in (".exe", ".dll", ".msi", ".scr"):
+            out.append(p)
+    return out
+
+
 # ------------------------------------------------------------ основная логика
 
 def _portabilize(exe_path, out_root, log, mode, manual_exe, target_override, job, info):
@@ -3619,6 +3634,7 @@ def _portabilize(exe_path, out_root, log, mode, manual_exe, target_override, job
                 info["chained"] = True
                 info["search_root"] = str(staging)
                 av_check([staging], log, job, info)      # до запуска вложенного установщика
+                info["staging_checked"] = True
                 ok = _portabilize(staging / rel, out_root, log, mode, manual_exe,
                                   target, job, info)
                 if ok:
@@ -4114,8 +4130,14 @@ def portabilize(exe_path, out_root, log, mode="auto", manual_exe="", job=None, h
             if mode != "launcher":
                 job.watch(Path(out_root).resolve())
         if mode != "launcher":
-            av_check([Path(x) for x in multi] if multi else (av_sources(exe) if exe and exe.is_file() else []),
-                     log, job, info)
+            if not multi and exe and exe.is_file() and detect_type(exe) == "archive":
+                # распаковка архива ничего не запускает, а распакованное проверяется всё равно: сам архив
+                # отдельно не сканируем, это только время
+                if av_prompt:
+                    log("Архив отдельно не проверяется (так быстрее): проверю распакованное.")
+            else:
+                av_check([Path(x) for x in multi] if multi else (av_sources(exe) if exe and exe.is_file() else []),
+                         log, job, info)
         if multi:
             ok = _portabilize_multi(multi, out_root, log, mode, manual_exe, job, info)
         else:
@@ -4123,7 +4145,7 @@ def portabilize(exe_path, out_root, log, mode="auto", manual_exe="", job=None, h
         # после распаковки, даже неудачной, и обязательно до удаления исходника в режиме R
         if mode != "launcher" and info.get("target") and Path(info["target"]).is_dir() \
                 and not (job and job.cancelled):
-            av_check([Path(info["target"])], log, job, info)
+            av_check(result_paths(Path(info["target"]), bool(info.get("staging_checked"))), log, job, info)
         if job and job.cancelled:
             status = "canceled"
         else:
