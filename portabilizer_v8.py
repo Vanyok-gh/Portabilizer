@@ -130,6 +130,7 @@ from pzp_msi import missing_source_files
 import pzp_disc
 import pzp_isc
 import pzp_isdone
+import pzp_av
 import pzp_defender
 import pzp_gog
 import pzp_look
@@ -3403,7 +3404,20 @@ def av_check(paths, log, job, info):
     if job:
         job.stage = "Проверка на вирусы"
         job.progress = None
-    pzp_defender.check(paths, log, prompt, job)
+    av = pzp_av.find(log, load_settings(), app_dir())
+    if av:
+        log(f"Подключён антивирус {av.label()} (протокол {av.protocol}).")
+
+        def av_prompt(kind, res):
+            answer = prompt(kind, res)
+            if kind == "suspicious" and answer == "open":
+                log("Открываю антивирус: решите там, что делать с файлом, и запустите работу заново."
+                    if pzp_av.open_gui(av) else "Антивирус не открылся.")
+                return False
+            return answer
+        pzp_defender.check(paths, log, av_prompt, job, scanner=pzp_av.scanner(av), name=av.label())
+    else:
+        pzp_defender.check(paths, log, prompt, job)
     if job and job.cancelled:
         raise JobCancelled()
 
@@ -4116,7 +4130,7 @@ def portabilize(exe_path, out_root, log, mode="auto", manual_exe="", job=None, h
 
 # ------------------------------------------------------------------ проверка новой версии
 
-APP_VERSION = "11.7"
+APP_VERSION = "11.8"
 UPDATE_URL = "https://api.github.com/repos/Vanyok-gh/Portabilizer/releases"
 
 
@@ -4852,6 +4866,17 @@ def gui(_hook=None, start_radical=False):
         if kind == "failed":
             return bool(ask_ui("askyesno", tr("Проверить не удалось"),
                                tr("Microsoft Defender не смог проверить:\n{0}\n\nПричина: {1}\n\nЭто НЕ означает, что файл чистый. Продолжить без проверки?", res.target, res.reason),
+                               icon="warning", default="no"))
+        if kind == "suspicious":
+            choice = ask_ui("askyesnocancel", tr("Подозрительный файл"),
+                            tr("Антивирус считает файл подозрительным:\n{0}\n\n{1}\n\nДа - открыть антивирус и разобраться там (работа остановится).\nНет - продолжить на свой риск.\nОтмена - остановить работу.", res.target, "\n".join(res.threats)),
+                            icon="warning", default="yes")
+            if choice is None:
+                return False
+            if choice:
+                return "open"
+            return bool(ask_ui("askyesno", tr("Подозрительный файл"),
+                               tr("Точно продолжить? Файл может навредить компьютеру."),
                                icon="warning", default="no"))
         ev, out = threading.Event(), {"v": "stop"}
 
@@ -6264,6 +6289,10 @@ def cli(argv):
         if kind == "failed":
             if "unscanned-ok" not in opts:
                 print("Чтобы работать без проверки, добавьте --unscanned-ok.")
+            return "unscanned-ok" in opts
+        if kind == "suspicious":
+            if "unscanned-ok" not in opts:
+                print("Файл подозрителен. Чтобы продолжить на свой риск, добавьте --unscanned-ok.")
             return "unscanned-ok" in opts
         return on_threat
 

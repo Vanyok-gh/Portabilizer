@@ -143,11 +143,12 @@ def quarantine(res: Result, log, job=None, tool=None, runner=_run) -> None:
             log(f"Defender убрал файл: {f}. Проверьте «Безопасность Windows» > «Журнал защиты».")
 
 
-def check(paths, log, prompt, job=None, scanner=scan) -> None:
+def check(paths, log, prompt, job=None, scanner=scan, name="Microsoft Defender") -> None:
     """Проверяет пути по очереди. prompt("threats", Result) -> "delete" | "quarantine" | "continue" | "stop";
-    prompt("failed", Result) -> True, если продолжать без проверки. Нельзя продолжать - ScanStop."""
+    prompt("failed", Result) -> True, если продолжать без проверки;
+    prompt("suspicious", Result) -> True, если продолжать на свой риск. Нельзя продолжать - ScanStop."""
     for path in paths:
-        log(f"Проверка Microsoft Defender: {path}")
+        log(f"Проверка {name}: {path}")
         res = scanner(path, job)
         if job and job.cancelled:
             return                                      # отмену обрабатывает вызывающий код
@@ -160,6 +161,12 @@ def check(paths, log, prompt, job=None, scanner=scan) -> None:
                 log("Продолжаю БЕЗ проверки по вашему решению.")
                 continue
             raise ScanStop("файл не проверен")
+        if res.status == "suspicious":
+            log("ПОДОЗРИТЕЛЬНЫЙ ФАЙЛ: " + ", ".join(res.threats))
+            if prompt("suspicious", res) is True:
+                log("Продолжаю с подозрительным файлом по вашему решению.")
+                continue
+            raise ScanStop("файл подозрительный")
         log("НАЙДЕНЫ УГРОЗЫ: " + ", ".join(res.threats))
         for f in res.files:
             log(f"  файл: {f}")

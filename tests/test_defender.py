@@ -86,10 +86,10 @@ try:
     def fake(path, job=None):
         seen.append(Path(path)); return D.Result("clean", path)
     real = D.check.__defaults__
-    D.check.__defaults__ = (None, fake)
+    D.check.__defaults__ = (None, fake, real[2])
     P.portabilize(str(src), str(tmp / "out"), lambda m: None, av_prompt=lambda k, r: "stop")
     check(seen[0] == src and seen[-1].name == "app_portable" and len(seen) == 2, f"порядок проверок {seen}")
-    D.check.__defaults__ = (None, lambda p, j=None: threat(p, [p]))
+    D.check.__defaults__ = (None, lambda p, j=None: threat(p, [p]), real[2])
     ok = P.portabilize(str(src), str(tmp / "out2"), lambda m: None, av_prompt=lambda k, r: "stop")
     check(not ok and src.exists() and not (tmp / "out2" / "app_portable").exists(), "угроза: распаковки нет")
     D.check.__defaults__ = real
