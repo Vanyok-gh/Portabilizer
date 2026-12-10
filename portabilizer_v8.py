@@ -2826,6 +2826,46 @@ def fix_fsgame_paths(app: Path, log) -> bool:
     return True
 
 
+# Строки о данных игры, которые у раздач GOG дописывает установщик: без него в fsgame.ltx их нет.
+XRAY_APPDATA_LINES = (
+    ("$app_data_root$", "true| false| $fs_root$| _appdata_\\"),
+    ("$game_saves$", "true| false| $app_data_root$| savedgames\\"),
+    ("$logs$", "true| false| $app_data_root$| logs\\"),
+    ("$screenshots$", "true| false| $app_data_root$| screenshots\\"),
+    ("$downloads$", "false| true| $app_data_root$| downloads\\"),
+    ("$mod_dir$", "false| false| $fs_root$| mods\\"),
+)
+
+
+def ensure_appdata_lines(app: Path, log) -> bool:
+    """fsgame.ltx из установщика GOG (Чистое небо) не содержит $app_data_root$ и путей сохранений и логов:
+    их дописывает сам установщик. Без них игра закрывается сразу после запуска
+    (assertion path_exist($app_data_root$)). Недостающие строки добавляются в начало файла,
+    оригинал остаётся как fsgame.ltx.orig."""
+    try:
+        root = xray_root(app)
+        if root is None:
+            return False
+        f = next((q for q in root.iterdir() if q.name.lower() == "fsgame.ltx" and q.is_file()), None)
+        if f is None:
+            return False
+        text = f.read_bytes().decode("latin-1")
+        have = {m.lower() for m in re.findall(r"(?m)^[ \t]*(\$\w+\$)[ \t]*=", text)}
+        if "$app_data_root$" in have or "$game_data$" not in have:
+            return False
+        block = "".join(f"{name} = {value}\r\n" for name, value in XRAY_APPDATA_LINES if name not in have)
+        orig = f.with_name(f.name + ".orig")
+        if not orig.exists():
+            shutil.copy2(f, orig)
+        f.write_bytes((block + text).encode("latin-1"))
+    except OSError as e:
+        log(f"fsgame.ltx не дополнен: {e}")
+        return False
+    log("В fsgame.ltx не было пути данных игры (его дописывает установщик): добавлены строки, сохранения, "
+        "настройки и логи будут в App\\_appdata_. Оригинал сохранён как fsgame.ltx.orig.")
+    return True
+
+
 _APPDATA_FULL = re.compile(r"^\s*\$app_data_root\$\s*=\s*([^|\r\n]*)\|\s*([^|\r\n]*)\|\s*([^|\r\n]*)(?:\|\s*([^\r\n]*))?")
 
 
@@ -3152,6 +3192,8 @@ def finish(target: Path, app: Path, main: Path, log, info=None, direct_unreal=Tr
         notes.append("fsgame.ltx заменён стандартным (App\\_appdata_)")
     if ensure_fsgame(app, log):
         notes.append("создан fsgame.ltx (путь сохранений: App\\_appdata_)")
+    if ensure_appdata_lines(app, log):
+        notes.append("fsgame.ltx дополнен путями сохранений (App\\_appdata_)")
     if fix_fsgame_paths(app, log):
         notes.append("fsgame.ltx: данные игры теперь в App\\_appdata_")
     if ensure_appdata_dir(app, log):
