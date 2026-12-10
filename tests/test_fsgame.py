@@ -156,5 +156,25 @@ check(P.fix_fsgame_paths(e, logs.append), "XR_3DA.exe тоже")
 P.fix_fsgame_paths(e, logs.append)
 check((e / "fsgame.ltx.orig").read_bytes() == b"keep", "уже существующий .orig не перезаписывается")
 
+# fsgame.ltx из установщика GOG: строк о данных игры нет вовсе
+GOG = (";abbreviation = recurs|notif|root|add\r\n"
+       "$arch_dir$ = false| false| $fs_root$\r\n"
+       "$game_data$ = false| true| $fs_root$| gamedata\\\r\n")
+logs = []
+a = fx(GOG, files=())
+check(P.ensure_appdata_lines(a, logs.append), "GOG: строки о данных игры добавлены")
+new = (a / "fsgame.ltx").read_bytes().decode("latin-1")
+check(new.startswith("$app_data_root$ = true| false| $fs_root$| _appdata_\\\r\n") and new.endswith(GOG),
+      "добавлены в начало, прежнее содержимое цело")
+check(all(n + " = " in new for n in ("$game_saves$", "$logs$", "$screenshots$")), "сохранения и логи")
+check((a / "fsgame.ltx.orig").read_bytes() == GOG.encode("latin-1"), "оригинал сохранён")
+check(not P.ensure_appdata_lines(a, logs.append), "повтор ничего не меняет")
+check(P.ensure_appdata_dir(a, logs.append) == a / "_appdata_", "после этого создаётся папка данных")
+a = fx("$game_data$ = x\r\n$logs$ = true| false| $app_data_root$| mylogs\r\n")
+check(P.ensure_appdata_lines(a, logs.append) and (a / "fsgame.ltx").read_text().count("$logs$ =") == 1,
+      "уже имеющиеся строки не дублируются")
+check(not P.ensure_appdata_lines(fx("custom"), logs.append), "незнакомый файл не трогаем")
+check(not P.ensure_appdata_lines(fx(None), logs.append), "нет fsgame.ltx: ничего")
+
 print("\nпровалов:", len(fails))
 sys.exit(1 if fails else 0)
