@@ -402,6 +402,14 @@ def _kill_tree(proc):
         proc.kill()
 
 
+def fmt_duration(seconds: float) -> str:
+    s = int(round(seconds))
+    h, m = s // 3600, s % 3600 // 60
+    if h:
+        return f"{h} ч {m} мин"
+    return f"{m} мин {s % 60} с" if m else f"{s} с"
+
+
 class Job:
     """Одна конвертация: пауза, продолжение, отмена, прогресс и контроль места на диске."""
 
@@ -411,7 +419,9 @@ class Job:
         self.paused = False
         self.pause_reason = ""
         self.progress = None            # 0..100 или None, если процент неизвестен
-        self.stage = ""
+        self._stage = ""
+        self._stage_since = 0.0
+        self.stage_times = []           # [(этап, секунды)] по порядку, паузы не считаются
         self.started = time.time()
         self.finished = False
         self.watch_path = None
@@ -423,6 +433,33 @@ class Job:
         self._pause_started = 0.0
         self._suspended = []
         self._lock = threading.Lock()
+
+    # --- этапы
+    @property
+    def stage(self) -> str:
+        return self._stage
+
+    @stage.setter
+    def stage(self, name: str):
+        if name == self._stage:
+            return
+        self._close_stage()
+        self._stage = name
+
+    def _close_stage(self):
+        now = self.active_elapsed
+        spent, self._stage_since = now - self._stage_since, now
+        name = self._stage or "Подготовка"
+        if self.stage_times and self.stage_times[-1][0] == name:
+            spent += self.stage_times.pop()[1]
+        self.stage_times.append((name, spent))
+
+    def time_report(self) -> list:
+        """Строки для журнала: сколько занял каждый этап и всё вместе."""
+        self._close_stage()
+        total = self.active_elapsed
+        lines = [f"  {name}: {fmt_duration(sec)}" for name, sec in self.stage_times if sec >= 1]
+        return ["Время по этапам:"] + lines + [f"  Всего: {fmt_duration(total)}"]
 
     # --- процесс
     def attach(self, proc):
@@ -3462,6 +3499,8 @@ def av_check(paths, log, job, info):
         pzp_defender.check(paths, log, prompt, job)
     if job and job.cancelled:
         raise JobCancelled()
+    if job:
+        job.stage = "Подготовка"        # чтобы время дальнейшей работы не записалось на проверку
 
 
 def av_sources(exe: Path) -> list:
@@ -4184,6 +4223,9 @@ def portabilize(exe_path, out_root, log, mode="auto", manual_exe="", job=None, h
         ok, status = False, "failed"
     finally:
         if job:
+            if mode != "launcher":
+                for line in job.time_report():
+                    log(line)
             job.finished = True
         if rec:
             history.update(rec["id"], status=status, finished=now_iso(),
