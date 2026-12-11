@@ -2659,8 +2659,23 @@ def create_desktop_shortcut(bat: Path, log) -> bool:
         return False
     if r.returncode != 0:
         log("Ярлык не создан (PowerShell вернул ошибку). Запустите Create_Shortcut.bat в папке результата.")
+        # PowerShell пишет ошибки в кодировке консоли (на русской Windows cp866)
+        err = (r.stderr or r.stdout or b"").decode("oem" if os.name == "nt" else "utf-8", "replace").strip()
+        if err:
+            log("Причина: " + err[:600])
         return False
+    refresh_desktop()
     return True
+
+
+def refresh_desktop():
+    """Просит проводник перерисовать значки: после удаления и повторного создания ярлыка с тем же именем
+    он иногда не появляется на рабочем столе, пока не нажать F5."""
+    try:
+        import ctypes
+        ctypes.windll.shell32.SHChangeNotify(0x08000000, 0, None, None)     # SHCNE_ASSOCCHANGED
+    except (AttributeError, OSError):
+        pass
 
 
 XRAY_EXES = ("xr_3da.exe", "xrengine.exe")      # движок X-Ray (разные версии движка)
