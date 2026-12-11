@@ -176,5 +176,30 @@ check(P.ensure_appdata_lines(a, logs.append) and (a / "fsgame.ltx").read_text().
 check(not P.ensure_appdata_lines(fx("custom"), logs.append), "незнакомый файл не трогаем")
 check(not P.ensure_appdata_lines(fx(None), logs.append), "нет fsgame.ltx: ничего")
 
+# язык игры из languages в localization (GOG, Чистое небо)
+def lang_game(dirs=("Ru", "Ge"), ltx="$arch_dir_localization$ = false| false| $fs_root$| localization\\\r\n"):
+    a = fx(ltx, files=())
+    for d in dirs:
+        (a / "languages" / d).mkdir(parents=True)
+        (a / "languages" / d / f"x{d.lower()}.db").write_bytes(d.encode())
+    return a
+
+
+logs = []
+P.set_lang("ru")
+a = lang_game()
+check(P.ensure_xray_language(a, logs.append) and [q.name for q in (a / "localization").iterdir()] == ["xru.db"],
+      "положен русский язык")
+check((a / "languages" / "Ru" / "xru.db").is_file() and "Ge" in logs[-1], "оригинал на месте, другие названы")
+check(not P.ensure_xray_language(a, logs.append), "повтор ничего не меняет")
+a = lang_game(dirs=("Ge",))
+check(P.ensure_xray_language(a, logs.append) and (a / "localization" / "xge.db").is_file(), "нет русского: что есть")
+P.XRAY_LANG_DIRS["ru"] = "ge"
+a = lang_game()
+check(P.ensure_xray_language(a, logs.append) and (a / "localization" / "xge.db").is_file(), "язык по интерфейсу")
+P.XRAY_LANG_DIRS["ru"] = "ru"
+check(not P.ensure_xray_language(lang_game(dirs=()), logs.append) and "неполный" in logs[-1], "нет языков: предупреждение")
+check(not P.ensure_xray_language(lang_game(ltx="$game_data$ = x\r\n"), logs.append), "игра без localization: не трогаем")
+
 print("\nпровалов:", len(fails))
 sys.exit(1 if fails else 0)
