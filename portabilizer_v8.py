@@ -2903,6 +2903,56 @@ def ensure_appdata_lines(app: Path, log) -> bool:
     return True
 
 
+# Папки языков в раздаче GOG (languages\\Ru, languages\\Ge, ...) для языка интерфейса Portabilizer.
+XRAY_LANG_DIRS = {"ru": "ru", "uk": "ru", "be": "ru", "en": "en", "de": "ge", "fr": "fr", "it": "it",
+                  "es": "sp", "pl": "pl"}
+
+
+def ensure_xray_language(app: Path, log) -> bool:
+    """Раздачи GOG (Чистое небо) держат озвучку и тексты в languages\\<язык>\\*.db, а в localization
+    их кладёт установщик. Без этого игра падает на заставке ("Can't open wave file ... intro_gsc.ogg").
+    Если в localization нет архивов, кладёт туда язык интерфейса Portabilizer (иначе русский,
+    иначе первый найденный): жёсткой ссылкой, а если нельзя - копией."""
+    try:
+        root = xray_root(app)
+        if root is None:
+            return False
+        fs = next((q for q in root.iterdir() if q.name.lower() == "fsgame.ltx" and q.is_file()), None)
+        if fs is None or "$arch_dir_localization$" not in fs.read_bytes().decode("latin-1").lower():
+            return False
+        loc = root / "localization"
+        if loc.is_dir() and any(q.is_file() and ".db" in q.name.lower() for q in loc.rglob("*")):
+            return False
+        found = {}
+        if (root / "languages").is_dir():
+            for d in sorted((root / "languages").iterdir()):
+                files = sorted(q for q in d.iterdir() if q.is_file() and ".db" in q.name.lower()) \
+                    if d.is_dir() else []
+                if files:
+                    found[d.name.lower()] = files
+        if not found:
+            log("Внимание: папка localization пуста, а языков в игре не найдено. Если игра не запустится "
+                "или будет без текста и озвучки, источник неполный.")
+            return False
+        want = XRAY_LANG_DIRS.get(get_lang(), "")
+        name = next((n for n in (want, "ru") if n in found), next(iter(found)))
+        loc.mkdir(exist_ok=True)
+        for src in found[name]:
+            dst = loc / src.name
+            try:
+                os.link(src, dst)
+            except OSError:
+                shutil.copy2(src, dst)
+    except OSError as e:
+        log(f"Язык игры не установлен: {e}")
+        return False
+    label = found[name][0].parent.name
+    others = ", ".join(v[0].parent.name for k, v in found.items() if k != name)
+    log(f"Язык игры: {label} (из languages\\{label} в localization, это обычно делает установщик)."
+        + (f" Есть также: {others} - чтобы сменить, замените файлы в localization." if others else ""))
+    return True
+
+
 _APPDATA_FULL = re.compile(r"^\s*\$app_data_root\$\s*=\s*([^|\r\n]*)\|\s*([^|\r\n]*)\|\s*([^|\r\n]*)(?:\|\s*([^\r\n]*))?")
 
 
@@ -3235,6 +3285,8 @@ def finish(target: Path, app: Path, main: Path, log, info=None, direct_unreal=Tr
         notes.append("fsgame.ltx: данные игры теперь в App\\_appdata_")
     if ensure_appdata_dir(app, log):
         notes.append("X-Ray: создана папка данных игры из fsgame.ltx")
+    if ensure_xray_language(app, log):
+        notes.append("X-Ray: язык игры положен в localization")
     if ensure_xray_renderer(app, log):
         notes.append("X-Ray: выбран рендер DirectX 11 (_appdata_\\user.ltx)")
     if ensure_xray_controls(app, log):
