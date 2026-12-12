@@ -494,3 +494,307 @@
 494	kaust
 495	fail
 496	Ei õnnestunud ja selle põhjuse jaoks pole valmis vihjet. Põhjus on tavaliselt ülalolevas logis viimastel ridadel. Kui ei saa aru, saatke portabilizer.log arendajale.
+497	{0} h {1} min
+498	{0} min {1} s
+499	{0} s
+500	Lahtipakkimine (ISDone)
+501	süsteemikomponentide installer (kaust redist jms)
+502	Installitud mängust ei leitud faili fsgame.ltx (tavaliselt loob selle installeri skript), seetõttu loodi standardne: salvestused ja logid lähevad kausta App\\_appdata_. Kui mäng kurdab teede üle, asendage see failiga installitud koopiast.
+503	fsgame.ltx asendati standardsega (teie märkeruudu järgi): salvestused, seaded ja logid lähevad kausta App\\_appdata_. Endine fail salvestati nimega fsgame.ltx.orig.
+504	Failis fsgame.ltx oli mänguandmete tee (salvestused, seaded, logid) määratud võõrale arvutile ({0}): see asendati kaustaga App\\_appdata_ mängu kõrval. Originaal salvestati nimega fsgame.ltx.orig.
+505	Failis fsgame.ltx puudus mänguandmete tee (selle lisab installer): read lisati, salvestused, seaded ja logid on kaustas App\\_appdata_. Originaal salvestati nimega fsgame.ltx.orig.
+506	X-Ray mootoril mäng DirectX 11 toega: failis _appdata_\\user.ltx valiti renderdaja renderer_r4 (DirectX 11). Vana DirectX 9 renderdaja ei kompileeri osal videokaartidel varjutajaid ja mäng sulgub videokaarti puudutava veaga. Kui videokaart ei toeta DirectX 10/11, asendage selles failis rida reaga renderer renderer_r1.
+507	X-Ray mootoril mäng: faili _appdata_\\user.ltx kirjutati vaikimisi juhtimine. Ilma selleta töötaksid klahvid alles pärast nupu «Vaikimisi» vajutamist seadetes.
+508	Viirusekontroll
+509	Valmis rakenduse kaust: {0}. Installerit selles pole, kopeerin kausta App.
+510	Kausta kopeerimine
+511	Kopeeritud faile: {0}.
+512	GOG: vaja on innoextracti ja 7-Zipi (7z.exe + 7z.dll).
+513	Installeri osad on puudu: {0}. Laadige need samasse kausta alla, muidu peatub lahtipakkimine või installimine poole peal.
+514	Mängu keel: {0} (kaustast languages\\{1} kausta localization, tavaliselt teeb seda installer).
+515	fsgame.ltx asendati standardsega (App\\_appdata_)
+516	loodud fsgame.ltx (salvestuste tee: App\\_appdata_)
+517	faili fsgame.ltx täiendati salvestuste teedega (App\\_appdata_)
+518	fsgame.ltx: mänguandmed on nüüd kaustas App\\_appdata_
+519	X-Ray: faili fsgame.ltx järgi loodi mänguandmete kaust
+520	X-Ray: mängu keel pandi kausta localization
+521	X-Ray: valitud DirectX 11 renderdaja (_appdata_\\user.ltx)
+522	X-Ray: vaikimisi juhtimine kirjutati faili _appdata_\\user.ltx
+523	HOIATUS: see on Unreal Engine mängu projektikaust, kuid Engine kausta kõrval pole. Ilma selleta sulgub mäng kohe pärast käivitamist (logis Saved\\Logs on «Failed to load DLL ../../../Engine/...»). Valige allikaks järgu juurkaust: kaust, kus Engine ja projektikaust on kõrvuti, või selle arhiiv.
+524	Unreal: Engine kaust puudub, mäng ei käivitu
+525	Ühendatud viirusetõrje {0} (protokoll {1}).
+526	valmis rakenduse kaust
+527	Määrake exe väljal 'Peamine exe' (tee kausta sees, näiteks bin\\game.exe) ja käivitage uuesti.
+528	--on-threat võtab väärtusi: stop, delete, quarantine, continue
+529	--on-threat=continue nõuab veel ka --yes. Midagi ei tehtud.
+530	  Kokku: {0}
+531	 (need on teistest osadest väiksemad). Laadige need uuesti alla.
+532	fsgame.ltx jäi loomata: {0}
+533	fsgame.ltx jäi asendamata: {0}
+534	fsgame.ltx jäi parandamata: {0}
+535	fsgame.ltx jäi täiendamata: {0}
+536	Tähelepanu: kaust localization on tühi ja mängust ei leitud ühtegi keelt. Kui mäng ei käivitu või on ilma teksti ja heliridadeta, on allikas puudulik.
+537	Mängu keelt ei installitud: {0}
+538	 Saadaval on ka: {0} - vahetamiseks asendage failid kaustas localization.
+539	Failis fsgame.ltx määratud mänguandmete kausta polnud olemas, see loodi: {0}. Ilma selleta sulgub X-Ray mootor veaga path_exist($app_data_root$).
+540	Mänguandmete kaust jäi loomata: {0}
+541	DirectX 11 renderdajaga user.ltx jäi loomata: {0}
+542	Vaikimisi juhtimist ei kirjutatud faili user.ltx: {0}
+543	Faili Install_redist.bat loomine ei õnnestunud: {0}
+544	Mugavuseks loodi Install_redist.bat: see installib leitud komponendid vaikselt (käivitage administraatorina, üks kord arvutis, kus mäng on).
+545	Unreal Engine projektikaust: kõrvalt leiti Engine ({0}), võtan selle kaasa. Struktuur kaustas App: {1}\\ ja Engine\\.
+546	Kopeerimine ei õnnestunud: {0}: {1}
+547	Viirusekontroll peatas töö: {0}. Ärge käivitage tulemusest midagi.
+548	viirusekontroll: {0}
+549	Aeg etappide kaupa:
+550	Osade tühjad failid: 
+551	Paistab, et alla laadimata: 
+552	Põhjus: 
+553	X-Ray mängus pole avatud faili default_controls.ltx (andmed on tõenäoliselt failides gamedata.db*). Kui klahvid esimesel käivitusel ei tööta, avage üks kord Seaded → Juhtimine ja vajutage «Vaikimisi».
+554	Kaustas pole installerit (msi, Inno, NSIS, WiX) ega ühtegi exe-faili: pole midagi koostada. Andke ette installer, arhiiv või valmis programmiga kaust.
+555	Valige programmi või mängu kaust
+556	X-Ray: asenda fsgame.ltx standardsega (kui mäng teede tõttu ei käivitu)
+557	Kahtlane fail
+558	Viirusetõrje peab faili kahtlaseks:\n{0}\n\n{1}\n\nJah - ava viirusetõrje ja lahenda seal (töö peatub).\nEi - jätka omal riisikol.\nTühista - peata töö.
+559	Leiti ohte
+560	Liidese suurus:
+561	Akna läbipaistvus:
+562	Kontrollita töötamiseks lisage --unscanned-ok.
+563	Fail on kahtlane. Omal riisikol jätkamiseks lisage --unscanned-ok.
+564	Avan viirusetõrje: otsustage seal, mida failiga teha, ja käivitage töö uuesti.
+565	Viirusetõrje ei avanenud.
+566	Arhiivi eraldi ei kontrollita (nii on kiirem): kontrollin lahtipakitut.
+567	Vali kaust...
+568	Kontrollimine ei õnnestunud
+569	Microsoft Defender ei saanud kontrollida:\n{0}\n\nPõhjus: {1}\n\nSee EI tähenda, et fail on puhas. Kas jätkata kontrollita?
+570	Kas tõesti jätkata? Fail võib arvutit kahjustada.
+571	Kustuta
+572	pilti ei saa lugeda
+573	Pildi kasutamine ei õnnestunud: {0}
+574	Vali taustapilt...
+575	Eemalda pilt
+576	Kõigepealt oodake ülesande lõppu või katkestage see.
+577	GOG installer: mäng on .bin-failides (RAR-köited), pakin need lahti installerit käivitamata.
+578	Kõrval on archives.cfg: repack pakitakse lahti ISDone mootoriga, ilma installerita.
+579	Installer ei töötanud. ISDone repacki puhul proovin selle mootorit otse.
+580	Pildid
+581	Uus aken (Qt)
+582	GOG-i .bin-failide lahtipakkimine ei õnnestunud. Installerit ma ei käivita, et õigusi ei küsitaks.
+583	Lahtipakkimine ISDone mootoriga ei õnnestunud. Repacki installer administraatoriõigusteta ei käivitu, seetõttu vaikset installimist ei proovi (muidu tuleksid UAC päringud). Otsige põhjust ülalt logist: parool failis archives.cfg, arhiivide loend, konfiguratsioon arc*.ini, kettaruum.
+584	Kas tõesti jätkata? Ohtu sisaldav fail võib arvutit kahjustada.
+585	Ohud:\n{0}\n\nFailid:\n{1}\n\n«Kustuta» eemaldab need failid jäädavalt. Akna sulgemine peatab töö ega puuduta midagi.
+586	Karantiini
+587	Jätka ikkagi
+588	Installer, arhiiv või programm
+589	Programmi või mängu kaust
+590	Peamine exe
+591	Programmid (*.exe)
+592	Sulge
+593	Fail või kaust:
+594	Õmbluseta animatsioon: lõpp läheb sujuvalt üle alguseks
+595	Liikuv taust (kui pilti pole)
+596	Vana versioon
+597	Vana Tkinteri aken: režiim R, mitu ketast
+598	Pilt
+599	Animeeritud pilt
+600	Peamine programm:
+601	\n\nTöö on pausil.
+602	Valmis.
+603	Ei õnnestunud. Üksikasjad on logis.
+604	Kas peatada töö?
+605	Käivitamine:
+606	Nuppude, vahekaartide ja paneelide läbipaistvus:
+607	Vali pilt...
+608	Lisa animeeritud pilt...
+609	Liikuva tausta tüüp:
+610	Lained
+611	Värvilaigud
+612	Animatsioon
+613	Kuhu tulemus panna
+614	\n\nFailid:\n{0}\n\n«Kustuta» eemaldab need failid jäädavalt.
+615	Otsetee
+616	Kas luua töölauale otsetee «{0}»?
+617	Tühista töö
+618	Paus: vabastage ruumi ja vajutage aknas «Jätka».
+619	Kas katkestada ülesanne ja väljuda?
+620	Fail...
+621	Kaust...
+622	Vali...
+623	Jah
+624	Ei
+625	Microsoft Defender ei saanud kontrollida:\n{0}\n\nPõhjus: {1}\n\nSee EI tähenda, et fail on puhas.
+626	Viirusetõrje peab faili kahtlaseks:\n{0}\n\n
+627	Ohud:\n
+628	Peata
+629	see pole animatsioon või faili ei saa lugeda
+630	Ava viirusetõrje
+631	Jätka omal riisikol
+632	Pane mängu kõrvale
+633	Jäta vahele
+634	Loo
+635	Välju
+636	Jätka kontrollita
+637	Jah, jätka
+638	Alusta ikkagi
+639	ei vasta Portabilizeri protokolli järgi (väli protocol puudub)
+640	protokolli versiooni {0} ei toetata (vaja on {1}-{2})
+641	viirusetõrje ei saanud kontrollida
+642	ei vastanud käsule --protocol ({0})
+643	vastuses on vale protokolli versioon
+644	Viirusetõrje {0} jäeti vahele: {1}
+645	protokolli versiooni {0} ei toetata
+646	nimetu
+647	viirusetõrje ei tagastanud tulemust (kood {0})
+648	viirusetõrje vastas koodiga {0}
+649	faili pole kohal
+650	vaadake viirusetõrjet
+651	viirusetõrje ei käivitunud: {0}
+652	cab-pakkimist {0} ei toetata
+653	vigane MSZIP-plokk
+654	Ei õnnestunud kindlaks teha, millised failid kustutada: midagi ei kustutatud. Eemaldage need käsitsi.
+655	Karantiini panemine ei õnnestunud: avage «Windowsi turve» ja lahendage käsitsi.
+656	Kontroll {0}: {1}
+657	leiti ohte
+658	Defender jättis faili kontrollimata
+659	Microsoft Defenderit ei leitud
+660	faili pole kohal (võimalik, et viirusetõrje on selle juba eemaldanud)
+661	Kustutatud: {0}
+662	Defender ei eemaldanud faili, see on kohal: {0}
+663	Defender eemaldas faili: {0}. Vaadake «Windowsi turve» > «Kaitseajalugu».
+664	Ohte ei leitud (see ei taga ohutust).
+665	Kontrollimine ei õnnestunud: {0}
+666	faili ei kontrollitud
+667	fail on kahtlane
+668	LEITI OHTE: 
+669	  fail: {0}
+670	Jätkan teie otsusel ohtudest hoolimata.
+671	nime ei tuvastatud
+672	MpCmdRun ei käivitunud: {0}
+673	Jätkan teie otsusel kontrollita.
+674	KAHTLANE FAIL: 
+675	Jätkan teie otsusel kahtlase failiga.
+676	tagastuskood {0}. {1}
+677	Ühilduvuspaik «{0}»: {1} - {2}
+678	Msi kõrvalt ei leitud: {0} (see on kettal {1}). Pange see installeri kõrvale või ketta {2} naaberkausta.
+679	Kettafailid: {0} tk teisaldati kaustast {1} kausta {2}
+680	Kabinet {0} (ketas {1}) leiti asukohast {2} ja ühendati installeriga.
+681	INI: {0} kirjutamine ei õnnestunud ({1})
+682	Paik {0}: kirjutamine ei õnnestunud ({1})
+683	Ühendamine ei õnnestunud: {0}: {1}
+684	GOG: 7-Zip ei suutnud .bin-failist arhiivi avada.
+685	GOG: mängu ID lugemine installerist ei õnnestunud.
+686	GOG: installeris pole mängu ID-d, arhiivi parooli ei saa kätte.
+687	Kõvalinki ei saa luua, kopeerin faili {0} (võtab kettaruumi).
+688	GOG: köidete ettevalmistamine ei õnnestunud: {0}
+689	fail data{0}.cab puudub faili data1.cab kõrvalt ({1})
+690	kõrval pole InstallShieldi faile data1.hdr / data1.cab
+691	kabinetist ei leitud mängufaile
+692	kettal puuduvad failid, mis asuvad kabinetist eraldi ({0}): {1}. Kopeerige kogu ketas, mitte ainult data1.cab ja data2.cab
+693	Rühm {0}: failid pandi kausta {1} kabineti struktuuri järgi (oletus: installeri skript on krüptitud). Kui mäng oma faile ei leia, tõstke need käsitsi ümber.
+694	InstallShield {0}: mängufaile {1}, {2:.0f} MB; vahele jäetud installeri rühmad: 
+695	InstallShieldi päis on liiga lühike
+696	see pole InstallShieldi päis (signatuur ISc( puudub)
+697	InstallShield {0} pole toetatud (vaja on versioone 6-16)
+698	päises pole failitabelit (faili data1.cab kõrvale on vaja faili data1.hdr)
+699	InstallShieldi failitabel on rikutud
+700	{0}: fail on «hägustatud» (FILE_OBFUSCATED), selliseid veel ei toetata
+701	failis data1.cab pole päist: pange kõrvale data1.hdr
+702	{0} on vajalikust lühem ({1} < {2} baiti): fail on köidete vahel tükeldatud või köide pole täielikult alla laaditud
+703	{0}: saadi {1} baiti {2} asemel
+704	{0}: MD5 kontrollsumma ei klapi (köide rikutud?)
+705	{0}: välist faili ei leitud kabineti kõrvalt
+706	{0}: ootamatu köite lõpp
+707	{0}: andmeplokk on rikutud
+708	Viga: 
+709	{0}: lahtipakkimise viga ({1})
+710	Windows ei luba koostatud lahtipakkijat käivitada (WinError 5, «Juurdepääs keelatud»): selles arvutis keelab poliitika uute ja muudetud programmide käivitamise. ISDone repacki lahtipakkimine pole siin võimalik: selleks on vaja nii äsja koostatud lahtipakkijat kui ka parandatud kompressoreid, mille selline poliitika samuti blokeerib. Tehke portatiivne kaust teises arvutis, kus sellist keeldu pole, ja tooge see siia.
+711	Sobis konfiguratsioon {0}: kirjutatud faili {1} (CfgName), järgmisel korral proovitakse seda esimesena.
+712	Hangin mootori failid innounpi abil.
+713	innounp.exe ei leitud, proovin innoextracti: ISDone mootori jaoks pole seda kontrollitud.
+714	Hoiatus: records.inf ei leitud, lahtipakkimine ei pruugi õnnestuda.
+715	csc.exe ei leitud (.NET Framework 4 on Windowsi osa): C# koodi pole millega kompileerida.
+716	Lahtipakkija koostamine ei õnnestunud.
+717	ISDone lahtipakkimine töötab ainult Windowsis.
+718	Repacki seaded: {0}
+719	Faili {0} installeri kõrval pole: proovin ilma paroolita ja kõigi .bin-failidega (see on oletus). Kui arhiividel on parool, pange kõrvale {1} sisuga $PasswordHex = '...' (hex) ja $Archives = @('data.bin', ...).
+720	Installeri kõrval pole .bin-faile: pole midagi lahti pakkida.
+721	Vähe ruumi: kettal on {0:.1f} GB, lahtipakkimiseks on vaja umbes {1:.1f} GB ({2} arhiivide mahust). FreeArc ei oska poole pealt jätkata, seega vabastage pigem ruumi või valige teine ketas.
+722	Konfiguratsiooni kirjutamine faili {0} ei õnnestunud: {1}
+723	Kompressoreid parandati, et need töötaksid ilma administraatorita: 
+724	Vaja on faili innounp.exe (pange kõrvale või kausta tools/) või innoextract.exe.
+725	. Seega pole see ISDone repack või faile ei saadud täielikult kätte.
+726	Failis {0} on PasswordHex valesti kirjas (vaja on hex-märkide paare, näiteks 03050304).
+727	Arhiive ei leitud: 
+728	Hoiatus: tees {0} on mitteladina märke. ISDone töötab ANSI-teedega ning kirillitsa ja muude märkidega ei pruugi lahti pakkida.
+729	Installeris pole arhiivide konfiguratsiooni (arc.ini / arc,1.ini).
+730	Pakin lahti {0} arhiivi, konfiguratsioon {1} ({2:.1f} GB arhiive, see võib võtta tunde)...
+731	Installerist ei leitud mootori faile: 
+732	srep/lolz mälu on vähendatud (cls.ini), et saalefail ei paisuks.
+733	ISDone näitas veaakent: lahtipakkimist ei loeta õnnestunuks.
+734	Mootor teatas toetamata pakkimismeetodist: proovin järgmist konfiguratsiooni.
+735	Parool ei sobinud. Kontrollige PasswordHex väärtust failis {0}.
+736	Tõrge {0:.0f} s jooksul: nii juhtub vale arhiivikonfiguratsiooniga. Proovin järgmist (see on heuristika, programm ISDone veateksti ei näe).
+737	Lahtipakkimine ei õnnestunud. Tööfailid jäeti kausta 
+738	Mootori teade: 
+739	 (selles $PasswordHex hex-kujul) installeri kõrvale või kausta bin.
+740	Tõrge {0:.0f} s jooksul, konfiguratsioonid said otsa. Enamasti juhtub nii, kui arhiividel on parool, aga seda ei antud: kontrollige 
+741	köite deskriptor rikkus sektori suurust
+742	\nValmis: {0} ({1:.1f} MB)
+743	Kausta ei leitud: {0}
+744	Kasutamine: python pzp_iso.py KAUST TÕMMIS.iso KÖITE_SILT
+745	Tõmmisefaili ei tohi salvestada kausta, millest seda koostatakse.
+746	\nViga:
+747	Kausta {0} lugemine ei õnnestunud: {1}
+748	Katkestatud.
+749	Fail {0} on suurem kui 4 GB: ISO 9660 vorming seda ei mahuta.
+750	Fail muutus kirjutamise ajal: {0}
+751	vaja on PNG-pilti
+752	vigane Huffmani kood
+753	vigane Huffmani puu
+754	akna suurust 2^{0} ei toetata
+755	viide väljapoole akent
+756	vaste ületab ploki piiri
+757	tundmatu LZX-ploki tüüp
+758	pole OLE2
+759	Allikat ei leitud: {0}
+760	Ketas {0}: võtan kausta {1}.
+761	Ketas {0}: pakin lahti {1}.
+762	Ketas {0}: panen faili {1}.
+763	Lahtipakkimine ei õnnestunud: {0}.
+764	(mitteprinditavad märgid)
+765	Parool kirjutati faili {0}. Kui see ei sobi, parandage selles failis PasswordHex.
+766	Parooli otsing: vaja on faili innounp.exe (pange kõrvale või kausta tools/).
+767	Otsin installeri skriptist arhiivide parooli.
+768	Installeri skriptist parooli ei leitud: lahtipakkimine toimub ilma selleta.
+769	Leiti arhiivide parool: {0} [HEX: {1}]
+770	Parooli otsing: installeri skripti (CompiledCode) ei õnnestunud välja võtta.
+771	 (variant kaudsete tunnuste põhjal, ei pruugi sobida)
+772	  teine variant: HEX {0}
+773	{0} kirjutamine installeri kõrvale ei õnnestunud: {1}
+774	Parooli otsing: {0} lugemine ei õnnestu: {1}
+775	Kustuta ja alusta
+776	Sinine (Qt näidis)
+777	Radikaalne versioon (risk).\n\nLähtefail ei jää alles: pärast edukat koostamist KUSTUTATAKSE lähtefail (kõik arhiivi köited), lähtekaustad ja mitu ketast ning ajutised koopiad. Portatiivne kaust luuakse lähtefaili kõrvale.\n\nKustutamine toimub alles pärast kontrolli, ketta juurkausta ja kasutaja kaustu ei kustutata kunagi. Kui teisaldamine poole pealt katkestada, jääb lähtekaust puudulikuks, ja kustutatut tagasi ei saa. Enne iga käivitust küsib programm kinnitust. 
+778	See versioon on juba aktiivne.
+779	Asenda
+780	kaust Data puudub
+781	failis Install.lua pole failide loendit
+782	VC++ 2005: pole Windows, jätan vahele (kui msvcr80.dll puudub, pange see mängu kõrvale).
+783	Install.lua puudub
+784	VC++ 2005: kaustas Data pole vajaliku käituskeskkonnaga faili vcredist.zip - jätan vahele.
+785	VC++ 2005: expand.exe tagastas koodi {0}
+786	VC++ 2005 SP1: mängu kõrvale pandi {0} käituskeskkonna faili.
+787	VC++ 2005: käituskeskkonna arhiivist vajalikke faile ei leitud.
+788	VC++ 2005: käituskeskkonna ettevalmistamine ei õnnestunud ({0})
+789	Install.lua.zip on tühi
+790	tühi zip
+791	Vähe ruumi: vaja on umbes {0} MB, vaba on {1} MB
+792	: viga ({0})
+793	Visual C++: {0} {1} ({2}) pandi mängu kõrvale, administraatoriõigusi pole vaja.
+794	Visual C++ {0} {1}: komplekti ei saa lugeda ({2})
+795	fail on päisest lühem
+796	toetatakse ainult truecolor-vormingut (tüübid 2 ja 10)
+797	toetatakse 24 ja 32 bitti
+798	kummaline suurus
+799	andmeid on vajalikust vähem
+800	RLE katkes
