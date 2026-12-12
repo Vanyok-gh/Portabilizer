@@ -494,3 +494,307 @@
 494	map
 495	bestand
 496	Dat is niet gelukt, en voor deze oorzaak is er geen kant-en-klare tip. De oorzaak staat meestal in de laatste regels van het logboek hierboven. Als het onduidelijk is, stuur portabilizer.log naar de ontwikkelaar.
+497	{0} u {1} min
+498	{0} min {1} s
+499	{0} s
+500	Uitpakken (ISDone)
+501	installatieprogramma voor systeemonderdelen (map redist e.d.)
+502	In het geïnstalleerde spel is geen fsgame.ltx gevonden (dat wordt meestal door het installatiescript gemaakt), daarom is een standaardbestand gemaakt: opgeslagen spellen en logboeken komen in App\\_appdata_. Als het spel over paden klaagt, vervang het dan door het bestand uit een geïnstalleerde kopie.
+503	fsgame.ltx is vervangen door het standaardbestand (vanwege uw vinkje): opgeslagen spellen, instellingen en logboeken komen in App\\_appdata_. Het oude bestand is bewaard als fsgame.ltx.orig.
+504	In fsgame.ltx verwees het pad voor spelgegevens (opgeslagen spellen, instellingen, logboeken) naar andermans computer ({0}): vervangen door App\\_appdata_ naast het spel. Het origineel is bewaard als fsgame.ltx.orig.
+505	In fsgame.ltx ontbrak het pad voor spelgegevens (het installatieprogramma voegt dat toe): regels toegevoegd, opgeslagen spellen, instellingen en logboeken komen in App\\_appdata_. Het origineel is bewaard als fsgame.ltx.orig.
+506	Spel op de X-Ray-engine met DirectX 11-ondersteuning: in _appdata_\\user.ltx is de renderer renderer_r4 (DirectX 11) gekozen. De oude DirectX 9-renderer compileert op sommige videokaarten geen shaders, waarna het spel sluit met een fout over de videokaart. Ondersteunt de videokaart geen DirectX 10/11, vervang dan in dit bestand de regel door renderer renderer_r1.
+507	Spel op de X-Ray-engine: de standaardbesturing is in _appdata_\\user.ltx geschreven. Zonder dit zouden de toetsen pas werken na een klik op „Standaard” in de instellingen.
+508	Viruscontrole
+509	Kant-en-klare toepassingsmap: {0}. Er zit geen installatieprogramma in, ik kopieer naar App.
+510	Map kopiëren
+511	Bestanden gekopieerd: {0}.
+512	GOG: innoextract en 7-Zip (7z.exe + 7z.dll) zijn nodig.
+513	Er ontbreken delen van het installatieprogramma: {0}. Download ze naar dezelfde map, anders stopt het uitpakken of installeren halverwege.
+514	Taal van het spel: {0} (uit languages\\{1} naar localization, dat doet meestal het installatieprogramma).
+515	fsgame.ltx vervangen door het standaardbestand (App\\_appdata_)
+516	fsgame.ltx gemaakt (pad voor opgeslagen spellen: App\\_appdata_)
+517	fsgame.ltx aangevuld met paden voor opgeslagen spellen (App\\_appdata_)
+518	fsgame.ltx: spelgegevens staan nu in App\\_appdata_
+519	X-Ray: map voor spelgegevens uit fsgame.ltx gemaakt
+520	X-Ray: taal van het spel in localization geplaatst
+521	X-Ray: DirectX 11-renderer gekozen (_appdata_\\user.ltx)
+522	X-Ray: standaardbesturing geschreven in _appdata_\\user.ltx
+523	LET OP: dit is de projectmap van een Unreal Engine-spel, maar er staat geen map Engine naast. Zonder die map sluit het spel direct na het starten (in het logboek Saved\\Logs staat „Failed to load DLL ../../../Engine/...”). Kies als bron de hoofdmap van de build: de map waarin Engine en de projectmap naast elkaar staan, of het archief ervan.
+524	Unreal: map Engine ontbreekt, het spel start niet
+525	Antivirus {0} verbonden (protocol {1}).
+526	kant-en-klare toepassingsmap
+527	Geef de exe op in het veld 'Hoofd-exe' (pad binnen de map, bijvoorbeeld bin\\game.exe) en start opnieuw.
+528	--on-threat accepteert: stop, delete, quarantine, continue
+529	--on-threat=continue vereist ook --yes. Er is niets gedaan.
+530	  Totaal: {0}
+531	 (ze zijn kleiner dan de andere delen). Download ze opnieuw.
+532	fsgame.ltx niet gemaakt: {0}
+533	fsgame.ltx niet vervangen: {0}
+534	fsgame.ltx niet gecorrigeerd: {0}
+535	fsgame.ltx niet aangevuld: {0}
+536	Let op: de map localization is leeg en er zijn geen talen in het spel gevonden. Als het spel niet start of zonder tekst en stemmen draait, is de bron onvolledig.
+537	Taal van het spel niet ingesteld: {0}
+538	 Ook beschikbaar: {0} - vervang de bestanden in localization om te wisselen.
+539	De map voor spelgegevens uit fsgame.ltx bestond niet en is gemaakt: {0}. Zonder die map sluit de X-Ray-engine met de fout path_exist($app_data_root$).
+540	Map voor spelgegevens niet gemaakt: {0}
+541	user.ltx met DirectX 11-renderer niet gemaakt: {0}
+542	Standaardbesturing niet in user.ltx geschreven: {0}
+543	Kan Install_redist.bat niet maken: {0}
+544	Voor het gemak is Install_redist.bat gemaakt: dit installeert de gevonden onderdelen stil (als administrator uitvoeren, eenmalig op de computer met het spel).
+545	Projectmap van Unreal Engine: Engine staat ernaast ({0}), die neem ik ook mee. Structuur in App: {1}\\ en Engine\\.
+546	Kan {0} niet kopiëren: {1}
+547	Gestopt door de viruscontrole: {0}. Voer niets uit het resultaat uit.
+548	viruscontrole: {0}
+549	Tijd per fase:
+550	Lege deelbestanden: 
+551	Waarschijnlijk niet volledig gedownload: 
+552	Reden: 
+553	In dit X-Ray-spel is er geen los bestand default_controls.ltx (de gegevens staan waarschijnlijk in gamedata.db*). Werken de toetsen niet bij de eerste start, open dan eenmaal Instellingen → Besturing en klik op „Standaard”.
+554	In de map staat geen installatieprogramma (msi, Inno, NSIS, WiX) en geen enkele exe: er is niets om te bouwen. Geef een installatieprogramma, archief of map met een kant-en-klaar programma op.
+555	Kies de map met het programma of spel
+556	X-Ray: fsgame.ltx vervangen door het standaardbestand (als het spel door paden niet start)
+557	Verdacht bestand
+558	De antivirus vindt het bestand verdacht:\n{0}\n\n{1}\n\nJa - de antivirus openen en het daar afhandelen (het werk stopt).\nNee - doorgaan op eigen risico.\nAnnuleren - het werk stoppen.
+559	Bedreigingen gevonden
+560	Grootte van de interface:
+561	Doorzichtigheid van het venster:
+562	Voeg --unscanned-ok toe om zonder controle te werken.
+563	Het bestand is verdacht. Voeg --unscanned-ok toe om op eigen risico door te gaan.
+564	Ik open de antivirus: beslis daar wat er met het bestand moet gebeuren en start het werk opnieuw.
+565	De antivirus is niet geopend.
+566	Het archief wordt niet apart gecontroleerd (sneller zo): ik controleer de uitgepakte bestanden.
+567	Map kiezen...
+568	Controle mislukt
+569	Microsoft Defender kon het volgende niet controleren:\n{0}\n\nReden: {1}\n\nDit betekent NIET dat het bestand schoon is. Doorgaan zonder controle?
+570	Echt doorgaan? Het bestand kan de computer beschadigen.
+571	Verwijderen
+572	afbeelding kan niet worden gelezen
+573	Kan de afbeelding niet gebruiken: {0}
+574	Achtergrondafbeelding kiezen...
+575	Afbeelding verwijderen
+576	Wacht eerst tot de taak klaar is of breek deze af.
+577	GOG-installatieprogramma: het spel zit in .bin (RAR-volumes), ik pak ze uit zonder het installatieprogramma te starten.
+578	Er staat een archives.cfg naast: de repack wordt met de ISDone-engine uitgepakt, zonder installatieprogramma.
+579	Het installatieprogramma werkte niet. Voor een ISDone-repack probeer ik de engine rechtstreeks.
+580	Afbeeldingen
+581	Nieuw venster (Qt)
+582	Uitpakken van de GOG-.bin is mislukt. Ik start het installatieprogramma niet, om een rechtenverzoek te voorkomen.
+583	Uitpakken met de ISDone-engine is mislukt. Het installatieprogramma van de repack start niet zonder administratorrechten, dus probeer ik geen stille installatie (anders volgen UAC-verzoeken). Zoek de oorzaak hierboven in het logboek: wachtwoord in archives.cfg, lijst van archieven, configuratie arc*.ini, schijfruimte.
+584	Echt doorgaan? Een bestand met een bedreiging kan de computer beschadigen.
+585	Bedreigingen:\n{0}\n\nBestanden:\n{1}\n\n„Verwijderen” wist deze bestanden voorgoed. Het venster sluiten stopt het werk en raakt niets aan.
+586	In quarantaine
+587	Toch doorgaan
+588	Installatieprogramma, archief of programma
+589	Map met programma of spel
+590	Hoofd-exe
+591	Programma's (*.exe)
+592	Sluiten
+593	Bestand of map:
+594	Naadloze animatie: het einde loopt vloeiend over in het begin
+595	Bewegende achtergrond (als er geen afbeelding is)
+596	Oude versie
+597	Oud Tkinter-venster: modus R, meerdere schijven
+598	Afbeelding
+599	Geanimeerde afbeelding
+600	Hoofdprogramma:
+601	\n\nHet werk is gepauzeerd.
+602	Klaar.
+603	Mislukt. Details staan in het logboek.
+604	Het werk stoppen?
+605	Starten:
+606	Doorzichtigheid van knoppen, tabbladen en panelen:
+607	Afbeelding kiezen...
+608	Geanimeerde afbeelding toevoegen...
+609	Type bewegende achtergrond:
+610	Golven
+611	Kleurvlekken
+612	Animatie
+613	Waar het resultaat komt
+614	\n\nBestanden:\n{0}\n\n„Verwijderen” wist deze bestanden voorgoed.
+615	Snelkoppeling
+616	Snelkoppeling „{0}” op het bureaublad maken?
+617	Werk annuleren
+618	Pauze: maak ruimte vrij en klik in het venster op „Doorgaan”.
+619	De taak afbreken en afsluiten?
+620	Bestand...
+621	Map...
+622	Kiezen...
+623	Ja
+624	Nee
+625	Microsoft Defender kon het volgende niet controleren:\n{0}\n\nReden: {1}\n\nDit betekent NIET dat het bestand schoon is.
+626	De antivirus vindt het bestand verdacht:\n{0}\n\n
+627	Bedreigingen:\n
+628	Stoppen
+629	dit is geen animatie of het bestand kan niet worden gelezen
+630	Antivirus openen
+631	Doorgaan op eigen risico
+632	Naast het spel plaatsen
+633	Overslaan
+634	Maken
+635	Afsluiten
+636	Doorgaan zonder controle
+637	Ja, doorgaan
+638	Toch starten
+639	reageert niet volgens het Portabilizer-protocol (veld protocol ontbreekt)
+640	protocolversie {0} wordt niet ondersteund ({1}-{2} vereist)
+641	de antivirus kon niet controleren
+642	reageerde niet op --protocol ({0})
+643	ongeldige protocolversie in het antwoord
+644	Antivirus {0} overgeslagen: {1}
+645	protocolversie {0} wordt niet ondersteund
+646	naamloos
+647	de antivirus gaf geen resultaat terug (code {0})
+648	de antivirus antwoordde met code {0}
+649	het bestand staat er niet meer
+650	zie de antivirus
+651	de antivirus is niet gestart: {0}
+652	cab-compressie {0} wordt niet ondersteund
+653	ongeldig MSZIP-blok
+654	Kan niet bepalen welke bestanden verwijderd moeten worden: er is niets verwijderd. Verwijder ze handmatig.
+655	In quarantaine plaatsen is mislukt: open „Windows-beveiliging” en handel het handmatig af.
+656	Controle van {0}: {1}
+657	bedreigingen gevonden
+658	Defender heeft het bestand overgeslagen zonder het te controleren
+659	Microsoft Defender niet gevonden
+660	het bestand staat er niet meer (mogelijk al door de antivirus verwijderd)
+661	Verwijderd: {0}
+662	Defender heeft het bestand niet verwijderd, het staat er nog: {0}
+663	Defender heeft het bestand verwijderd: {0}. Controleer „Windows-beveiliging” > „Beveiligingsgeschiedenis”.
+664	Geen bedreigingen gevonden (dit is geen garantie voor veiligheid).
+665	Controle mislukt: {0}
+666	bestand niet gecontroleerd
+667	verdacht bestand
+668	BEDREIGINGEN GEVONDEN: 
+669	  bestand: {0}
+670	Op uw beslissing ga ik ondanks de bedreigingen door.
+671	naam niet herkend
+672	MpCmdRun is niet gestart: {0}
+673	Op uw beslissing ga ik ZONDER controle door.
+674	VERDACHT BESTAND: 
+675	Op uw beslissing ga ik door met het verdachte bestand.
+676	retourcode {0}. {1}
+677	Compatibiliteitspatch „{0}”: {1} - {2}
+678	{0} niet gevonden naast de msi (het staat op schijf {1}). Plaats het naast het installatieprogramma of in de aangrenzende map van schijf {2}.
+679	Bestanden van de schijf: {0} verplaatst van {1} naar {2}
+680	Cabinetbestand {0} (schijf {1}) gevonden in {2} en aan het installatieprogramma gekoppeld.
+681	INI: kan {0} niet schrijven ({1})
+682	Patch {0}: schrijven mislukt ({1})
+683	Kan {0} niet koppelen: {1}
+684	GOG: 7-Zip kon het archief uit .bin niet openen.
+685	GOG: kan de spel-ID niet uit het installatieprogramma lezen.
+686	GOG: het installatieprogramma bevat geen spel-ID, het archiefwachtwoord kan niet worden verkregen.
+687	Kan geen harde koppeling maken, ik kopieer {0} (dit neemt schijfruimte in).
+688	GOG: kan de volumes niet voorbereiden: {0}
+689	bestand data{0}.cab ontbreekt naast data1.cab ({1})
+690	geen InstallShield data1.hdr / data1.cab ernaast
+691	geen spelbestanden in het cabinetbestand gevonden
+692	op de schijf ontbreken bestanden die los van het cabinetbestand staan ({0}): {1}. Kopieer de hele schijf, niet alleen data1.cab en data2.cab
+693	Groep {0}: bestanden zijn in map {1} geplaatst volgens de structuur van het cabinetbestand (aanname: het installatiescript is versleuteld). Als het spel zijn bestanden niet vindt, verplaats ze dan handmatig.
+694	InstallShield {0}: {1} spelbestanden, {2:.0f} MB; overgeslagen groepen van het installatieprogramma: 
+695	InstallShield-header te kort
+696	dit is geen InstallShield-header (signatuur ISc( ontbreekt)
+697	InstallShield {0} wordt niet ondersteund (versie 6-16 vereist)
+698	geen bestandstabel in de header (bestand data1.hdr is nodig naast data1.cab)
+699	InstallShield-bestandstabel is beschadigd
+700	{0}: bestand is versluierd (FILE_OBFUSCATED), dit wordt nog niet ondersteund
+701	geen header in data1.cab: plaats data1.hdr ernaast
+702	{0} is korter dan nodig ({1} < {2} bytes): het bestand is over volumes verdeeld of een volume is niet volledig gedownload
+703	{0}: {1} bytes ontvangen in plaats van {2}
+704	{0}: MD5-controlesom klopt niet (volume beschadigd?)
+705	{0}: extern bestand niet gevonden naast het cabinetbestand
+706	{0}: onverwacht einde van het volume
+707	{0}: gegevensblok beschadigd
+708	Fout: 
+709	{0}: uitpakfout ({1})
+710	Windows staat het starten van het gecompileerde uitpakprogramma niet toe (WinError 5, „Toegang geweigerd”): op deze computer verbiedt een beleid het starten van nieuwe en gewijzigde programma's. Een ISDone-repack uitpakken kan hier niet: daarvoor zijn zowel een vers gecompileerd uitpakprogramma als aangepaste compressors nodig, die zo'n beleid ook blokkeert. Maak de portable map op een andere computer zonder die beperking en zet deze hierheen over.
+711	Configuratie {0} werkte: opgeslagen in {1} (CfgName), de volgende keer wordt die eerst geprobeerd.
+712	Ik haal de enginebestanden eruit met innounp.
+713	innounp.exe niet gevonden, ik probeer innoextract: dit is niet getest voor de ISDone-engine.
+714	Waarschuwing: records.inf niet gevonden, het uitpakken lukt mogelijk niet.
+715	csc.exe niet gevonden (.NET Framework 4 zit in Windows): C# kan niet worden gecompileerd.
+716	Compileren van het uitpakprogramma is mislukt.
+717	Uitpakken met ISDone werkt alleen in Windows.
+718	Instellingen van de repack: {0}
+719	Er staat geen bestand {0} naast het installatieprogramma: ik probeer zonder wachtwoord en met alle .bin-bestanden (dit is een aanname). Zijn de archieven met een wachtwoord beveiligd, plaats dan {1} ernaast met $PasswordHex = '...' (hex) en $Archives = @('data.bin', ...).
+720	Geen .bin-bestanden naast het installatieprogramma: er is niets uit te pakken.
+721	Weinig ruimte: {0:.1f} GB vrij op de schijf, maar voor het uitpakken is ongeveer {1:.1f} GB nodig ({2} de grootte van de archieven). FreeArc kan niet halverwege hervatten, maak dus liever ruimte vrij of kies een andere schijf.
+722	Kan de configuratie niet in {0} schrijven: {1}
+723	Compressors aangepast zodat ze zonder administrator werken: 
+724	innounp.exe (plaats het ernaast of in tools/) of innoextract.exe is nodig.
+725	. Dit is dus geen ISDone-repack of de bestanden zijn niet volledig.
+726	PasswordHex in {0} is onjuist (er zijn paren hex-tekens nodig, bijvoorbeeld 03050304).
+727	Archieven niet gevonden: 
+728	Waarschuwing: het pad {0} bevat niet-Latijnse tekens. ISDone werkt met ANSI-paden en kan met cyrillische en andere tekens mogelijk niet uitpakken.
+729	Het installatieprogramma bevat geen archiefconfiguratie (arc.ini / arc,1.ini).
+730	{0} archief/archieven uitpakken, configuratie {1} ({2:.1f} GB aan archieven, dit kan uren duren)...
+731	In het installatieprogramma zijn geen enginebestanden gevonden: 
+732	Geheugen voor srep/lolz verlaagd (cls.ini), zodat het wisselbestand niet opzwelt.
+733	ISDone toonde een foutvenster: het uitpakken geldt als mislukt.
+734	De engine meldt een niet-ondersteunde compressiemethode: ik probeer de volgende configuratie.
+735	Het wachtwoord is onjuist. Controleer PasswordHex in {0}.
+736	Mislukt na {0:.0f} s: dat gebeurt bij een verkeerde archiefconfiguratie. Ik probeer de volgende (dit is een heuristiek, het programma ziet de fouttekst van ISDone niet).
+737	Uitpakken mislukt. De werkbestanden staan nog in 
+738	Bericht van de engine: 
+739	 (met daarin $PasswordHex in hex) naast het installatieprogramma of in de map bin.
+740	Mislukt na {0:.0f} s, de configuraties zijn op. Meestal gebeurt dit als de archieven met een wachtwoord zijn beveiligd en dat niet is opgegeven: controleer 
+741	de volumedescriptor overschrijdt de sectorgrootte
+742	\nKlaar: {0} ({1:.1f} MB)
+743	Map niet gevonden: {0}
+744	Gebruik: python pzp_iso.py MAP IMAGE.iso VOLUMELABEL
+745	Het imagebestand mag niet worden opgeslagen in de map waaruit het wordt gemaakt.
+746	\nFout:
+747	Kan map {0} niet lezen: {1}
+748	Afgebroken.
+749	Bestand {0} is groter dan 4 GB: dat past niet in het formaat ISO 9660.
+750	Bestand is tijdens het schrijven gewijzigd: {0}
+751	een PNG-afbeelding is vereist
+752	ongeldige Huffman-code
+753	ongeldige Huffman-boom
+754	venstergrootte 2^{0} wordt niet ondersteund
+755	verwijzing buiten het venster
+756	overeenkomst overschrijdt de blokgrens
+757	onbekend LZX-bloktype
+758	geen OLE2
+759	Bron niet gevonden: {0}
+760	Schijf {0}: ik neem map {1}.
+761	Schijf {0}: ik pak {1} uit.
+762	Schijf {0}: ik plaats bestand {1}.
+763	Kan {0} niet uitpakken.
+764	(niet-afdrukbare tekens)
+765	Wachtwoord opgeslagen in {0}. Werkt het niet, corrigeer dan PasswordHex in dit bestand.
+766	Wachtwoord zoeken: innounp.exe is nodig (plaats het ernaast of in tools/).
+767	Ik zoek het archiefwachtwoord in het installatiescript.
+768	Geen wachtwoord in het installatiescript gevonden: er wordt zonder wachtwoord uitgepakt.
+769	Archiefwachtwoord gevonden: {0} [HEX: {1}]
+770	Wachtwoord zoeken: het installatiescript (CompiledCode) is niet uitgepakt.
+771	 (variant op basis van indirecte aanwijzingen, werkt mogelijk niet)
+772	  andere variant: HEX {0}
+773	Kan {0} niet naast het installatieprogramma schrijven: {1}
+774	Wachtwoord zoeken: kan {0} niet lezen: {1}
+775	Verwijderen en starten
+776	Blauw (Qt-voorbeeld)
+777	Radicale versie (risico).\n\nDe bron blijft niet bewaard: na een geslaagde build worden het bronbestand (alle archiefvolumes), de bronmappen en meerdere schijven en ook de tijdelijke kopieën VERWIJDERD. De portable map wordt naast de bron gemaakt.\n\nVerwijderen gebeurt pas na controle, de hoofdmap van een schijf en gebruikersmappen worden nooit verwijderd. Als u het verplaatsen halverwege afbreekt, blijft de bronmap onvolledig en is het verwijderde niet terug te halen. Voor elke start vraagt het programma om bevestiging. 
+778	Deze versie is al ingeschakeld.
+779	Vervangen
+780	map Data ontbreekt
+781	Install.lua bevat geen bestandslijst
+782	VC++ 2005: geen Windows, ik sla dit over (plaats msvcr80.dll naast het spel als het ontbreekt).
+783	Install.lua ontbreekt
+784	VC++ 2005: in Data zit geen vcredist.zip met de juiste runtime - overgeslagen.
+785	VC++ 2005: expand.exe gaf code {0} terug
+786	VC++ 2005 SP1: {0} runtimebestand(en) naast het spel geplaatst.
+787	VC++ 2005: de benodigde bestanden zijn niet in het runtime-archief gevonden.
+788	VC++ 2005: kan de runtime niet voorbereiden ({0})
+789	Install.lua.zip is leeg
+790	lege zip
+791	Weinig ruimte: ongeveer {0} MB nodig, {1} MB vrij
+792	: fout ({0})
+793	Visual C++: {0} {1} ({2}) is naast het spel geplaatst, administratorrechten zijn niet nodig.
+794	Visual C++ {0} {1}: pakket kan niet worden gelezen ({2})
+795	bestand korter dan de header
+796	alleen truecolor wordt ondersteund (type 2 en 10)
+797	24 en 32 bits worden ondersteund
+798	vreemde afmetingen
+799	minder gegevens dan nodig
+800	RLE voortijdig afgebroken

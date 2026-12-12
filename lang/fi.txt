@@ -494,3 +494,307 @@
 494	kansio
 495	tiedosto
 496	Ei onnistunut, eikä tälle syylle ole valmista vihjettä. Syy on yleensä yllä olevan lokin viimeisillä riveillä. Jos se jää epäselväksi, lähetä portabilizer.log kehittäjälle.
+497	{0} h {1} min
+498	{0} min {1} s
+499	{0} s
+500	Purkaminen (ISDone)
+501	järjestelmäkomponenttien asennusohjelma (redist-kansio tms.)
+502	Asennetusta pelistä ei löytynyt tiedostoa fsgame.ltx (yleensä asennusohjelman komentosarja luo sen), joten vakiotiedosto luotiin: tallennukset ja lokit menevät kansioon App\\_appdata_. Jos peli valittaa poluista, korvaa se asennetun kopion tiedostolla.
+503	fsgame.ltx korvattiin vakiotiedostolla (valintasi mukaan): tallennukset, asetukset ja lokit menevät kansioon App\\_appdata_. Aiempi tiedosto tallennettiin nimellä fsgame.ltx.orig.
+504	Tiedostossa fsgame.ltx pelitietojen polku (tallennukset, asetukset, lokit) osoitti jonkun muun tietokoneelle ({0}): se vaihdettiin pelin viereiseen kansioon App\\_appdata_. Alkuperäinen tallennettiin nimellä fsgame.ltx.orig.
+505	Tiedostosta fsgame.ltx puuttui pelitietojen polku (asennusohjelma lisää sen): rivit lisättiin, ja tallennukset, asetukset ja lokit menevät kansioon App\\_appdata_. Alkuperäinen tallennettiin nimellä fsgame.ltx.orig.
+506	X-Ray-moottorin peli, joka tukee DirectX 11:tä: tiedostoon _appdata_\\user.ltx valittiin renderöijä renderer_r4 (DirectX 11). Vanha DirectX 9 -renderöijä ei pysty kääntämään varjostimia joillakin näytönohjaimilla, ja peli sulkeutuu näytönohjainta koskevaan virheeseen. Jos näytönohjain ei tue DirectX 10/11:tä, vaihda tässä tiedostossa rivin tilalle renderer renderer_r1.
+507	X-Ray-moottorin peli: oletusohjaimet kirjoitettiin tiedostoon _appdata_\\user.ltx. Ilman tätä näppäimet toimisivat vasta, kun asetuksissa on painettu ”Oletus”.
+508	Virustarkistus
+509	Valmis sovelluskansio: {0}. Siinä ei ole asennusohjelmaa, kopioidaan kansioon App.
+510	Kansion kopiointi
+511	Tiedostoja kopioitu: {0}.
+512	GOG: tarvitaan innoextract ja 7-Zip (7z.exe + 7z.dll).
+513	Asennusohjelman osia puuttuu: {0}. Lataa ne samaan kansioon, muuten purkaminen tai asennus pysähtyy kesken.
+514	Pelin kieli: {0} (kansiosta languages\\{1} kansioon localization, tämän tekee yleensä asennusohjelma).
+515	fsgame.ltx korvattu vakiotiedostolla (App\\_appdata_)
+516	fsgame.ltx luotu (tallennusten polku: App\\_appdata_)
+517	fsgame.ltx täydennetty tallennuspoluilla (App\\_appdata_)
+518	fsgame.ltx: pelitiedot ovat nyt kansiossa App\\_appdata_
+519	X-Ray: pelitietojen kansio luotu tiedoston fsgame.ltx mukaan
+520	X-Ray: pelin kieli sijoitettu kansioon localization
+521	X-Ray: DirectX 11 -renderöijä valittu (_appdata_\\user.ltx)
+522	X-Ray: oletusohjaimet kirjoitettu tiedostoon _appdata_\\user.ltx
+523	VAROITUS: tämä on Unreal Engine -pelin projektikansio, mutta vieressä ei ole Engine-kansiota. Ilman sitä peli sulkeutuu heti käynnistyksen jälkeen (lokissa Saved\\Logs lukee ”Failed to load DLL ../../../Engine/...”). Valitse lähteeksi koontiversion juurikansio: kansio, jossa Engine ja projektikansio ovat vierekkäin, tai sen arkisto.
+524	Unreal: Engine-kansio puuttuu, peli ei käynnisty
+525	Virustorjunta {0} liitetty (protokolla {1}).
+526	valmis sovelluskansio
+527	Anna exe kentässä 'Pää-exe' (polku kansion sisällä, esimerkiksi bin\\game.exe) ja käynnistä uudelleen.
+528	--on-threat hyväksyy: stop, delete, quarantine, continue
+529	--on-threat=continue vaatii myös valitsimen --yes. Mitään ei tehty.
+530	  Yhteensä: {0}
+531	 (ne ovat muita osia pienempiä). Lataa ne uudelleen.
+532	fsgame.ltx-tiedostoa ei luotu: {0}
+533	fsgame.ltx-tiedostoa ei korvattu: {0}
+534	fsgame.ltx-tiedostoa ei korjattu: {0}
+535	fsgame.ltx-tiedostoa ei täydennetty: {0}
+536	Huomio: localization-kansio on tyhjä, eikä pelistä löytynyt kieliä. Jos peli ei käynnisty tai siitä puuttuvat tekstit ja puhe, lähde on vajaa.
+537	Pelin kieltä ei asetettu: {0}
+538	 Saatavilla myös: {0} - vaihda korvaamalla tiedostot kansiossa localization.
+539	Tiedostossa fsgame.ltx määritettyä pelitietojen kansiota ei ollut, joten se luotiin: {0}. Ilman sitä X-Ray-moottori sulkeutuu virheeseen path_exist($app_data_root$).
+540	Pelitietojen kansiota ei luotu: {0}
+541	user.ltx-tiedostoa DirectX 11 -renderöijällä ei luotu: {0}
+542	Oletusohjaimia ei kirjoitettu tiedostoon user.ltx: {0}
+543	Tiedoston Install_redist.bat luonti epäonnistui: {0}
+544	Avuksi luotiin Install_redist.bat: se asentaa löydetyt komponentit hiljaisesti (suorita järjestelmänvalvojana, kerran tietokoneella, jolla peli on).
+545	Unreal Engine -projektikansio: Engine löytyi vierestä ({0}), otan senkin mukaan. Rakenne kansiossa App: {1}\\ ja Engine\\.
+546	Kohteen {0} kopiointi epäonnistui: {1}
+547	Virustarkistus pysäytti työn: {0}. Älä suorita mitään tuloksesta.
+548	virustarkistus: {0}
+549	Aika vaiheittain:
+550	Tyhjät osatiedostot: 
+551	Ilmeisesti latautuneet vajaasti: 
+552	Syy: 
+553	Tässä X-Ray-pelissä ei ole erillistä tiedostoa default_controls.ltx (tiedot ovat luultavasti tiedostoissa gamedata.db*). Jos näppäimet eivät toimi ensimmäisellä käynnistyksellä, avaa kerran Asetukset → Ohjaimet ja paina ”Oletus”.
+554	Kansiossa ei ole asennusohjelmaa (msi, Inno, NSIS, WiX) eikä yhtään exe-tiedostoa: koottavaa ei ole. Anna asennusohjelma, arkisto tai kansio, jossa on valmis ohjelma.
+555	Valitse ohjelman tai pelin kansio
+556	X-Ray: korvaa fsgame.ltx vakiotiedostolla (jos peli ei käynnisty polkujen takia)
+557	Epäilyttävä tiedosto
+558	Virustorjunta pitää tiedostoa epäilyttävänä:\n{0}\n\n{1}\n\nKyllä - avaa virustorjunta ja selvitä asia siellä (työ pysähtyy).\nEi - jatka omalla vastuulla.\nPeruuta - pysäytä työ.
+559	Uhkia löytyi
+560	Käyttöliittymän koko:
+561	Ikkunan läpinäkyvyys:
+562	Jos haluat työskennellä ilman tarkistusta, lisää --unscanned-ok.
+563	Tiedosto on epäilyttävä. Jos haluat jatkaa omalla vastuulla, lisää --unscanned-ok.
+564	Avaan virustorjunnan: päätä siellä, mitä tiedostolle tehdään, ja käynnistä työ uudelleen.
+565	Virustorjunta ei avautunut.
+566	Arkistoa ei tarkisteta erikseen (näin on nopeampaa): tarkistan puretut tiedostot.
+567	Valitse kansio...
+568	Tarkistus epäonnistui
+569	Microsoft Defender ei voinut tarkistaa:\n{0}\n\nSyy: {1}\n\nTämä EI tarkoita, että tiedosto olisi puhdas. Jatketaanko ilman tarkistusta?
+570	Jatketaanko varmasti? Tiedosto voi vahingoittaa tietokonetta.
+571	Poista
+572	kuvaa ei voi lukea
+573	Kuvaa ei voitu käyttää: {0}
+574	Valitse taustakuva...
+575	Poista kuva
+576	Odota ensin tehtävän päättymistä tai keskeytä se.
+577	GOG-asennusohjelma: peli on .bin-tiedostoissa (RAR-osat), puran ne käynnistämättä asennusohjelmaa.
+578	Vieressä on archives.cfg: repack puretaan ISDone-moottorilla ilman asennusohjelmaa.
+579	Asennusohjelma ei toiminut. ISDone-repackille kokeilen sen moottoria suoraan.
+580	Kuvat
+581	Uusi ikkuna (Qt)
+582	GOGin .bin-tiedostojen purkaminen epäonnistui. En käynnistä asennusohjelmaa, jotta oikeuksia ei pyydettäisi.
+583	Purkaminen ISDone-moottorilla epäonnistui. Repackin asennusohjelma ei käynnisty ilman järjestelmänvalvojan oikeuksia, joten en kokeile hiljaista asennusta (muuten tulisi UAC-kyselyjä). Etsi syy yltä lokista: salasana tiedostossa archives.cfg, arkistojen luettelo, arc*.ini-asetukset, levytila.
+584	Jatketaanko varmasti? Uhan sisältävä tiedosto voi vahingoittaa tietokonetta.
+585	Uhat:\n{0}\n\nTiedostot:\n{1}\n\n”Poista” hävittää nämä tiedostot pysyvästi. Ikkunan sulkeminen pysäyttää työn eikä koske mihinkään.
+586	Siirrä karanteeniin
+587	Jatka silti
+588	Asennusohjelma, arkisto tai ohjelma
+589	Ohjelman tai pelin kansio
+590	Pää-exe
+591	Ohjelmat (*.exe)
+592	Sulje
+593	Tiedosto tai kansio:
+594	Saumaton animaatio: loppu liittyy sulavasti alkuun
+595	Liikkuva tausta (kun kuvaa ei ole)
+596	Vanha versio
+597	Vanha Tkinter-ikkuna: tila R, useita levyjä
+598	Kuva
+599	Animoitu kuva
+600	Pääohjelma:
+601	\n\nTyö on keskeytetty tauolle.
+602	Valmis.
+603	Ei onnistunut. Lisätiedot lokissa.
+604	Pysäytetäänkö työ?
+605	Käynnistys:
+606	Painikkeiden, välilehtien ja paneelien läpinäkyvyys:
+607	Valitse kuva...
+608	Lisää animoitu kuva...
+609	Liikkuvan taustan tyyli:
+610	Aallot
+611	Väriläiskät
+612	Animaatio
+613	Mihin tulos tallennetaan
+614	\n\nTiedostot:\n{0}\n\n”Poista” hävittää nämä tiedostot pysyvästi.
+615	Pikakuvake
+616	Luodaanko pikakuvake ”{0}” työpöydälle?
+617	Peruuta työ
+618	Tauko: vapauta tilaa ja paina ikkunassa ”Jatka”.
+619	Keskeytetäänkö tehtävä ja poistutaan?
+620	Tiedosto...
+621	Kansio...
+622	Valitse...
+623	Kyllä
+624	Ei
+625	Microsoft Defender ei voinut tarkistaa:\n{0}\n\nSyy: {1}\n\nTämä EI tarkoita, että tiedosto olisi puhdas.
+626	Virustorjunta pitää tiedostoa epäilyttävänä:\n{0}\n\n
+627	Uhat:\n
+628	Pysäytä
+629	tämä ei ole animaatio tai tiedostoa ei voi lukea
+630	Avaa virustorjunta
+631	Jatka omalla vastuulla
+632	Sijoita pelin viereen
+633	Ohita
+634	Luo
+635	Poistu
+636	Jatka ilman tarkistusta
+637	Kyllä, jatka
+638	Aloita silti
+639	ei vastaa Portabilizer-protokollan mukaisesti (kenttä protocol puuttuu)
+640	protokollaversiota {0} ei tueta (vaaditaan {1}-{2})
+641	virustorjunta ei voinut tarkistaa
+642	ei vastannut komentoon --protocol ({0})
+643	vastauksessa on virheellinen protokollaversio
+644	Virustorjunta {0} ohitettu: {1}
+645	protokollaversiota {0} ei tueta
+646	nimetön
+647	virustorjunta ei palauttanut tulosta (koodi {0})
+648	virustorjunta vastasi koodilla {0}
+649	tiedosto ei ole enää paikallaan
+650	katso virustorjunta
+651	virustorjunta ei käynnistynyt: {0}
+652	cab-pakkausta {0} ei tueta
+653	virheellinen MSZIP-lohko
+654	Poistettavia tiedostoja ei voitu määrittää: mitään ei poistettu. Poista ne käsin.
+655	Karanteeniin siirto epäonnistui: avaa ”Windowsin suojaus” ja selvitä asia käsin.
+656	Kohteen {0} tarkistus: {1}
+657	uhkia löytyi
+658	Defender ohitti tiedoston tarkistamatta sitä
+659	Microsoft Defenderiä ei löytynyt
+660	tiedosto ei ole enää paikallaan (virustorjunta on ehkä jo poistanut sen)
+661	Poistettu: {0}
+662	Defender ei poistanut tiedostoa, se on yhä paikallaan: {0}
+663	Defender poisti tiedoston: {0}. Tarkista ”Windowsin suojaus” > ”Suojaushistoria”.
+664	Uhkia ei löytynyt (tämä ei takaa turvallisuutta).
+665	Tarkistus epäonnistui: {0}
+666	tiedostoa ei tarkistettu
+667	epäilyttävä tiedosto
+668	UHKIA LÖYTYI: 
+669	  tiedosto: {0}
+670	Jatketaan uhista huolimatta päätöksesi mukaan.
+671	nimeä ei tunnistettu
+672	MpCmdRun ei käynnistynyt: {0}
+673	Jatketaan ILMAN tarkistusta päätöksesi mukaan.
+674	EPÄILYTTÄVÄ TIEDOSTO: 
+675	Jatketaan epäilyttävän tiedoston kanssa päätöksesi mukaan.
+676	paluukoodi {0}. {1}
+677	Yhteensopivuuspaikkaus ”{0}”: {1} - {2}
+678	Tiedostoa {0} ei löytynyt msi-tiedoston vierestä (se on levyllä {1}). Sijoita se asennusohjelman viereen tai levyn {2} viereiseen kansioon.
+679	Tiedostot levyltä: {0} kpl siirretty kohteesta {1} kohteeseen {2}
+680	Kabinettitiedosto {0} (levy {1}) löytyi kohteesta {2} ja liitettiin asennusohjelmaan.
+681	INI: tiedoston {0} kirjoittaminen epäonnistui ({1})
+682	Paikkaus {0}: kirjoittaminen epäonnistui ({1})
+683	Kohteen {0} liittäminen epäonnistui: {1}
+684	GOG: 7-Zip ei voinut avata .bin-tiedostossa olevaa arkistoa.
+685	GOG: pelin tunnusta ei voitu lukea asennusohjelmasta.
+686	GOG: asennusohjelmassa ei ole pelin tunnusta, arkiston salasanaa ei saada.
+687	Kovaa linkkiä ei voi luoda, kopioidaan {0} (vie levytilaa).
+688	GOG: osien valmistelu epäonnistui: {0}
+689	tiedosto data{0}.cab puuttuu tiedoston data1.cab vierestä ({1})
+690	vieressä ei ole InstallShieldin tiedostoja data1.hdr / data1.cab
+691	kabinettitiedostosta ei löytynyt pelitiedostoja
+692	levyltä puuttuu tiedostoja, jotka ovat kabinettitiedoston ulkopuolella ({0}): {1}. Kopioi koko levy, ei pelkästään tiedostoja data1.cab ja data2.cab
+693	Ryhmä {0}: tiedostot sijoitettiin kansioon {1} kabinettitiedoston rakenteen mukaan (oletus: asennuskomentosarja on salattu). Jos peli ei löydä tiedostojaan, siirrä ne käsin.
+694	InstallShield {0}: {1} pelitiedostoa, {2:.0f} Mt; ohitetut asennusohjelman ryhmät: 
+695	InstallShield-otsake on liian lyhyt
+696	tämä ei ole InstallShield-otsake (tunniste ISc( puuttuu)
+697	InstallShield {0} ei ole tuettu (vaaditaan versio 6-16)
+698	otsakkeessa ei ole tiedostotaulua (tiedoston data1.hdr on oltava tiedoston data1.cab vieressä)
+699	InstallShieldin tiedostotaulu on vioittunut
+700	{0}: tiedosto on obfuskoitu (FILE_OBFUSCATED), sellaisia ei vielä tueta
+701	tiedostossa data1.cab ei ole otsaketta: sijoita data1.hdr sen viereen
+702	{0} on tarvittavaa lyhyempi ({1} < {2} tavua): tiedosto on jaettu osien kesken tai jokin osa on latautunut vajaasti
+703	{0}: saatiin {1} tavua, piti olla {2}
+704	{0}: MD5-tarkistussumma ei täsmää (osa vioittunut?)
+705	{0}: ulkoista tiedostoa ei löytynyt kabinettitiedoston vierestä
+706	{0}: osa päättyi odottamatta
+707	{0}: tietolohko on vioittunut
+708	Virhe: 
+709	{0}: purkuvirhe ({1})
+710	Windows ei salli käännetyn purkuohjelman käynnistämistä (WinError 5, ”Käyttö estetty”): tämän tietokoneen käytäntö kieltää uusien ja muokattujen ohjelmien suorittamisen. ISDone-repackia ei voi purkaa täällä: se vaatii sekä juuri käännetyn purkuohjelman että muokatut pakkaajat, jotka tällainen käytäntö myös estää. Tee siirrettävä kansio toisella tietokoneella, jossa estoa ei ole, ja siirrä se tänne.
+711	Kokoonpano {0} toimi: se tallennettiin tiedostoon {1} (CfgName) ja sitä kokeillaan ensi kerralla ensimmäisenä.
+712	Haen moottorin tiedostot innounpilla.
+713	innounp.exe-tiedostoa ei löytynyt, kokeillaan innoextractia: tätä ei ole testattu ISDone-moottorilla.
+714	Varoitus: records.inf-tiedostoa ei löytynyt, purkaminen ei ehkä onnistu.
+715	csc.exe-tiedostoa ei löytynyt (.NET Framework 4 kuuluu Windowsiin): C#-koodia ei voi kääntää.
+716	Purkuohjelman kääntäminen epäonnistui.
+717	ISDone-purku toimii vain Windowsissa.
+718	Repackin asetukset: {0}
+719	Tiedostoa {0} ei ole asennusohjelman vieressä: kokeillaan ilman salasanaa ja kaikilla .bin-tiedostoilla (tämä on oletus). Jos arkistot on suojattu salasanalla, sijoita viereen {1}, jossa on $PasswordHex = '...' (hex) ja $Archives = @('data.bin', ...).
+720	Asennusohjelman vieressä ei ole .bin-tiedostoja: purettavaa ei ole.
+721	Tila on vähissä: levyllä on {0:.1f} Gt vapaana, mutta purkamiseen tarvitaan noin {1:.1f} Gt ({2} arkistojen koosta). FreeArc ei osaa jatkaa kesken jääneestä kohdasta, joten vapauta tilaa tai valitse toinen levy.
+722	Kokoonpanon kirjoittaminen kohteeseen {0} epäonnistui: {1}
+723	Pakkaajat korjattu toimimaan ilman järjestelmänvalvojaa: 
+724	Tarvitaan innounp.exe (sijoita viereen tai kansioon tools/) tai innoextract.exe.
+725	. Tämä ei siis ole ISDone-repack, tai tiedostot eivät ole kokonaisia.
+726	Tiedoston {0} PasswordHex on virheellinen (tarvitaan hex-merkkipareja, esimerkiksi 03050304).
+727	Arkistoja ei löytynyt: 
+728	Varoitus: polussa {0} on muita kuin latinalaisia merkkejä. ISDone käyttää ANSI-polkuja eikä ehkä pysty purkamaan, jos polussa on kyrillisiä tai muita merkkejä.
+729	Asennusohjelmassa ei ole arkistokokoonpanoa (arc.ini / arc,1.ini).
+730	Puretaan {0} arkistoa, kokoonpano {1} ({2:.1f} Gt arkistoja, tämä voi kestää tunteja)...
+731	Asennusohjelmasta ei löytynyt moottorin tiedostoja: 
+732	srep/lolz-muistia pienennettiin (cls.ini), jotta sivutustiedosto ei paisu.
+733	ISDone näytti virheikkunan: purkaminen katsotaan epäonnistuneeksi.
+734	Moottori ilmoitti pakkausmenetelmästä, jota ei tueta: kokeillaan seuraavaa kokoonpanoa.
+735	Salasana on väärä. Tarkista PasswordHex tiedostossa {0}.
+736	Epäonnistui {0:.0f} s:ssa: näin käy väärällä arkistokokoonpanolla. Kokeillaan seuraavaa (tämä on heuristiikka, ohjelma ei näe ISDonen virhetekstiä).
+737	Purkaminen epäonnistui. Työtiedostot jätettiin kohteeseen 
+738	Moottorin viesti: 
+739	 (jossa on $PasswordHex hex-muodossa) asennusohjelman viereen tai kansioon bin.
+740	Epäonnistui {0:.0f} s:ssa, kokoonpanot loppuivat. Yleensä näin käy, kun arkistot on suojattu salasanalla eikä sitä annettu: tarkista 
+741	taltion kuvaaja ylittää sektorin koon
+742	\nValmis: {0} ({1:.1f} Mt)
+743	Kansiota ei löytynyt: {0}
+744	Käyttö: python pzp_iso.py KANSIO LEVYKUVA.iso TALTION_NIMI
+745	Levykuvatiedostoa ei voi tallentaa kansioon, josta se luodaan.
+746	\nVirhe:
+747	Kansion {0} lukeminen epäonnistui: {1}
+748	Keskeytetty.
+749	Tiedosto {0} on yli 4 Gt: ISO 9660 -muotoon se ei mahdu.
+750	Tiedosto muuttui kirjoittamisen aikana: {0}
+751	tarvitaan PNG-kuva
+752	virheellinen Huffman-koodi
+753	virheellinen Huffman-puu
+754	ikkunan kokoa 2^{0} ei tueta
+755	viittaus ikkunan ulkopuolelle
+756	vastaavuus ylittää lohkon rajan
+757	tuntematon LZX-lohkotyyppi
+758	ei OLE2
+759	Lähdettä ei löytynyt: {0}
+760	Levy {0}: otetaan kansio {1}.
+761	Levy {0}: puretaan {1}.
+762	Levy {0}: sijoitetaan tiedosto {1}.
+763	Kohteen {0} purkaminen epäonnistui.
+764	(tulostumattomia merkkejä)
+765	Salasana tallennettiin tiedostoon {0}. Jos se ei kelpaa, korjaa PasswordHex tässä tiedostossa.
+766	Salasanan haku: tarvitaan innounp.exe (sijoita viereen tai kansioon tools/).
+767	Etsin arkistojen salasanaa asennuskomentosarjasta.
+768	Salasanaa ei löytynyt asennuskomentosarjasta: purkaminen tehdään ilman sitä.
+769	Arkistojen salasana löytyi: {0} [HEX: {1}]
+770	Salasanan haku: asennuskomentosarjaa (CompiledCode) ei saatu purettua.
+771	 (epäsuoriin merkkeihin perustuva vaihtoehto, ei ehkä kelpaa)
+772	  toinen vaihtoehto: HEX {0}
+773	Tiedoston {0} kirjoittaminen asennusohjelman viereen epäonnistui: {1}
+774	Salasanan haku: tiedostoa {0} ei voi lukea: {1}
+775	Poista ja aloita
+776	Sininen (Qt-malli)
+777	Radikaali versio (riski).\n\nLähdettä ei säilytetä: onnistuneen koonnin jälkeen lähdetiedosto (kaikki arkiston osat), lähdekansiot, useat levyt ja väliaikaiset kopiot POISTETAAN. Siirrettävä kansio luodaan lähteen viereen.\n\nPoisto tehdään vasta tarkistuksen jälkeen, eikä levyn juurta tai käyttäjän kansioita poisteta koskaan. Jos siirto keskeytetään puolivälissä, lähdekansio jää vajaaksi eikä poistettua saa takaisin. Ohjelma pyytää vahvistuksen ennen jokaista käynnistystä. 
+778	Tämä versio on jo käytössä.
+779	Korvaa
+780	Data-kansio puuttuu
+781	Install.lua ei sisällä tiedostoluetteloa
+782	VC++ 2005: ei Windows, ohitetaan (sijoita msvcr80.dll pelin viereen, jos se puuttuu).
+783	Install.lua puuttuu
+784	VC++ 2005: Data-kansiossa ei ole vcredist.zip-tiedostoa, jossa olisi tarvittava ajonaikainen ympäristö - ohitetaan.
+785	VC++ 2005: expand.exe palautti koodin {0}
+786	VC++ 2005 SP1: pelin viereen sijoitettiin {0} ajonaikaisen ympäristön tiedosto(a).
+787	VC++ 2005: tarvittavia tiedostoja ei löytynyt ajonaikaisen ympäristön arkistosta.
+788	VC++ 2005: ajonaikaisen ympäristön valmistelu epäonnistui ({0})
+789	Install.lua.zip on tyhjä
+790	tyhjä zip
+791	Tila on vähissä: tarvitaan noin {0} Mt, vapaana {1} Mt
+792	: virhe ({0})
+793	Visual C++: {0} {1} ({2}) sijoitettiin pelin viereen, järjestelmänvalvojan oikeuksia ei tarvita.
+794	Visual C++ {0} {1}: pakettia ei voi lukea ({2})
+795	tiedosto on otsaketta lyhyempi
+796	vain truecolor on tuettu (tyypit 2 ja 10)
+797	24 ja 32 bittiä ovat tuettuja
+798	outo koko
+799	tietoa on tarvittavaa vähemmän
+800	RLE katkesi
