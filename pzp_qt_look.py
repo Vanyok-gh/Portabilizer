@@ -62,13 +62,13 @@ def blobs(t: dict):
     return t.get("blobs") or (t["accent"], t["hover"], t["ok"])
 
 
-def chosen_theme(settings: dict, themes: dict, dark_system: bool) -> dict:
+def chosen_theme(settings: dict, themes: dict, dark_system: bool, radical: bool = False) -> dict:
     """Тема для Qt-окна. Пока в настройках ничего не выбрано, окно синее, как на образце.
     Классический вид (None) здесь заменяется светлой или тёмной темой по Windows."""
     import portabilizer_v8 as P
     s = dict(settings)
     s.setdefault("appearance", "qt_blue")
-    t = P.pick_theme(s, False, themes, dark_system)
+    t = P.pick_theme(s, bool(radical), themes, dark_system)
     return t or themes["dark" if dark_system else "light"]
 
 

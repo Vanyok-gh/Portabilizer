@@ -1,8 +1,8 @@
-"""Окно Portabilizer на Qt: все вкладки полной версии, кроме режима R и нескольких дисков.
+"""Окно Portabilizer на Qt: все вкладки полной версии, включая режим R (радикальный) и несколько источников через « | ».
 
-Портирование делает тот же portabilize(), что и в старом окне. Режим R и «Несколько дисков» остаются в старом окне
-(кнопка «Полный режим»). Запуск из исходников: Portabilizer-qt.bat. Нужен PySide6.
+Портирование делает тот же portabilize(), что и в старом окне. Запуск из исходников: Portabilizer-qt.bat. Нужен PySide6.
 """
+import base64
 import json
 import math
 import sys
@@ -10,7 +10,7 @@ import threading
 from pathlib import Path
 
 from PySide6.QtCore import QObject, QPointF, Qt, QTimer, Signal
-from PySide6.QtGui import QColor, QImage, QPainter, QPixmap, QRadialGradient
+from PySide6.QtGui import QColor, QIcon, QImage, QPainter, QPixmap, QRadialGradient
 from PySide6.QtWidgets import (QApplication, QCheckBox, QColorDialog, QComboBox, QFileDialog, QFrame, QGridLayout, QHBoxLayout,
                                QInputDialog, QLabel, QLineEdit, QMessageBox, QPlainTextEdit, QProgressBar,
                                QPushButton, QSlider, QTabWidget, QVBoxLayout, QWidget)
@@ -59,8 +59,9 @@ class Bridge(QObject):
 
 
 class Window(QWidget):
-    def __init__(self):
+    def __init__(self, radical=False):
         super().__init__()
+        self.radical = bool(radical)
         self.setWindowTitle(f"Portabilizer {P.APP_VERSION}")
         self.resize(900, 660)
         self.settings = P.load_settings()
@@ -91,7 +92,7 @@ class Window(QWidget):
         outer.setContentsMargins(20, 20, 20, 20)
         outer.addWidget(tabs)
         self.bridge.line.connect(self.log_box.appendPlainText)
-        self.restyle()
+        self.apply_version()
         QTimer.singleShot(2500, self.version_tab.check)
         saved = self.settings.get("qt_anim", "")
         if saved and Path(saved).is_file():
@@ -145,14 +146,18 @@ class Window(QWidget):
         buttons.addWidget(self.cancel_btn)
         buttons.addStretch()
         g.addLayout(buttons, 6, 0, 1, 3)
+        self.hint = QLabel("")
+        self.hint.setWordWrap(True)
+        self.hint.setStyleSheet("color: #ff6b6b;")
+        g.addWidget(self.hint, 7, 0, 1, 3)
         self.status = QLabel("")
-        g.addWidget(self.status, 7, 0, 1, 3)
+        g.addWidget(self.status, 8, 0, 1, 3)
         self.bar = QProgressBar()
         self.bar.setValue(0)
-        g.addWidget(self.bar, 8, 0, 1, 3)
+        g.addWidget(self.bar, 9, 0, 1, 3)
         self.log_box = QPlainTextEdit()
         self.log_box.setReadOnly(True)
-        g.addWidget(self.log_box, 9, 0, 1, 3)
+        g.addWidget(self.log_box, 10, 0, 1, 3)
         return tab
 
     def look_tab(self):
@@ -305,7 +310,7 @@ class Window(QWidget):
 
     def restyle(self):
         self.settings = P.load_settings()
-        self.theme = QL.chosen_theme(self.settings, self.themes, P.system_prefers_dark())
+        self.theme = QL.chosen_theme(self.settings, self.themes, P.system_prefers_dark(), self.radical)
         k = 1 - self.slider.value() / 100
         scale = pzp_look.setting(self.settings, "ui_scale", pzp_look.SCALES, 100)
         self.setStyleSheet(QL.style_sheet(self.theme, int(210 * k), int(90 * k), int(230 * k), int(170 * k), scale))
@@ -435,7 +440,8 @@ class Window(QWidget):
     def pick_folder(self):
         path = QFileDialog.getExistingDirectory(self, "Папка с программой или игрой")
         if path:
-            self.src.setText(path)
+            old = self.src.text().strip()
+            self.src.setText(f"{old}{P.SOURCES_SEP}{path}" if self.radical and old and Path(old.split(P.SOURCES_SEP)[0]).is_dir() else path)
             self.dst.setText(self.dst.text() or str(Path(path).parent))
 
     def pick_dst(self):
@@ -447,6 +453,29 @@ class Window(QWidget):
             self.main_exe.setText(path)
 
     # ------------------------------------------------------------ вопросы во время работы
+    def apply_version(self):
+        """Обычная версия или R: заголовок, кнопка запуска, подсказка, красная тема и значок."""
+        r = self.radical
+        self.setWindowTitle(P.tr("Portabilizer (R) - радикальный режим") if r else f"Portabilizer {P.APP_VERSION}")
+        self.start_btn.setText(P.tr("Сделать портативным (R)") if r else P.tr("Сделать портативным"))
+        self.hint.setText(P.r_hint() if r else "")
+        self.hint.setVisible(r)
+        try:
+            data = base64.b64decode(P.ICONS["red64" if r else "blue64"])
+            pm = QPixmap()
+            pm.loadFromData(data)
+            self.setWindowIcon(QIcon(pm))
+        except Exception:                                   # noqa: BLE001 - значок необязателен
+            pass
+        self.restyle()
+
+    def set_radical(self, radical):
+        if self.job:
+            self.info("Portabilizer", P.tr("Сначала дождитесь конца задачи или прервите её."))
+            return
+        self.radical = bool(radical)
+        self.apply_version()
+
     def to_classic(self):
         if self.job:
             self.info("Portabilizer", "Сначала дождитесь конца задачи или прервите её.")
@@ -454,7 +483,7 @@ class Window(QWidget):
         s = P.load_settings()
         s["window"] = "classic"
         P.save_settings(s)
-        self.switch = "classic"
+        self.switch = "classic_r" if self.radical else "classic"
         self.close()
 
     def info(self, title, text):
@@ -544,12 +573,60 @@ class Window(QWidget):
             QTimer.singleShot(15000, lambda: self.job is job and job.paused and self.low_space(job, text))
 
     # ------------------------------------------------------------ работа
+    def radical_confirm(self, src):
+        """Подтверждение перед удалением исходника. Возвращает папку результата или None, если отказались."""
+        yes = [(P.tr("Продолжить"), True)]
+        warn = lambda text: self.info("Portabilizer (R)", text) or None   # noqa: E731
+        if isinstance(src, list):
+            paths = [Path(x) for x in src]
+            for x in paths:
+                why = P.radical_unsafe_source(x)
+                if why:
+                    return warn(P.tr("{0}: {1}. Режим R для такого пути отключён.", x.name, P.trx(why)))
+            listing = "\n".join(f"  {x.name}  ({P.tr('папка') if x.is_dir() else P.tr('файл')})" for x in paths[:8])
+            if len(paths) > 8:
+                listing += P.tr("\n  ... и ещё {0}", len(paths) - 8)
+            ask = self.question(
+                P.tr("Portabilizer (R): исходные папки и файлы будут удалены"),
+                P.tr("Вы правда хотите сделать это портативным в радикальном режиме?\n\nПосле успешной сборки будут УДАЛЕНЫ НАВСЕГДА (мимо корзины):\n{0}\nвсего {1}.\n\nЕсли это диск Relic (gameInst.exe и Data), его файлы не копируются, а ПЕРЕНОСЯТСЯ в App: если прервать работу посередине, папка диска останется неполной.\n\nУдаление произойдёт только если сборка удалась и всё проверено. Результат будет создан рядом с первой папкой.\n\nПродолжить?",
+                     listing, P.fmt_size(P.radical_sources_size(paths))), yes, False)
+            return str(paths[0].parent) if ask else None
+        sp = Path(src)
+        if not sp.is_file():
+            return warn(P.tr("Файл не найден."))
+        files = [f for f in P.source_group(sp) if f.exists()]
+        total = sum(f.stat().st_size for f in files)
+        listing = "\n".join(f"  {f.name}  ({P.fmt_size(f.stat().st_size)})" for f in files[:8])
+        if len(files) > 8:
+            listing += P.tr("\n  ... и ещё {0}", len(files) - 8)
+        try:
+            plain = P.detect_type(sp) == "plain"
+        except OSError:
+            plain = False
+        if plain:
+            ask = self.question(
+                P.tr("Portabilizer (R): файл будет перенесён"),
+                P.tr("{0} ({1}) будет ПЕРЕНЕСЁН в папку App рядом с собой: копии не создаётся, дополнительное место не нужно.\n\nНа прежнем месте файла больше не будет. Вернуть его можно, достав из папки App.\n\nПродолжить?", sp.name, P.fmt_size(total)), yes, False)
+        else:
+            ask = self.question(
+                P.tr("Portabilizer (R): исходный файл будет удалён"),
+                P.tr("Вы правда хотите сделать этот файл портативным в радикальном режиме?\n\nПосле успешной сборки будут УДАЛЕНЫ НАВСЕГДА (мимо корзины):\n{0}\nвсего {1}, а также временные копии.\n\nВернуть исходный файл потом будет нельзя. Если что-то пойдёт не так (например, игра не запустится), его придётся скачивать или ставить с платформы заново.\n\nУдаление произойдёт только если сборка удалась и всё проверено; при ошибке или отмене файл останется. Результат будет создан рядом с исходным файлом.\n\nПродолжить?", listing, P.fmt_size(total)), yes, False)
+        return str(sp.parent) if ask else None
+
     def start(self):
         src, dst = self.src.text().strip(), self.dst.text().strip() or "."
         if self.job or not src:
             return
         mode = MODES[self.mode.currentIndex()][1]
         exe = self.main_exe.text()
+        radical = self.radical and mode != "launcher"
+        parts = [x.strip() for x in src.split(P.SOURCES_SEP) if x.strip()]
+        if len(parts) > 1 or (len(parts) == 1 and Path(parts[0]).is_dir()):
+            src = parts
+        if radical:
+            dst = self.radical_confirm(src)
+            if dst is None:
+                return
         s = self.settings = P.load_settings()
         P.RUN_POLICY["value"] = s.get("run_policy", "auto")
         P.COMPAT_OPTIONS["nofso"] = bool(s.get("nofso"))
@@ -570,8 +647,8 @@ class Window(QWidget):
         def work():
             ok = False
             try:
-                if mode != "launcher" and Path(src).is_file():
-                    pre = P.preflight(Path(src), Path(dst), mode, False)
+                if mode != "launcher" and not isinstance(src, list) and Path(src).is_file():
+                    pre = P.preflight(Path(src), Path(dst), mode, radical)
                     if pre.get("exact"):
                         job.expected_total = pre["total"]
                     if pre["level"] != "ok" and not self.bridge.ask(lambda: self.question(
@@ -579,7 +656,7 @@ class Window(QWidget):
                         log("Отменено перед стартом: мало места на диске.")
                         return
                 ok = P.portabilize(src, dst, log, mode, exe, job=job, history=self.history,
-                                   chooser=self.choose_exe, dx_prompt=self.dx_prompt,
+                                   chooser=self.choose_exe, radical=radical, confirmed=radical, dx_prompt=self.dx_prompt,
                                    shortcut_prompt=self.shortcut_prompt,
                                    av_prompt=self.av_prompt if sys.platform == "win32" else None)
             except Exception as e:                          # noqa: BLE001
@@ -623,12 +700,13 @@ class Window(QWidget):
         event.accept()
 
 
-def main():
-    """Окно Qt. Возвращает, что открыть дальше: "qt" (после смены языка), "classic", "classic_r" или None."""
+def main(radical=False):
+    """Окно Qt. Возвращает, что открыть дальше: "qt" (после смены языка), "classic" или None."""
     app = QApplication.instance() or QApplication(sys.argv)   # при смене языка окно открывается заново
-    win = Window()
+    win = Window(radical)
     win.show()
     app.exec()
+    P.RESTART["radical"] = win.radical                        # смена языка: версия (обычная или R) сохраняется
     return win.switch
 
 

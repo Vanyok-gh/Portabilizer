@@ -98,8 +98,14 @@ w.job = object(); closed.clear()
 lt.choose("ru" if lang != "ru" else "en")
 check(not closed, "во время задачи язык не меняется")
 w.job = None
-# версии: R открывает полное окно
+# версии: R включается в этом же окне
 vt = w.version_tab
 vt.switch(True)
-check(w.switch == "classic_r", "версия R переключает на полное окно")
+check(w.radical is True and w.switch != "classic_r", "версия R включается в окне Qt, без перехода в старое")
+vt.switch(False)
+check(w.radical is False, "обратно в обычную версию")
+w.job = object(); vt.switch(True)
+check(w.radical is False, "во время задачи версия не переключается")
+w.job = None
+check(P.r_hint() and "РЕЖИМ (R)" in P.r_hint(), "подсказка режима R общая для окон")
 print(f"qt окно: {ok[0]} проверок пройдено")
