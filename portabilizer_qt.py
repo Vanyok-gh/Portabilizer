@@ -17,6 +17,7 @@ from PySide6.QtWidgets import (QApplication, QCheckBox, QColorDialog, QComboBox,
 
 import portabilizer_v8 as P
 import pzp_look
+import pzp_qt_anim as QA
 import pzp_qt_look as QL
 from pzp_qt_history import HistoryTab
 from pzp_qt_tabs import DiagTab, IsoTab, LangTab, VersionTab
@@ -68,6 +69,10 @@ class Window(QWidget):
         self.job = None
         self.phase = 0.0
         self.picture = QPixmap(str(self.settings.get("qt_picture", "")))
+        self.anim = None                    # анимированный фон (GIF), см. pzp_qt_anim
+        self.anim_timer = QTimer(self)
+        self.anim_timer.setSingleShot(True)
+        self.anim_timer.timeout.connect(self.anim_step)
         self.bridge = Bridge()
 
         self.log = P.make_logger(self.bridge.line.emit)
@@ -92,6 +97,9 @@ class Window(QWidget):
         self.bridge.line.connect(self.log_box.appendPlainText)
         self.restyle()
         QTimer.singleShot(2500, self.version_tab.check)
+        saved = self.settings.get("qt_anim", "")
+        if saved and Path(saved).is_file():
+            QTimer.singleShot(200, lambda: self.load_animation(saved, remember=False))
 
         for ms, slot in ((33, self.animate), (300, self.show_progress)):
             timer = QTimer(self)
@@ -198,12 +206,18 @@ class Window(QWidget):
         self.slider.valueChanged.connect(lambda value: (self.remember("qt_alpha", value), self.restyle()))
         g.addWidget(self.slider, 9, 0, 1, 3)
         row = QHBoxLayout()
-        for text, slot in ((P.tr("Выбрать картинку..."), self.pick_picture), (P.tr("Убрать картинку"), self.drop_picture)):
+        for text, slot in ((P.tr("Выбрать картинку..."), self.pick_picture),
+                           (P.tr("Добавить анимированную картинку..."), self.pick_animation),
+                           (P.tr("Убрать картинку"), self.drop_picture)):
             b = QPushButton(text)
             b.clicked.connect(slot)
             row.addWidget(b)
         row.addStretch()
         g.addLayout(row, 10, 0, 1, 3)
+        self.loop_blend = QCheckBox(P.tr("Анимация без шва: конец плавно переходит в начало"))
+        self.loop_blend.setChecked(bool(self.settings.get("qt_anim_blend", True)))
+        self.loop_blend.toggled.connect(self.loop_blend_changed)
+        g.addWidget(self.loop_blend, 13, 0, 1, 3)
         self.moving = QCheckBox(P.tr("Движущийся фон (когда нет картинки)"))
         self.moving.setChecked(bool(self.settings.get("qt_animate", True)))
         self.moving.toggled.connect(lambda on: self.remember("qt_animate", on))
@@ -317,24 +331,77 @@ class Window(QWidget):
             self.info("Portabilizer", P.tr("Не удалось использовать картинку: {0}", P.tr("картинка не читается")))
             return
         self.picture = pix
+        self.anim = None
+        self.anim_timer.stop()
+        self.remember("qt_anim", "")
         self.remember("qt_picture", path)
         small = pix.toImage().scaled(64, 64, Qt.IgnoreAspectRatio, Qt.SmoothTransformation).convertToFormat(QImage.Format_RGB32)
         main, accent = pzp_look.palette(QL.image_sample(small))     # цвета окна и кнопок под картинку
         self.use_color(accent, main)
 
+    def pick_animation(self):
+        path, _ = QFileDialog.getOpenFileName(self, P.tr("Анимированная картинка"), "",
+                                              P.tr("Анимация") + " (*.gif *.webp *.apng)")
+        if path:
+            self.load_animation(path)
+
+    def load_animation(self, path, remember=True) -> bool:
+        QApplication.setOverrideCursor(Qt.WaitCursor)
+        try:
+            data = QA.load(path, self.loop_blend.isChecked())
+        finally:
+            QApplication.restoreOverrideCursor()
+        if not data:
+            if remember:
+                self.info("Portabilizer", P.tr("Не удалось использовать картинку: {0}", P.tr("это не анимация или файл не читается")))
+            return False
+        self.anim = QA.Player(*data)
+        self.picture = QPixmap()
+        if remember:
+            self.remember("qt_anim", path)
+            self.remember("qt_picture", "")
+            small = self.anim.frame().scaled(64, 64, Qt.IgnoreAspectRatio, Qt.SmoothTransformation)
+            main, accent = pzp_look.palette(QL.image_sample(small.convertToFormat(QImage.Format_RGB32)))
+            self.use_color(accent, main)
+        self.anim_timer.start(self.anim.delay())
+        self.update()
+        return True
+
+    def anim_step(self):
+        if not self.anim:
+            return
+        self.anim.advance()
+        if not self.isMinimized():
+            self.update()
+        self.anim_timer.start(self.anim.delay())
+
+    def loop_blend_changed(self, on):
+        self.remember("qt_anim_blend", on)
+        path = self.settings.get("qt_anim", "")
+        if self.anim and path:
+            self.load_animation(path, remember=False)
+
     def drop_picture(self):
         self.picture = QPixmap()
+        self.anim = None
+        self.anim_timer.stop()
         self.remember("qt_picture", "")
+        self.remember("qt_anim", "")
         self.update()
 
     def animate(self):
-        if self.picture.isNull() and self.moving.isChecked() and not self.isMinimized():
+        if self.picture.isNull() and not self.anim and self.moving.isChecked() and not self.isMinimized():
             self.phase += 0.015
             self.update()
 
     def paintEvent(self, _event):
         p = QPainter(self)
         w, h = self.width(), self.height()
+        if self.anim:
+            frame = self.anim.frame()
+            img = frame.scaled(w, h, Qt.KeepAspectRatioByExpanding, Qt.FastTransformation)
+            p.drawImage((w - img.width()) // 2, (h - img.height()) // 2, img)
+            return
         if not self.picture.isNull():
             img = self.picture.scaled(w, h, Qt.KeepAspectRatioByExpanding, Qt.SmoothTransformation)
             p.drawPixmap((w - img.width()) // 2, (h - img.height()) // 2, img)
