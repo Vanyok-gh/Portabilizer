@@ -494,3 +494,308 @@
 494	cartella
 495	file
 496	Non è riuscito e per questo motivo non c'è un suggerimento pronto. Il motivo di solito si trova nelle ultime righe del log qui sopra. Se non è chiaro, inviate portabilizer.log allo sviluppatore.
+496	Operazione non riuscita e per questa causa non c'è un suggerimento pronto. Il motivo di solito è nelle ultime righe del registro qui sopra. Se non è chiaro, inviate portabilizer.log allo sviluppatore.
+497	{0} h {1} min
+498	{0} min {1} s
+499	{0} s
+500	Estrazione (ISDone)
+501	programma di installazione di componenti di sistema (cartella redist ecc.)
+502	Nel gioco installato non c'era fsgame.ltx (di solito lo crea lo script dell'installer), quindi ne è stato creato uno standard: salvataggi e registri andranno in App\\_appdata_. Se il gioco segnala problemi con i percorsi, sostituitelo con il file di una copia installata.
+503	fsgame.ltx sostituito con quello standard (per la vostra spunta): salvataggi, impostazioni e registri andranno in App\\_appdata_. Il file precedente è stato salvato come fsgame.ltx.orig.
+504	In fsgame.ltx il percorso dei dati di gioco (salvataggi, impostazioni, registri) puntava a un altro computer ({0}): sostituito con App\\_appdata_ accanto al gioco. L'originale è stato salvato come fsgame.ltx.orig.
+505	In fsgame.ltx mancava il percorso dei dati di gioco (lo aggiunge l'installer): righe aggiunte, salvataggi, impostazioni e registri saranno in App\\_appdata_. L'originale è stato salvato come fsgame.ltx.orig.
+506	Gioco su motore X-Ray con supporto DirectX 11: in _appdata_\\user.ltx è stato scelto il renderer renderer_r4 (DirectX 11). Il vecchio renderer DirectX 9 su alcune schede video non compila gli shader e il gioco si chiude con un errore sulla scheda video. Se la scheda non supporta DirectX 10/11, sostituite la riga in questo file con renderer renderer_r1.
+507	Gioco su motore X-Ray: in _appdata_\\user.ltx sono stati scritti i comandi predefiniti. Senza, i tasti funzionerebbero solo dopo aver premuto «Predefiniti» nelle impostazioni.
+508	Scansione antivirus
+509	Cartella dell'applicazione pronta: {0}. Non contiene un installer, copia in App.
+510	Copia della cartella
+511	File copiati: {0}.
+512	GOG: servono innoextract e 7-Zip (7z.exe + 7z.dll).
+513	Mancano parti dell'installer: {0}. Scaricatele nella stessa cartella, altrimenti l'estrazione o l'installazione si fermerà a metà.
+514	Lingua del gioco: {0} (da languages\\{1} a localization, di solito lo fa l'installer).
+515	fsgame.ltx sostituito con quello standard (App\\_appdata_)
+516	creato fsgame.ltx (percorso salvataggi: App\\_appdata_)
+517	fsgame.ltx integrato con i percorsi dei salvataggi (App\\_appdata_)
+518	fsgame.ltx: i dati di gioco ora sono in App\\_appdata_
+519	X-Ray: creata la cartella dei dati di gioco indicata in fsgame.ltx
+520	X-Ray: lingua del gioco copiata in localization
+521	X-Ray: scelto il renderer DirectX 11 (_appdata_\\user.ltx)
+522	X-Ray: comandi predefiniti scritti in _appdata_\\user.ltx
+523	ATTENZIONE: questa è la cartella di progetto di un gioco Unreal Engine, ma accanto non c'è la cartella Engine. Senza di essa il gioco si chiude subito dopo l'avvio (nel registro in Saved\\Logs comparirà «Failed to load DLL ../../../Engine/...»). Scegliete come origine la radice della build: la cartella che contiene sia Engine sia la cartella del progetto, oppure il suo archivio.
+524	Unreal: manca la cartella Engine, il gioco non si avvierà
+525	Antivirus {0} collegato (protocollo {1}).
+526	cartella dell'applicazione pronta
+527	Indicate l'exe nel campo «Exe principale» (percorso all'interno della cartella, ad esempio bin\\game.exe) e riavviate.
+528	--on-threat accetta: stop, delete, quarantine, continue
+529	--on-threat=continue richiede anche --yes. Non è stato fatto nulla.
+530	  Totale: {0}
+531	 (sono più piccoli delle altre parti). Scaricateli di nuovo.
+532	fsgame.ltx non creato: {0}
+533	fsgame.ltx non sostituito: {0}
+534	fsgame.ltx non corretto: {0}
+535	fsgame.ltx non integrato: {0}
+536	Attenzione: la cartella localization è vuota e nel gioco non sono state trovate lingue. Se il gioco non si avvia o è senza testi e voci, l'origine è incompleta.
+537	Lingua del gioco non installata: {0}
+538	 Sono disponibili anche: {0} - per cambiare, sostituite i file in localization.
+539	La cartella dei dati di gioco indicata in fsgame.ltx non esisteva ed è stata creata: {0}. Senza di essa il motore X-Ray si chiude con l'errore path_exist($app_data_root$).
+540	Cartella dei dati di gioco non creata: {0}
+541	user.ltx con il renderer DirectX 11 non creato: {0}
+542	Comandi predefiniti non scritti in user.ltx: {0}
+543	Impossibile creare Install_redist.bat: {0}
+544	Per comodità è stato creato Install_redist.bat: installa in modo silenzioso i componenti trovati (da eseguire come amministratore, una volta sul computer con il gioco).
+545	Cartella di progetto Unreal Engine: accanto è stata trovata Engine ({0}), viene presa anche quella. Struttura in App: {1}\\ ed Engine\\.
+546	Impossibile copiare {0}: {1}
+547	Interrotto dalla scansione antivirus: {0}. Non avviate nulla del risultato.
+548	scansione antivirus: {0}
+549	Tempo per fase:
+550	File di parti vuoti: 
+551	Probabilmente non scaricati del tutto: 
+552	Motivo: 
+553	Nel gioco X-Ray non c'è un file default_controls.ltx sciolto (i dati sono probabilmente in gamedata.db*). Se al primo avvio i tasti non funzionano, aprite una volta Impostazioni → Comandi e premete «Predefiniti».
+554	Nella cartella non ci sono installer (msi, Inno, NSIS, WiX) né alcun exe: non c'è nulla da creare. Fornite un installer, un archivio o una cartella con un programma pronto.
+555	Scegliete la cartella del programma o del gioco
+556	X-Ray: sostituire fsgame.ltx con quello standard (se il gioco non parte per via dei percorsi)
+557	File sospetto
+558	L'antivirus considera sospetto il file:\n{0}\n\n{1}\n\nSì - aprire l'antivirus e risolvere lì (il lavoro si fermerà).\nNo - continuare a proprio rischio.\nAnnulla - fermare il lavoro.
+559	Minacce rilevate
+560	Dimensione dell'interfaccia:
+561	Trasparenza della finestra:
+562	Per lavorare senza scansione, aggiungete --unscanned-ok.
+563	Il file è sospetto. Per continuare a proprio rischio, aggiungete --unscanned-ok.
+564	Apertura dell'antivirus: decidete lì cosa fare del file e riavviate il lavoro.
+565	L'antivirus non si è aperto.
+566	L'archivio non viene scansionato a parte (così è più veloce): verrà controllato il contenuto estratto.
+567	Scegli cartella...
+568	Scansione non riuscita
+569	Microsoft Defender non è riuscito a scansionare:\n{0}\n\nMotivo: {1}\n\nQuesto NON significa che il file sia pulito. Continuare senza scansione?
+570	Continuare davvero? Il file può danneggiare il computer.
+571	Elimina
+572	immagine illeggibile
+573	Impossibile usare l'immagine: {0}
+574	Scegli immagine di sfondo...
+575	Rimuovi immagine
+576	Attendete prima la fine dell'attività o interrompetela.
+577	Installer GOG: il gioco è nei .bin (volumi RAR), vengono estratti senza avviare l'installer.
+578	Accanto c'è archives.cfg: il repack viene estratto con il motore ISDone, senza installer.
+579	L'installer non ha funzionato. Per un repack ISDone si prova direttamente il suo motore.
+580	Immagini
+581	Nuova finestra (Qt)
+582	Impossibile estrarre i .bin di GOG. L'installer non viene avviato, per evitare la richiesta di permessi.
+583	Estrazione con il motore ISDone non riuscita. L'installer del repack non parte senza diritti di amministratore, quindi l'installazione silenziosa non viene tentata (altrimenti comparirebbero richieste UAC). Cercate la causa più in alto nel registro: password in archives.cfg, elenco degli archivi, configurazione arc*.ini, spazio su disco.
+584	Continuare davvero? Un file con una minaccia può danneggiare il computer.
+585	Minacce:\n{0}\n\nFile:\n{1}\n\n«Elimina» cancella questi file per sempre. Chiudendo la finestra il lavoro si ferma e nulla viene toccato.
+586	Metti in quarantena
+587	Continua comunque
+588	Installer, archivio o programma
+589	Cartella con programma o gioco
+590	Exe principale
+591	Programmi (*.exe)
+592	Chiudi
+593	File o cartella:
+594	Animazione senza stacchi: la fine si fonde con l'inizio
+595	Sfondo in movimento (quando non c'è un'immagine)
+596	Versione precedente
+597	Vecchia finestra Tkinter: modalità R, più dischi
+598	Immagine
+599	Immagine animata
+600	Programma principale:
+601	\n\nLavoro in pausa.
+602	Fatto.
+603	Operazione non riuscita. Dettagli nel registro.
+604	Fermare il lavoro?
+605	Avvio:
+606	Trasparenza di pulsanti, schede e pannelli:
+607	Scegli immagine...
+608	Aggiungi immagine animata...
+609	Tipo di sfondo in movimento:
+610	Onde
+611	Macchie di colore
+612	Animazione
+613	Dove salvare il risultato
+614	\n\nFile:\n{0}\n\n«Elimina» cancella questi file per sempre.
+615	Collegamento
+616	Creare il collegamento «{0}» sul desktop?
+617	Annulla lavoro
+618	Pausa: liberate spazio e premete «Continua» nella finestra.
+619	Interrompere l'attività e uscire?
+620	File...
+621	Cartella...
+622	Scegli...
+623	Sì
+624	No
+625	Microsoft Defender non è riuscito a scansionare:\n{0}\n\nMotivo: {1}\n\nQuesto NON significa che il file sia pulito.
+626	L'antivirus considera sospetto il file:\n{0}\n\n
+627	Minacce:\n
+628	Ferma
+629	non è un'animazione o il file è illeggibile
+630	Apri antivirus
+631	Continua a mio rischio
+632	Metti accanto al gioco
+633	Salta
+634	Crea
+635	Esci
+636	Continua senza scansione
+637	Sì, continua
+638	Avvia comunque
+639	non risponde secondo il protocollo di Portabilizer (manca il campo protocol)
+640	versione del protocollo {0} non supportata (serve {1}-{2})
+641	l'antivirus non è riuscito a scansionare
+642	nessuna risposta a --protocol ({0})
+643	versione del protocollo errata nella risposta
+644	Antivirus {0} saltato: {1}
+645	versione del protocollo {0} non supportata
+646	senza nome
+647	l'antivirus non ha restituito un risultato (codice {0})
+648	l'antivirus ha risposto con il codice {0}
+649	il file non c'è più
+650	vedere l'antivirus
+651	l'antivirus non si è avviato: {0}
+652	compressione cab {0} non supportata
+653	blocco MSZIP danneggiato
+654	Impossibile stabilire quali file eliminare: non è stato eliminato nulla. Rimuoveteli manualmente.
+655	Impossibile mettere in quarantena: aprite «Sicurezza di Windows» e risolvete manualmente.
+656	Scansione di {0}: {1}
+657	minacce rilevate
+658	Defender ha saltato il file senza controllarlo
+659	Microsoft Defender non trovato
+660	il file non c'è più (forse l'antivirus l'ha già rimosso)
+661	Eliminato: {0}
+662	Defender non ha rimosso il file, è ancora lì: {0}
+663	Defender ha rimosso il file: {0}. Controllate «Sicurezza di Windows» > «Cronologia protezione».
+664	Nessuna minaccia rilevata (non è una garanzia di sicurezza).
+665	Scansione non riuscita: {0}
+666	file non controllato
+667	file sospetto
+668	MINACCE RILEVATE: 
+669	  file: {0}
+670	Si continua nonostante le minacce, per vostra decisione.
+671	nome non riconosciuto
+672	MpCmdRun non si è avviato: {0}
+673	Si continua SENZA scansione, per vostra decisione.
+674	FILE SOSPETTO: 
+675	Si continua con il file sospetto, per vostra decisione.
+676	codice di uscita {0}. {1}
+677	Patch di compatibilità «{0}»: {1} - {2}
+678	{0} non trovato accanto al msi (si trova sul disco {1}). Mettetelo accanto all'installer o nella cartella adiacente del disco {2}.
+679	File dal disco: {0} spostati da {1} a {2}
+680	Il cabinet {0} (disco {1}) è stato trovato in {2} e collegato all'installer.
+681	INI: impossibile scrivere {0} ({1})
+682	Patch {0}: impossibile scrivere ({1})
+683	Impossibile collegare {0}: {1}
+684	GOG: 7-Zip non è riuscito ad aprire l'archivio dai .bin.
+685	GOG: impossibile leggere l'ID del gioco dall'installer.
+686	GOG: l'installer non contiene l'ID del gioco, impossibile ottenere la password dell'archivio.
+687	Impossibile creare un collegamento fisico, copia di {0} (occuperà spazio su disco).
+688	GOG: impossibile preparare i volumi: {0}
+689	manca il file data{0}.cab accanto a data1.cab ({1})
+690	accanto non ci sono data1.hdr / data1.cab di InstallShield
+691	nel cabinet non sono stati trovati file di gioco
+692	sul disco mancano i file che stanno fuori dal cabinet ({0}): {1}. Copiate l'intero disco, non solo data1.cab e data2.cab
+693	Gruppo {0}: file messi nella cartella {1} secondo la struttura del cabinet (ipotesi: lo script dell'installer è cifrato). Se il gioco non trova i suoi file, spostateli manualmente.
+694	InstallShield {0}: {1} file di gioco, {2:.0f} MB; gruppi dell'installer saltati: 
+695	intestazione InstallShield troppo corta
+696	non è un'intestazione InstallShield (manca la firma ISc()
+697	InstallShield {0} non supportato (servono le versioni 6-16)
+698	nell'intestazione manca la tabella dei file (serve data1.hdr accanto a data1.cab)
+699	la tabella dei file InstallShield è danneggiata
+700	{0}: file «offuscato» (FILE_OBFUSCATED), non ancora supportato
+701	data1.cab non ha l'intestazione: mettete accanto data1.hdr
+702	{0} è più corto del necessario ({1} < {2} byte): file diviso tra volumi o volume scaricato solo in parte
+703	{0}: ottenuti {1} byte invece di {2}
+704	{0}: la somma MD5 non corrisponde (volume danneggiato?)
+705	{0}: file esterno non trovato accanto al cabinet
+706	{0}: fine del volume inattesa
+707	{0}: blocco di dati danneggiato
+708	Errore: 
+709	{0}: errore di estrazione ({1})
+710	Windows non consente di avviare l'estrattore compilato (WinError 5, «Accesso negato»): su questo computer un criterio vieta l'avvio di programmi nuovi o modificati. Qui non è possibile estrarre un repack ISDone: servono sia un estrattore appena compilato sia compressori modificati, che il criterio blocca. Create la cartella portatile su un altro computer senza questo divieto e trasferitela qui.
+711	La configurazione {0} è adatta: salvata in {1} (CfgName), la prossima volta verrà provata per prima.
+712	I file del motore vengono estratti con innounp.
+713	innounp.exe non trovato, si prova innoextract: non verificato per il motore ISDone.
+714	Avviso: records.inf non trovato, l'estrazione potrebbe non riuscire.
+715	csc.exe non trovato (.NET Framework 4 è incluso in Windows): non c'è modo di compilare C#.
+716	Compilazione dell'estrattore non riuscita.
+717	L'estrazione ISDone funziona solo in Windows.
+718	Impostazioni del repack: {0}
+719	Accanto all'installer manca il file {0}: si prova senza password e con tutti i .bin (è un'ipotesi). Se gli archivi sono protetti da password, mettete accanto {1} con $PasswordHex = '...' (hex) e $Archives = @('data.bin', ...).
+720	Accanto all'installer non ci sono file .bin: non c'è nulla da estrarre.
+721	Spazio insufficiente: sul disco ci sono {0:.1f} GB, ma per l'estrazione ne servono circa {1:.1f} GB ({2} la dimensione degli archivi). FreeArc non sa riprendere a metà, meglio liberare spazio o scegliere un altro disco.
+722	Impossibile scrivere la configurazione in {0}: {1}
+723	Compressori modificati per funzionare senza diritti di amministratore: 
+724	Serve innounp.exe (mettetelo accanto o in tools/) oppure innoextract.exe.
+725	. Quindi non è un repack ISDone oppure i file non sono stati ottenuti per intero.
+726	In {0} PasswordHex è scritto in modo errato (servono coppie di caratteri hex, ad esempio 03050304).
+727	Archivi non trovati: 
+728	Avviso: il percorso {0} contiene caratteri non latini. ISDone usa percorsi ANSI; con il cirillico e altri caratteri potrebbe non estrarre.
+729	L'installer non contiene la configurazione degli archivi (arc.ini / arc,1.ini).
+730	Estrazione di {0} archivi, configurazione {1} ({2:.1f} GB di archivi, può richiedere ore)...
+731	Nell'installer non sono stati trovati i file del motore: 
+732	Memoria di srep/lolz ridotta (cls.ini) per non gonfiare il file di paging.
+733	ISDone ha mostrato una finestra di errore: l'estrazione non è considerata riuscita.
+734	Il motore ha segnalato un metodo di compressione non supportato: si prova la configurazione successiva.
+735	La password non è corretta. Controllate PasswordHex in {0}.
+736	Errore dopo {0:.0f} s: succede con la configurazione degli archivi sbagliata. Si prova la successiva (è un'euristica, il programma non vede il testo dell'errore ISDone).
+737	Estrazione non riuscita. I file di lavoro sono stati lasciati in 
+738	Messaggio del motore: 
+739	 (con $PasswordHex in hex) accanto all'installer o nella cartella bin.
+740	Errore dopo {0:.0f} s, configurazioni esaurite. Di solito succede quando gli archivi sono protetti da una password non fornita: controllate 
+741	il descrittore di volume ha superato la dimensione del settore
+742	\nFatto: {0} ({1:.1f} MB)
+743	Cartella non trovata: {0}
+744	Uso: python pzp_iso.py CARTELLA IMMAGINE.iso ETICHETTA_VOLUME
+745	Il file immagine non può essere salvato dentro la cartella da cui viene creato.
+746	\nErrore:
+747	Impossibile leggere la cartella {0}: {1}
+748	Interrotto.
+749	Il file {0} supera i 4 GB: il formato ISO 9660 non lo consente.
+750	Il file è cambiato durante la scrittura: {0}
+751	serve un'immagine PNG
+752	codice di Huffman non valido
+753	albero di Huffman non valido
+754	dimensione finestra 2^{0} non supportata
+755	riferimento fuori dalla finestra
+756	la corrispondenza attraversa il confine del blocco
+757	tipo di blocco LZX sconosciuto
+758	non è OLE2
+759	Origine non trovata: {0}
+760	Disco {0}: si usa la cartella {1}.
+761	Disco {0}: estrazione di {1}.
+762	Disco {0}: aggiunta del file {1}.
+763	Impossibile estrarre {0}.
+764	(caratteri non stampabili)
+765	Password scritta in {0}. Se non funziona, correggete PasswordHex in questo file.
+766	Ricerca password: serve innounp.exe (mettetelo accanto o in tools/).
+767	Ricerca della password degli archivi nello script dell'installer.
+768	Password non trovata nello script dell'installer: l'estrazione procederà senza.
+769	Password degli archivi trovata: {0} [HEX: {1}]
+770	Ricerca password: script dell'installer (CompiledCode) non estratto.
+771	 (variante ricavata da indizi indiretti, potrebbe non funzionare)
+772	  altra variante: HEX {0}
+773	Impossibile scrivere {0} accanto all'installer: {1}
+774	Ricerca password: impossibile leggere {0}: {1}
+775	Elimina e avvia
+776	Blu (modello Qt)
+777	Versione radicale (rischio).\n\nL'origine non viene conservata: dopo la creazione riuscita vengono ELIMINATI il file di origine (tutti i volumi dell'archivio), le cartelle di origine e i vari dischi, oltre alle copie temporanee. La cartella portatile viene creata accanto all'origine.\n\nL'eliminazione avviene solo dopo la verifica; la radice di un disco e le cartelle dell'utente non vengono mai eliminate. Se il trasferimento si interrompe a metà, la cartella di origine resterà incompleta e ciò che è stato eliminato non si può recuperare. Prima di ogni avvio il programma chiede conferma. 
+778	Questa versione è già attiva.
+779	Sostituisci
+780	manca la cartella Data
+781	Install.lua non contiene l'elenco dei file
+782	VC++ 2005: non è Windows, saltato (mettete msvcr80.dll accanto al gioco se manca).
+783	manca Install.lua
+784	VC++ 2005: in Data manca vcredist.zip con il runtime necessario - saltato.
+785	VC++ 2005: expand.exe ha restituito il codice {0}
+786	VC++ 2005 SP1: {0} file del runtime messi accanto al gioco.
+787	VC++ 2005: file necessari non trovati nell'archivio del runtime.
+788	VC++ 2005: impossibile preparare il runtime ({0})
+789	Install.lua.zip è vuoto
+790	zip vuoto
+791	Spazio insufficiente: servono circa {0} MB, liberi {1} MB
+792	: errore ({0})
+793	Visual C++: {0} {1} ({2}) messo accanto al gioco, non servono diritti di amministratore.
+794	Visual C++ {0} {1}: pacchetto illeggibile ({2})
+795	file più corto dell'intestazione
+796	è supportato solo il truecolor (tipi 2 e 10)
+797	sono supportati 24 e 32 bit
+798	dimensione anomala
+799	meno dati del necessario
+800	RLE interrotto

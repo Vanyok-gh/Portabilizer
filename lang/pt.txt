@@ -494,3 +494,308 @@
 494	pasta
 495	arquivo
 496	Não deu certo, e para este motivo não há uma dica pronta. O motivo geralmente está nas últimas linhas do registro acima. Se não ficar claro, envie portabilizer.log ao desenvolvedor.
+496	Não deu certo, e não há uma dica pronta para este motivo. A causa geralmente está nas últimas linhas do log acima. Se não estiver clara, envie o portabilizer.log ao desenvolvedor.
+497	{0} h {1} min
+498	{0} min {1} s
+499	{0} s
+500	Extração (ISDone)
+501	instalador de componentes do sistema (pasta redist etc.)
+502	O fsgame.ltx não foi encontrado no jogo instalado (normalmente o script do instalador o cria), por isso um padrão foi criado: saves e logs irão para App\\_appdata_. Se o jogo reclamar dos caminhos, substitua-o pelo arquivo de uma cópia instalada.
+503	fsgame.ltx substituído pelo padrão (conforme sua marcação): saves, configurações e logs irão para App\\_appdata_. O arquivo anterior foi salvo como fsgame.ltx.orig.
+504	No fsgame.ltx, o caminho dos dados do jogo (saves, configurações, logs) apontava para outro computador ({0}): foi trocado por App\\_appdata_ ao lado do jogo. O original foi salvo como fsgame.ltx.orig.
+505	O fsgame.ltx não tinha o caminho dos dados do jogo (o instalador o acrescenta): as linhas foram adicionadas; saves, configurações e logs ficarão em App\\_appdata_. O original foi salvo como fsgame.ltx.orig.
+506	Jogo no motor X-Ray com suporte a DirectX 11: no _appdata_\\user.ltx foi escolhido o renderizador renderer_r4 (DirectX 11). O renderizador antigo DirectX 9 não compila os shaders em algumas placas de vídeo, e o jogo fecha com um erro sobre a placa. Se a placa não suportar DirectX 10/11, troque a linha nesse arquivo por renderer renderer_r1.
+507	Jogo no motor X-Ray: os controles padrão foram gravados em _appdata_\\user.ltx. Sem isso, as teclas só funcionariam depois de clicar em “Padrão” nas configurações.
+508	Verificação de vírus
+509	Pasta de aplicativo pronta: {0}. Não há instalador nela, copiando para App.
+510	Cópia da pasta
+511	Arquivos copiados: {0}.
+512	GOG: são necessários o innoextract e o 7-Zip (7z.exe + 7z.dll).
+513	Faltam partes do instalador: {0}. Baixe-as para a mesma pasta, senão a extração ou a instalação vai parar no meio.
+514	Idioma do jogo: {0} (de languages\\{1} para localization, normalmente o instalador faz isso).
+515	fsgame.ltx substituído pelo padrão (App\\_appdata_)
+516	fsgame.ltx criado (caminho dos saves: App\\_appdata_)
+517	fsgame.ltx complementado com os caminhos dos saves (App\\_appdata_)
+518	fsgame.ltx: os dados do jogo agora ficam em App\\_appdata_
+519	X-Ray: pasta de dados do jogo criada a partir do fsgame.ltx
+520	X-Ray: idioma do jogo colocado em localization
+521	X-Ray: renderizador DirectX 11 escolhido (_appdata_\\user.ltx)
+522	X-Ray: controles padrão gravados em _appdata_\\user.ltx
+523	ATENÇÃO: esta é a pasta de projeto de um jogo em Unreal Engine, mas não há uma pasta Engine ao lado. Sem ela o jogo fecha logo após iniciar (no log em Saved\\Logs aparecerá “Failed to load DLL ../../../Engine/...”). Escolha como origem a raiz do build: a pasta que contém a Engine e a pasta do projeto, ou o arquivo compactado dela.
+524	Unreal: sem a pasta Engine, o jogo não vai iniciar
+525	Antivírus {0} conectado (protocolo {1}).
+526	pasta de aplicativo pronta
+527	Informe o exe no campo “Exe principal” (caminho dentro da pasta, por exemplo bin\\game.exe) e execute novamente.
+528	--on-threat aceita: stop, delete, quarantine, continue
+529	--on-threat=continue exige também --yes. Nada foi feito.
+530	  Total: {0}
+531	 (são menores que as outras partes). Baixe-os novamente.
+532	fsgame.ltx não criado: {0}
+533	fsgame.ltx não substituído: {0}
+534	fsgame.ltx não corrigido: {0}
+535	fsgame.ltx não complementado: {0}
+536	Atenção: a pasta localization está vazia e nenhum idioma foi encontrado no jogo. Se o jogo não iniciar ou ficar sem texto e dublagem, a origem está incompleta.
+537	Idioma do jogo não instalado: {0}
+538	 Também há: {0} - para trocar, substitua os arquivos em localization.
+539	A pasta de dados do jogo indicada no fsgame.ltx não existia e foi criada: {0}. Sem ela, o motor X-Ray fecha com o erro path_exist($app_data_root$).
+540	Pasta de dados do jogo não criada: {0}
+541	user.ltx com o renderizador DirectX 11 não criado: {0}
+542	Controles padrão não gravados no user.ltx: {0}
+543	Não foi possível criar o Install_redist.bat: {0}
+544	Para facilitar, foi criado o Install_redist.bat: ele instala silenciosamente os componentes encontrados (execute como administrador, uma vez no computador com o jogo).
+545	Pasta de projeto Unreal Engine: a Engine foi encontrada ao lado ({0}) e também será incluída. Estrutura em App: {1}\\ e Engine\\.
+546	Não foi possível copiar {0}: {1}
+547	Interrompido pela verificação de vírus: {0}. Não execute nada do resultado.
+548	verificação de vírus: {0}
+549	Tempo por etapa:
+550	Arquivos de partes vazios: 
+551	Parecem não ter sido baixados por completo: 
+552	Motivo: 
+553	O jogo X-Ray não tem um arquivo default_controls.ltx solto (os dados provavelmente estão em gamedata.db*). Se as teclas não funcionarem na primeira execução, abra uma vez Configurações → Controles e clique em “Padrão”.
+554	A pasta não tem instalador (msi, Inno, NSIS, WiX) nem nenhum exe: não há o que montar. Forneça um instalador, um arquivo compactado ou uma pasta com um programa pronto.
+555	Escolha a pasta do programa ou jogo
+556	X-Ray: substituir o fsgame.ltx pelo padrão (se o jogo não iniciar por causa dos caminhos)
+557	Arquivo suspeito
+558	O antivírus considera o arquivo suspeito:\n{0}\n\n{1}\n\nSim - abrir o antivírus e resolver por lá (o trabalho será interrompido).\nNão - continuar por sua conta e risco.\nCancelar - parar o trabalho.
+559	Ameaças encontradas
+560	Tamanho da interface:
+561	Transparência da janela:
+562	Para trabalhar sem verificação, adicione --unscanned-ok.
+563	O arquivo é suspeito. Para continuar por sua conta e risco, adicione --unscanned-ok.
+564	Abrindo o antivírus: decida lá o que fazer com o arquivo e inicie o trabalho novamente.
+565	O antivírus não abriu.
+566	O arquivo compactado não é verificado separadamente (assim é mais rápido): o conteúdo extraído será verificado.
+567	Escolher pasta...
+568	Não foi possível verificar
+569	O Microsoft Defender não conseguiu verificar:\n{0}\n\nMotivo: {1}\n\nIsso NÃO significa que o arquivo está limpo. Continuar sem verificação?
+570	Continuar mesmo? O arquivo pode danificar o computador.
+571	Excluir
+572	não é possível ler a imagem
+573	Não foi possível usar a imagem: {0}
+574	Escolher imagem de fundo...
+575	Remover imagem
+576	Primeiro aguarde o fim da tarefa ou interrompa-a.
+577	Instalador GOG: o jogo está em .bin (volumes RAR), extraindo sem executar o instalador.
+578	Há um archives.cfg ao lado: o repack é extraído pelo motor ISDone, sem instalador.
+579	O instalador não funcionou. Para um repack ISDone, tentando o motor dele diretamente.
+580	Imagens
+581	Janela nova (Qt)
+582	Não foi possível extrair os .bin da GOG. O instalador não será executado, para não pedir permissões.
+583	A extração pelo motor ISDone falhou. O instalador do repack não inicia sem direitos de administrador, por isso a instalação silenciosa não é tentada (senão surgiriam solicitações do UAC). Procure a causa mais acima no log: senha no archives.cfg, lista de arquivos, configuração arc*.ini, espaço em disco.
+584	Continuar mesmo? Um arquivo com ameaça pode danificar o computador.
+585	Ameaças:\n{0}\n\nArquivos:\n{1}\n\n“Excluir” apaga esses arquivos para sempre. Fechar a janela interrompe o trabalho e não altera nada.
+586	Colocar em quarentena
+587	Continuar mesmo assim
+588	Instalador, arquivo compactado ou programa
+589	Pasta com programa ou jogo
+590	Exe principal
+591	Programas (*.exe)
+592	Fechar
+593	Arquivo ou pasta:
+594	Animação sem emenda: o fim passa suavemente para o início
+595	Fundo em movimento (quando não há imagem)
+596	Versão antiga
+597	Janela antiga do Tkinter: modo R, vários discos
+598	Imagem
+599	Imagem animada
+600	Programa principal:
+601	\n\nTrabalho em pausa.
+602	Pronto.
+603	Não deu certo. Detalhes no log.
+604	Parar o trabalho?
+605	Execução:
+606	Transparência de botões, abas e painéis:
+607	Escolher imagem...
+608	Adicionar imagem animada...
+609	Tipo de fundo em movimento:
+610	Ondas
+611	Manchas coloridas
+612	Animação
+613	Onde salvar o resultado
+614	\n\nArquivos:\n{0}\n\n“Excluir” apaga esses arquivos para sempre.
+615	Atalho
+616	Criar o atalho “{0}” na área de trabalho?
+617	Cancelar trabalho
+618	Pausa: libere espaço e clique em “Continuar” na janela.
+619	Interromper a tarefa e sair?
+620	Arquivo...
+621	Pasta...
+622	Escolher...
+623	Sim
+624	Não
+625	O Microsoft Defender não conseguiu verificar:\n{0}\n\nMotivo: {1}\n\nIsso NÃO significa que o arquivo está limpo.
+626	O antivírus considera o arquivo suspeito:\n{0}\n\n
+627	Ameaças:\n
+628	Parar
+629	não é uma animação ou o arquivo não pode ser lido
+630	Abrir antivírus
+631	Continuar por minha conta e risco
+632	Colocar ao lado do jogo
+633	Pular
+634	Criar
+635	Sair
+636	Continuar sem verificação
+637	Sim, continuar
+638	Iniciar mesmo assim
+639	não responde pelo protocolo do Portabilizer (falta o campo protocol)
+640	versão do protocolo {0} não suportada (necessária {1}-{2})
+641	o antivírus não conseguiu verificar
+642	não respondeu a --protocol ({0})
+643	versão de protocolo incorreta na resposta
+644	Antivírus {0} ignorado: {1}
+645	versão do protocolo {0} não suportada
+646	sem nome
+647	o antivírus não retornou um resultado (código {0})
+648	o antivírus respondeu com o código {0}
+649	o arquivo não está mais lá
+650	veja o antivírus
+651	o antivírus não iniciou: {0}
+652	compressão cab {0} não suportada
+653	bloco MSZIP com defeito
+654	Não foi possível determinar quais arquivos excluir: nada foi excluído. Remova-os manualmente.
+655	Não foi possível colocar em quarentena: abra a “Segurança do Windows” e resolva manualmente.
+656	Verificação de {0}: {1}
+657	ameaças encontradas
+658	o Defender ignorou o arquivo sem verificar
+659	Microsoft Defender não encontrado
+660	o arquivo não está mais lá (talvez o antivírus já o tenha removido)
+661	Excluído: {0}
+662	O Defender não removeu o arquivo, ele continua lá: {0}
+663	O Defender removeu o arquivo: {0}. Verifique “Segurança do Windows” > “Histórico de proteção”.
+664	Nenhuma ameaça encontrada (isso não garante segurança).
+665	Não foi possível verificar: {0}
+666	arquivo não verificado
+667	arquivo suspeito
+668	AMEAÇAS ENCONTRADAS: 
+669	  arquivo: {0}
+670	Continuando apesar das ameaças, por sua decisão.
+671	nome não reconhecido
+672	MpCmdRun não iniciou: {0}
+673	Continuando SEM verificação, por sua decisão.
+674	ARQUIVO SUSPEITO: 
+675	Continuando com o arquivo suspeito, por sua decisão.
+676	código de retorno {0}. {1}
+677	Patch de compatibilidade “{0}”: {1} - {2}
+678	{0} não encontrado ao lado do msi (está no disco {1}). Coloque-o ao lado do instalador ou na pasta vizinha do disco {2}.
+679	Arquivos do disco: {0} movidos de {1} para {2}
+680	O cabinet {0} (disco {1}) foi encontrado em {2} e conectado ao instalador.
+681	INI: não foi possível gravar {0} ({1})
+682	Patch {0}: não foi possível gravar ({1})
+683	Não foi possível conectar {0}: {1}
+684	GOG: o 7-Zip não conseguiu abrir o arquivo dos .bin.
+685	GOG: não foi possível ler o ID do jogo no instalador.
+686	GOG: o instalador não tem o ID do jogo, não é possível obter a senha do arquivo.
+687	Não é possível criar um link físico, copiando {0} (vai ocupar espaço em disco).
+688	GOG: não foi possível preparar os volumes: {0}
+689	falta o arquivo data{0}.cab ao lado do data1.cab ({1})
+690	não há data1.hdr / data1.cab do InstallShield ao lado
+691	nenhum arquivo do jogo encontrado no cabinet
+692	o disco não tem os arquivos que ficam fora do cabinet ({0}): {1}. Copie o disco inteiro, não apenas data1.cab e data2.cab
+693	Grupo {0}: arquivos colocados na pasta {1} conforme a estrutura do cabinet (suposição: o script do instalador está criptografado). Se o jogo não encontrar os arquivos, mova-os manualmente.
+694	InstallShield {0}: {1} arquivos do jogo, {2:.0f} MB; grupos do instalador ignorados: 
+695	cabeçalho InstallShield curto demais
+696	não é um cabeçalho InstallShield (sem a assinatura ISc()
+697	InstallShield {0} não suportado (são necessárias as versões 6-16)
+698	o cabeçalho não tem tabela de arquivos (é preciso o data1.hdr ao lado do data1.cab)
+699	a tabela de arquivos do InstallShield está danificada
+700	{0}: arquivo “ofuscado” (FILE_OBFUSCATED), ainda não suportado
+701	data1.cab não tem cabeçalho: coloque o data1.hdr ao lado
+702	{0} é menor que o necessário ({1} < {2} bytes): o arquivo está dividido entre volumes ou o volume não foi baixado por completo
+703	{0}: obtidos {1} bytes em vez de {2}
+704	{0}: a soma MD5 não confere (volume danificado?)
+705	{0}: arquivo externo não encontrado ao lado do cabinet
+706	{0}: fim inesperado do volume
+707	{0}: bloco de dados danificado
+708	Erro: 
+709	{0}: erro de extração ({1})
+710	O Windows não permite executar o extrator compilado (WinError 5, “Acesso negado”): neste computador uma política proíbe executar programas novos ou modificados. Não é possível extrair um repack ISDone aqui: são necessários um extrator recém-compilado e compressores modificados, que essa política também bloqueia. Crie a pasta portátil em outro computador sem essa proibição e traga-a para cá.
+711	A configuração {0} serviu: gravada em {1} (CfgName), da próxima vez será testada primeiro.
+712	Obtendo os arquivos do motor com o innounp.
+713	innounp.exe não encontrado, tentando o innoextract: isso não foi testado para o motor ISDone.
+714	Aviso: records.inf não encontrado, a extração pode falhar.
+715	csc.exe não encontrado (o .NET Framework 4 vem com o Windows): não há como compilar C#.
+716	A compilação do extrator falhou.
+717	A extração ISDone funciona apenas no Windows.
+718	Configurações do repack: {0}
+719	Não há o arquivo {0} ao lado do instalador: tentando sem senha e com todos os .bin (é uma suposição). Se os arquivos tiverem senha, coloque ao lado {1} com $PasswordHex = '...' (hex) e $Archives = @('data.bin', ...).
+720	Não há arquivos .bin ao lado do instalador: nada para extrair.
+721	Pouco espaço: há {0:.1f} GB no disco, mas a extração precisa de cerca de {1:.1f} GB ({2} o tamanho dos arquivos compactados). O FreeArc não consegue continuar do meio, então é melhor liberar espaço ou escolher outro disco.
+722	Não foi possível gravar a configuração em {0}: {1}
+723	Compressores modificados para funcionar sem administrador: 
+724	É necessário o innounp.exe (coloque ao lado ou em tools/) ou o innoextract.exe.
+725	. Portanto, não é um repack ISDone ou os arquivos não foram obtidos por completo.
+726	PasswordHex está escrito incorretamente em {0} (são necessários pares de caracteres hex, por exemplo 03050304).
+727	Arquivos compactados não encontrados: 
+728	Aviso: o caminho {0} tem caracteres não latinos. O ISDone trabalha com caminhos ANSI; com cirílico e outros caracteres pode não extrair.
+729	O instalador não tem configuração dos arquivos compactados (arc.ini / arc,1.ini).
+730	Extraindo {0} arquivo(s), configuração {1} ({2:.1f} GB compactados, pode levar horas)...
+731	Arquivos do motor não encontrados no instalador: 
+732	Memória do srep/lolz reduzida (cls.ini) para não inflar o arquivo de paginação.
+733	O ISDone mostrou uma janela de erro: a extração não é considerada bem-sucedida.
+734	O motor informou um método de compressão não suportado: tentando a próxima configuração.
+735	Senha incorreta. Verifique o PasswordHex em {0}.
+736	Falha em {0:.0f} s: isso acontece com a configuração de arquivos errada. Tentando a próxima (é uma heurística, o programa não vê o texto do erro do ISDone).
+737	A extração falhou. Os arquivos de trabalho foram deixados em 
+738	Mensagem do motor: 
+739	 (com $PasswordHex em hex) ao lado do instalador ou na pasta bin.
+740	Falha em {0:.0f} s e acabaram as configurações. Geralmente isso ocorre quando os arquivos têm senha e ela não foi informada: verifique 
+741	o descritor de volume excedeu o tamanho do setor
+742	\nPronto: {0} ({1:.1f} MB)
+743	Pasta não encontrada: {0}
+744	Uso: python pzp_iso.py PASTA IMAGEM.iso RÓTULO_DO_VOLUME
+745	O arquivo de imagem não pode ser salvo dentro da pasta a partir da qual é criado.
+746	\nErro:
+747	Não foi possível ler a pasta {0}: {1}
+748	Interrompido.
+749	O arquivo {0} tem mais de 4 GB: o formato ISO 9660 não comporta.
+750	O arquivo mudou durante a gravação: {0}
+751	é necessária uma imagem PNG
+752	código de Huffman inválido
+753	árvore de Huffman inválida
+754	tamanho de janela 2^{0} não suportado
+755	referência fora da janela
+756	a correspondência cruza o limite do bloco
+757	tipo de bloco LZX desconhecido
+758	não é OLE2
+759	Origem não encontrada: {0}
+760	Disco {0}: usando a pasta {1}.
+761	Disco {0}: extraindo {1}.
+762	Disco {0}: colocando o arquivo {1}.
+763	Não foi possível extrair {0}.
+764	(caracteres não imprimíveis)
+765	Senha gravada em {0}. Se não servir, corrija o PasswordHex nesse arquivo.
+766	Busca de senha: é necessário o innounp.exe (coloque ao lado ou em tools/).
+767	Procurando a senha dos arquivos no script do instalador.
+768	Senha não encontrada no script do instalador: a extração seguirá sem ela.
+769	Senha dos arquivos encontrada: {0} [HEX: {1}]
+770	Busca de senha: o script do instalador (CompiledCode) não foi extraído.
+771	 (variante baseada em indícios, pode não servir)
+772	  outra variante: HEX {0}
+773	Não foi possível gravar {0} ao lado do instalador: {1}
+774	Busca de senha: não foi possível ler {0}: {1}
+775	Excluir e iniciar
+776	Azul (modelo Qt)
+777	Versão radical (risco).\n\nA origem não é mantida: após a montagem bem-sucedida, são EXCLUÍDOS o arquivo de origem (todos os volumes), as pastas de origem e os vários discos, além das cópias temporárias. A pasta portátil é criada ao lado da origem.\n\nA exclusão só ocorre após a conferência; a raiz de um disco e as pastas do usuário nunca são excluídas. Se a transferência for interrompida no meio, a pasta de origem ficará incompleta e não é possível recuperar o que foi excluído. Antes de cada execução o programa pede confirmação. 
+778	Esta versão já está ativada.
+779	Substituir
+780	sem a pasta Data
+781	Install.lua não tem lista de arquivos
+782	VC++ 2005: não é Windows, ignorando (coloque o msvcr80.dll ao lado do jogo se ele faltar).
+783	sem Install.lua
+784	VC++ 2005: não há vcredist.zip com o runtime necessário em Data - ignorando.
+785	VC++ 2005: o expand.exe retornou o código {0}
+786	VC++ 2005 SP1: {0} arquivo(s) do runtime colocado(s) ao lado do jogo.
+787	VC++ 2005: arquivos necessários não encontrados no pacote do runtime.
+788	VC++ 2005: não foi possível preparar o runtime ({0})
+789	Install.lua.zip está vazio
+790	zip vazio
+791	Pouco espaço: são necessários cerca de {0} MB, há {1} MB livres
+792	: erro ({0})
+793	Visual C++: {0} {1} ({2}) colocado ao lado do jogo, sem necessidade de direitos de administrador.
+794	Visual C++ {0} {1}: não é possível ler o conjunto ({2})
+795	arquivo menor que o cabeçalho
+796	apenas truecolor é suportado (tipos 2 e 10)
+797	24 e 32 bits são suportados
+798	tamanho estranho
+799	menos dados que o necessário
+800	RLE interrompido
