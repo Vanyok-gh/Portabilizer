@@ -4862,7 +4862,7 @@ def gui(_hook=None, start_radical=False):
                 "*.rar *.zip *.7z *.tar *.gz *.tgz *.xz *.bz2 *.cab *.iso")
     row(0, tr("Файл:"), src, lambda: src.set(filedialog.askopenfilename(
         filetypes=[(tr("Установщики, пакеты, архивы"), patterns), (tr("Все"), "*.*")]) or src.get()))
-    SRC_SEP = " | "
+    SRC_SEP = SOURCES_SEP
 
     def multi_dialog():
         """Список источников для игры на нескольких дисках: папки, архивы и образы добавляются по одному."""
@@ -5832,10 +5832,7 @@ def gui(_hook=None, start_radical=False):
     btn_ver_r = ttk.Button(card_r, text=tr("Включить версию (R)"))
     btn_ver_n.pack(padx=10, pady=(0, 10))
     btn_ver_r.pack(padx=10, pady=(0, 10))
-    R_HINT = (tr("РЕЖИМ (R): исходник не остаётся. Обычный exe и диск Relic ПЕРЕНОСЯТСЯ в папку App без копии "
-              "(место не нужно). Архивы и остальные установщики сначала распаковываются, и только потом "
-              "исходник удаляется: на время работы нужно место под распакованное. Работает и с папками, и "
-              "с несколькими дисками. Перед стартом будет подтверждение."))
+    R_HINT = r_hint()
 
     # --------------------------------------------------------- вкладка «Оформление»
     themes = load_themes()
@@ -6505,6 +6502,17 @@ def attach_console():
         pass
 
 
+SOURCES_SEP = " | "                 # разделитель нескольких источников в поле «Файл или папка»
+
+
+def r_hint() -> str:
+    """Подсказка под кнопкой запуска в режиме R (общая для окон Tk и Qt)."""
+    return (tr("РЕЖИМ (R): исходник не остаётся. Обычный exe и диск Relic ПЕРЕНОСЯТСЯ в папку App без копии "
+               "(место не нужно). Архивы и остальные установщики сначала распаковываются, и только потом "
+               "исходник удаляется: на время работы нужно место под распакованное. Работает и с папками, и "
+               "с несколькими дисками. Перед стартом будет подтверждение."))
+
+
 def qt_available() -> bool:
     """Есть ли PySide6 (в Portabilizer.exe он вшит) и новое окно рядом."""
     try:
@@ -6518,13 +6526,15 @@ def run_gui(start_radical=False, window=None):
     """Открывает окно: новое на Qt (по умолчанию, если есть PySide6) или старое на Tkinter.
     Смена языка перезапускает окно, кнопки «Полный режим» / «Новое окно (Qt)» / «Включить версию (R)» переключают окна."""
     RESTART["radical"] = start_radical
-    want = window or ("classic" if start_radical else load_settings().get("window", "qt"))
+    want = window or load_settings().get("window", "qt")
+    if start_radical and not (qt_available() and want == "qt"):
+        want = "classic"
     while True:
         if want == "qt" and qt_available():
             sys.modules.setdefault("portabilizer_v8", sys.modules[__name__])   # тот же модуль, не вторая копия
             try:
                 import portabilizer_qt
-                want = portabilizer_qt.main() or "done"
+                want = portabilizer_qt.main(RESTART["radical"]) or "done"
             except Exception:                              # noqa: BLE001 - Qt не поднялся, открываем старое окно
                 want = "classic"
             if want == "classic_r":

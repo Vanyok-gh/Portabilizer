@@ -286,7 +286,7 @@ class VersionTab(QWidget):
                                                             "копии. Портативная папка создаётся рядом с исходником.\n\nУдаление идёт только после "
                                                             "проверки, корень диска и папки пользователя никогда не удаляются. Если прервать перенос "
                                                             "посередине, исходная папка останется неполной, а вернуть удалённое нельзя. Перед каждым "
-                                                            "запуском программа просит подтверждение. Полное описание и сам режим R: «Полный режим»."),
+                                                            "запуском программа просит подтверждение. "),
                  tr("Включить версию (R)"), True)):
             box = QVBoxLayout()
             head = QLabel(title)
@@ -318,11 +318,10 @@ class VersionTab(QWidget):
         if self.win.job:
             self.win.info("Portabilizer", tr("Сначала дождитесь конца задачи или прервите её."))
             return
-        if radical:                                         # режим R работает в полном окне
-            self.win.switch = "classic_r"
-            self.win.close()
+        if radical == self.win.radical:
+            self.win.info("Portabilizer", tr("Эта версия уже включена."))
         else:
-            self.win.info("Portabilizer", tr("Обычная версия уже включена."))
+            self.win.set_radical(radical)
 
     def check(self, manual=False):
         if not self.done:
