@@ -1,5 +1,5 @@
 """Список русских фраз Portabilizer для перевода: python tools/i18n_extract.py [--write]
-Берёт все русские строки из portabilizer_v8.py, кроме docstring, регулярных выражений, сравнений и
+Берёт все русские строки из portabilizer_v8.py, portabilizer_qt.py и pzp_*.py, кроме docstring, регулярных выражений, сравнений и
 служебных строк (они остаются русскими). Шаблоны f-строк записываются с {0}, {1}, ... вместо выражений.
 Результат: lang/_source.txt (номер<TAB>русская фраза, перенос строки как \\n)."""
 import ast, re, sys
@@ -72,13 +72,25 @@ def candidates(tree):
     return out
 
 
+def sources():
+    """Все модули программы; сгенерированные данные и сам переводчик не нужны."""
+    skip = {"pzp_lang_data.py", "pzp_i18n.py"}
+    return [ROOT / "portabilizer_v8.py", ROOT / "portabilizer_qt.py",
+            *sorted(f for f in ROOT.glob("pzp_*.py") if f.name not in skip)]
+
+
 def main():
-    src = (ROOT / "portabilizer_v8.py").read_text(encoding="utf-8")
+    out_file = ROOT / "lang" / "_source.txt"
+    unesc = lambda s: re.sub(r"\\([nt\\])", lambda m: {"n": "\n", "t": "\t", "\\": "\\"}[m.group(1)], s)  # noqa: E731
     keys = {}
-    for n, text, _ in candidates(ast.parse(src)):
-        if "@echo off" in text:                 # шаблоны .bat не переводятся
-            continue
-        keys.setdefault(text, n.lineno)
+    if out_file.exists():                       # старые номера не меняются: на них ссылаются переводы
+        for line in out_file.read_text(encoding="utf-8").splitlines():
+            keys[unesc(line.split("\t", 1)[1])] = 0
+    for f in sources():
+        for n, text, _ in candidates(ast.parse(f.read_text(encoding="utf-8"))):
+            if "@echo off" in text:                 # шаблоны .bat не переводятся
+                continue
+            keys.setdefault(text, n.lineno)
     print("уникальных фраз:", len(keys), "символов:", sum(len(k) for k in keys))
     if "--write" in sys.argv:
         out = ROOT / "lang"
