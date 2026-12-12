@@ -84,3 +84,44 @@ class Player:
 
     def advance(self):
         self.i = (self.i + 1) % len(self.frames)
+
+
+# ------------------------------------------------------------ волны (фон как у заставок консолей)
+def paint_waves(p: QPainter, w: int, h: int, phase: float, colors, light: bool = False):
+    """Мягкие лёгкие волны. Рисуются по формуле от времени (суммы синусов), поэтому у них нет начала и конца:
+    ролика, который перезапускается, нет вообще."""
+    import math
+    from PySide6.QtCore import QPointF
+    from PySide6.QtGui import QColor, QLinearGradient, QPainterPath
+    p.setRenderHint(QPainter.Antialiasing, True)
+    n = 6
+    step = max(6, w // 120)
+    for i in range(n):
+        base = h * (0.28 + 0.9 * i / (n * 1.5))
+        amp = h * (0.05 + 0.012 * i)
+        thick = h * (0.16 + 0.03 * i)
+        sp = 0.55 + 0.17 * i
+        top, bottom = [], []
+        for x in range(0, w + step, step):
+            u = x / max(1, w)
+            y = (base + amp * math.sin(u * 5.2 + phase * sp + i * 1.7)
+                 + amp * 0.55 * math.sin(u * 9.1 - phase * sp * 0.7 + i * 0.9)
+                 + amp * 0.3 * math.sin(u * 2.3 + phase * 0.4 * sp))
+            t = thick * (0.75 + 0.25 * math.sin(u * 3.0 + phase * 0.5 + i))
+            top.append(QPointF(x, y))
+            bottom.append(QPointF(x, y + t))
+        path = QPainterPath(top[0])
+        for pt in top[1:]:
+            path.lineTo(pt)
+        for pt in reversed(bottom):
+            path.lineTo(pt)
+        path.closeSubpath()
+        c = QColor(colors[i % len(colors)])
+        if light:
+            c = c.darker(120)
+        grad = QLinearGradient(0, base - amp, 0, base + thick + amp)
+        for pos, a in ((0.0, 0), (0.35, 70 if not light else 55), (0.7, 35), (1.0, 0)):
+            cc = QColor(c)
+            cc.setAlpha(a)
+            grad.setColorAt(pos, cc)
+        p.fillPath(path, grad)

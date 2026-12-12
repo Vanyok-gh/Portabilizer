@@ -87,10 +87,6 @@ class Window(QWidget):
         tabs.addTab(self.look_tab(), P.tr("Оформление"))
         tabs.addTab(LangTab(self), P.tr("Язык"))
         self.switch = None
-        full = QPushButton(P.tr("Полный режим"))
-        full.setToolTip(P.tr("Старое окно Tkinter: режим R, несколько дисков"))
-        full.clicked.connect(self.to_classic)
-        tabs.setCornerWidget(full)
         outer = QVBoxLayout(self)
         outer.setContentsMargins(20, 20, 20, 20)
         outer.addWidget(tabs)
@@ -222,7 +218,18 @@ class Window(QWidget):
         self.moving.setChecked(bool(self.settings.get("qt_animate", True)))
         self.moving.toggled.connect(lambda on: self.remember("qt_animate", on))
         g.addWidget(self.moving, 11, 0, 1, 3)
-        g.setRowStretch(12, 1)
+        g.addWidget(QLabel(P.tr("Вид движущегося фона:")), 12, 0)
+        self.bg_style = QComboBox()
+        for name, value in ((P.tr("Волны"), "waves"), (P.tr("Цветные пятна"), "blobs")):
+            self.bg_style.addItem(name, value)
+        self.bg_style.setCurrentIndex(1 if self.settings.get("qt_bg_style") == "blobs" else 0)
+        self.bg_style.activated.connect(lambda _i: (self.remember("qt_bg_style", self.bg_style.currentData()), self.update()))
+        g.addWidget(self.bg_style, 12, 1)
+        old = QPushButton(P.tr("Старая версия"))
+        old.setToolTip(P.tr("Старое окно Tkinter: режим R, несколько дисков"))
+        old.clicked.connect(self.to_classic)
+        g.addWidget(old, 14, 0)
+        g.setRowStretch(15, 1)
         g.setColumnStretch(1, 1)
         self.fill_theme_boxes()
         return tab
@@ -407,6 +414,9 @@ class Window(QWidget):
             p.drawPixmap((w - img.width()) // 2, (h - img.height()) // 2, img)
             return
         p.fillRect(self.rect(), QColor(self.theme["bg"]))
+        if self.bg_style.currentData() == "waves":
+            QA.paint_waves(p, w, h, self.phase, QL.blobs(self.theme), self.theme["kind"] == "light")
+            return
         for i, color in enumerate(QL.blobs(self.theme)):
             a = self.phase * (1 + i * 0.35) + i * 2.1
             center = QPointF(w * (0.5 + 0.4 * math.cos(a)), h * (0.5 + 0.4 * math.sin(a * 1.3)))
