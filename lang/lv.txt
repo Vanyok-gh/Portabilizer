@@ -494,3 +494,307 @@
 494	mape
 495	fails
 496	Neizdevās, un šim iemeslam gatava padoma nav. Iemesls parasti ir žurnāla pēdējās rindās augstāk. Ja nav skaidrs, nosūtiet portabilizer.log izstrādātājam.
+497	{0} h {1} min
+498	{0} min {1} s
+499	{0} s
+500	Atarhivēšana (ISDone)
+501	sistēmas komponentu instalētājs (mape redist u. tml.)
+502	Instalētajā spēlē netika atrasts fsgame.ltx (parasti to izveido instalētāja skripts), tāpēc izveidots standarta fails: saglabājumi un žurnāli nonāks App\\_appdata_. Ja spēle sūdzas par ceļiem, aizstājiet to ar failu no instalētas kopijas.
+503	fsgame.ltx aizstāts ar standarta failu (pēc jūsu atzīmes): saglabājumi, iestatījumi un žurnāli nonāks App\\_appdata_. Iepriekšējais fails saglabāts kā fsgame.ltx.orig.
+504	Failā fsgame.ltx spēles datu ceļš (saglabājumi, iestatījumi, žurnāli) bija norādīts uz svešu datoru ({0}): aizstāts ar App\\_appdata_ blakus spēlei. Oriģināls saglabāts kā fsgame.ltx.orig.
+505	Failā fsgame.ltx nebija spēles datu ceļa (to pieraksta instalētājs): rindas pievienotas, saglabājumi, iestatījumi un žurnāli būs App\\_appdata_. Oriģināls saglabāts kā fsgame.ltx.orig.
+506	Spēle ar X-Ray dzini ar DirectX 11 atbalstu: failā _appdata_\\user.ltx izvēlēts renderētājs renderer_r4 (DirectX 11). Vecais DirectX 9 renderētājs uz dažām videokartēm nekompilē ēnotājus, un spēle aizveras ar kļūdu par videokarti. Ja videokarte neatbalsta DirectX 10/11, aizstājiet šajā failā rindu ar renderer renderer_r1.
+507	Spēle ar X-Ray dzini: failā _appdata_\\user.ltx ierakstīta noklusējuma vadība. Bez tās taustiņi darbotos tikai pēc pogas „Noklusējums“ nospiešanas iestatījumos.
+508	Vīrusu pārbaude
+509	Gatava lietotnes mape: {0}. Instalētāja tajā nav, kopēju uz App.
+510	Mapes kopēšana
+511	Nokopēti faili: {0}.
+512	GOG: nepieciešami innoextract un 7-Zip (7z.exe + 7z.dll).
+513	Trūkst instalētāja daļu: {0}. Lejupielādējiet tās tajā pašā mapē, citādi atarhivēšana vai instalēšana apstāsies pusceļā.
+514	Spēles valoda: {0} (no languages\\{1} uz localization, parasti to dara instalētājs).
+515	fsgame.ltx aizstāts ar standarta failu (App\\_appdata_)
+516	izveidots fsgame.ltx (saglabājumu ceļš: App\\_appdata_)
+517	fsgame.ltx papildināts ar saglabājumu ceļiem (App\\_appdata_)
+518	fsgame.ltx: spēles dati tagad ir App\\_appdata_
+519	X-Ray: no fsgame.ltx izveidota spēles datu mape
+520	X-Ray: spēles valoda ievietota localization
+521	X-Ray: izvēlēts DirectX 11 renderētājs (_appdata_\\user.ltx)
+522	X-Ray: noklusējuma vadība ierakstīta _appdata_\\user.ltx
+523	UZMANĪBU: šī ir Unreal Engine spēles projekta mape, bet blakus nav mapes Engine. Bez tās spēle aizveras uzreiz pēc palaišanas (žurnālā Saved\\Logs būs „Failed to load DLL ../../../Engine/...“). Kā avotu izvēlieties būvējuma sakni: mapi, kurā blakus atrodas Engine un projekta mape, vai tās arhīvu.
+524	Unreal: nav mapes Engine, spēle nepalaidīsies
+525	Pieslēgts antivīruss {0} (protokols {1}).
+526	gatava lietotnes mape
+527	Norādiet exe laukā 'Galvenais exe' (ceļš mapes iekšienē, piemēram, bin\\game.exe) un palaidiet vēlreiz.
+528	--on-threat pieņem: stop, delete, quarantine, continue
+529	--on-threat=continue prasa arī --yes. Nekas nav izdarīts.
+530	  Kopā: {0}
+531	 (tās ir mazākas par pārējām daļām). Lejupielādējiet tās vēlreiz.
+532	fsgame.ltx nav izveidots: {0}
+533	fsgame.ltx nav aizstāts: {0}
+534	fsgame.ltx nav izlabots: {0}
+535	fsgame.ltx nav papildināts: {0}
+536	Uzmanību: mape localization ir tukša, un spēlē valodas nav atrastas. Ja spēle nepalaižas vai ir bez teksta un ierunājuma, avots ir nepilnīgs.
+537	Spēles valoda nav iestatīta: {0}
+538	 Ir arī: {0} - lai mainītu, aizstājiet failus mapē localization.
+539	Spēles datu mape no fsgame.ltx neeksistēja, izveidota: {0}. Bez tās X-Ray dzinis aizveras ar kļūdu path_exist($app_data_root$).
+540	Spēles datu mape nav izveidota: {0}
+541	user.ltx ar DirectX 11 renderētāju nav izveidots: {0}
+542	Noklusējuma vadība failā user.ltx nav ierakstīta: {0}
+543	Neizdevās izveidot Install_redist.bat: {0}
+544	Ērtībai izveidots Install_redist.bat: tas klusi uzstādīs atrastos komponentus (palaidiet kā administrators, vienu reizi datorā ar spēli).
+545	Unreal Engine projekta mape: blakus atrasta Engine ({0}), ņemu arī to. Struktūra mapē App: {1}\\ un Engine\\.
+546	Neizdevās nokopēt {0}: {1}
+547	Apturēts vīrusu pārbaudē: {0}. Neko no rezultāta nepalaidiet.
+548	vīrusu pārbaude: {0}
+549	Laiks pa posmiem:
+550	Tukši daļu faili: 
+551	Šķiet, nav lejupielādēti līdz galam: 
+552	Iemesls: 
+553	X-Ray spēlē nav atklāta faila default_controls.ltx (dati, visticamāk, ir gamedata.db*). Ja pirmajā palaišanas reizē taustiņi nedarbojas, vienreiz atveriet Iestatījumi → Vadība un nospiediet „Noklusējums“.
+554	Mapē nav instalētāja (msi, Inno, NSIS, WiX) un neviena exe: nav ko būvēt. Norādiet instalētāju, arhīvu vai mapi ar gatavu programmu.
+555	Izvēlieties mapi ar programmu vai spēli
+556	X-Ray: aizstāt fsgame.ltx ar standarta failu (ja spēle nestartē ceļu dēļ)
+557	Aizdomīgs fails
+558	Antivīruss uzskata failu par aizdomīgu:\n{0}\n\n{1}\n\nJā - atvērt antivīrusu un tikt skaidrībā tur (darbs tiks apturēts).\nNē - turpināt uz savu risku.\nAtcelt - apturēt darbu.
+559	Atrasti draudi
+560	Saskarnes izmērs:
+561	Loga caurspīdīgums:
+562	Lai strādātu bez pārbaudes, pievienojiet --unscanned-ok.
+563	Fails ir aizdomīgs. Lai turpinātu uz savu risku, pievienojiet --unscanned-ok.
+564	Atveru antivīrusu: izlemiet tur, ko darīt ar failu, un sāciet darbu no jauna.
+565	Antivīruss neatvērās.
+566	Arhīvs netiek pārbaudīts atsevišķi (tā ir ātrāk): pārbaudīšu atarhivēto.
+567	Izvēlēties mapi...
+568	Pārbaude neizdevās
+569	Microsoft Defender nevarēja pārbaudīt:\n{0}\n\nIemesls: {1}\n\nTas NENOZĪMĒ, ka fails ir tīrs. Turpināt bez pārbaudes?
+570	Vai tiešām turpināt? Fails var kaitēt datoram.
+571	Dzēst
+572	attēlu nevar nolasīt
+573	Neizdevās izmantot attēlu: {0}
+574	Izvēlēties fona attēlu...
+575	Noņemt attēlu
+576	Vispirms sagaidiet uzdevuma beigas vai pārtrauciet to.
+577	GOG instalētājs: spēle ir .bin failos (RAR sējumi), atarhivēju tos, nepalaižot instalētāju.
+578	Blakus ir archives.cfg: repack tiek atarhivēts ar ISDone dzini, bez instalētāja.
+579	Instalētājs nenostrādāja. ISDone repack gadījumā mēģinu tā dzini tieši.
+580	Attēli
+581	Jauns logs (Qt)
+582	GOG .bin atarhivēt neizdevās. Instalētāju nepalaižu, lai nebūtu tiesību pieprasījuma.
+583	Atarhivēšana ar ISDone dzini neizdevās. Repack instalētājs bez administratora tiesībām nepalaidīsies, tāpēc kluso instalēšanu nemēģinu (citādi parādītos UAC pieprasījumi). Iemeslu meklējiet augstāk žurnālā: parole failā archives.cfg, arhīvu saraksts, arc*.ini konfigurācija, vieta diskā.
+584	Vai tiešām turpināt? Fails ar draudiem var kaitēt datoram.
+585	Draudi:\n{0}\n\nFaili:\n{1}\n\n„Dzēst“ neatgriezeniski izdzēš šos failus. Loga aizvēršana aptur darbu un neko neaiztiek.
+586	Uz karantīnu
+587	Tomēr turpināt
+588	Instalētājs, arhīvs vai programma
+589	Mape ar programmu vai spēli
+590	Galvenais exe
+591	Programmas (*.exe)
+592	Aizvērt
+593	Fails vai mape:
+594	Animācija bez šuves: beigas plūstoši pāriet sākumā
+595	Kustīgs fons (kad nav attēla)
+596	Vecā versija
+597	Vecais Tkinter logs: režīms R, vairāki diski
+598	Attēls
+599	Animēts attēls
+600	Galvenā programma:
+601	\n\nDarbs ir apturēts.
+602	Gatavs.
+603	Neizdevās. Sīkāk žurnālā.
+604	Apturēt darbu?
+605	Palaišana:
+606	Pogu, cilņu un paneļu caurspīdīgums:
+607	Izvēlēties attēlu...
+608	Pievienot animētu attēlu...
+609	Kustīgā fona veids:
+610	Viļņi
+611	Krāsaini plankumi
+612	Animācija
+613	Kur saglabāt rezultātu
+614	\n\nFaili:\n{0}\n\n„Dzēst“ neatgriezeniski izdzēš šos failus.
+615	Saīsne
+616	Vai izveidot darbvirsmā saīsni „{0}“?
+617	Atcelt darbu
+618	Pauze: atbrīvojiet vietu un logā nospiediet „Turpināt“.
+619	Pārtraukt uzdevumu un iziet?
+620	Fails...
+621	Mape...
+622	Izvēlēties...
+623	Jā
+624	Nē
+625	Microsoft Defender nevarēja pārbaudīt:\n{0}\n\nIemesls: {1}\n\nTas NENOZĪMĒ, ka fails ir tīrs.
+626	Antivīruss uzskata failu par aizdomīgu:\n{0}\n\n
+627	Draudi:\n
+628	Apturēt
+629	tā nav animācija vai failu nevar nolasīt
+630	Atvērt antivīrusu
+631	Turpināt uz savu risku
+632	Ievietot blakus spēlei
+633	Izlaist
+634	Izveidot
+635	Iziet
+636	Turpināt bez pārbaudes
+637	Jā, turpināt
+638	Tomēr sākt
+639	neatbild pēc Portabilizer protokola (nav lauka protocol)
+640	protokola versija {0} netiek atbalstīta (nepieciešama {1}-{2})
+641	antivīruss nevarēja pārbaudīt
+642	neatbildēja uz --protocol ({0})
+643	atbildē ir nepareiza protokola versija
+644	Antivīruss {0} izlaists: {1}
+645	protokola versija {0} netiek atbalstīta
+646	bez nosaukuma
+647	antivīruss neatgrieza rezultātu (kods {0})
+648	antivīruss atbildēja ar kodu {0}
+649	faila nav vietā
+650	skatīt antivīrusā
+651	antivīruss netika palaists: {0}
+652	cab saspiešana {0} netiek atbalstīta
+653	bojāts MSZIP bloks
+654	Neizdevās noteikt, kurus failus dzēst: nekas nav dzēsts. Noņemiet tos manuāli.
+655	Pārvietot uz karantīnu neizdevās: atveriet „Windows drošība“ un tieciet galā manuāli.
+656	Pārbaude {0}: {1}
+657	atrasti draudi
+658	Defender izlaida failu, to nepārbaudot
+659	Microsoft Defender nav atrasts
+660	faila nav vietā (iespējams, antivīruss to jau noņēmis)
+661	Dzēsts: {0}
+662	Defender failu nenoņēma, tas ir vietā: {0}
+663	Defender noņēma failu: {0}. Pārbaudiet „Windows drošība“ > „Aizsardzības vēsture“.
+664	Draudi nav atrasti (tā nav drošības garantija).
+665	Pārbaude neizdevās: {0}
+666	fails nav pārbaudīts
+667	aizdomīgs fails
+668	ATRASTI DRAUDI: 
+669	  fails: {0}
+670	Pēc jūsu lēmuma turpinu, neskatoties uz draudiem.
+671	nosaukums nav atpazīts
+672	MpCmdRun netika palaists: {0}
+673	Pēc jūsu lēmuma turpinu BEZ pārbaudes.
+674	AIZDOMĪGS FAILS: 
+675	Pēc jūsu lēmuma turpinu ar aizdomīgu failu.
+676	atgriešanas kods {0}. {1}
+677	Saderības ielāps „{0}“: {1} - {2}
+678	Blakus msi nav atrasts {0} (tas ir diskā {1}). Ielieciet to blakus instalētājam vai diska {2} blakusmapē.
+679	Faili no diska: {0} gab. pārnesti no {1} uz {2}
+680	Kabinets {0} (disks {1}) atrasts mapē {2} un pieslēgts instalētājam.
+681	INI: neizdevās ierakstīt {0} ({1})
+682	Ielāps {0}: neizdevās ierakstīt ({1})
+683	Neizdevās pieslēgt {0}: {1}
+684	GOG: 7-Zip nevarēja atvērt arhīvu no .bin.
+685	GOG: neizdevās nolasīt spēles ID no instalētāja.
+686	GOG: instalētājā nav spēles ID, arhīva paroli nevar iegūt.
+687	Cieto saiti izveidot nevar, kopēju {0} (aizņems vietu diskā).
+688	GOG: neizdevās sagatavot sējumus: {0}
+689	blakus data1.cab nav faila data{0}.cab ({1})
+690	blakus nav InstallShield data1.hdr / data1.cab
+691	kabinetā nav atrasti spēles faili
+692	diskā nav failu, kas glabājas atsevišķi no kabineta ({0}): {1}. Nokopējiet visu disku, ne tikai data1.cab un data2.cab
+693	Grupa {0}: faili ievietoti mapē {1} pēc kabineta struktūras (pieņēmums: instalētāja skripts ir šifrēts). Ja spēle neatrod savus failus, pārvietojiet tos manuāli.
+694	InstallShield {0}: spēles faili {1}, {2:.0f} MB; izlaistas instalētāja grupas: 
+695	InstallShield galvene ir pārāk īsa
+696	tā nav InstallShield galvene (nav paraksta ISc()
+697	InstallShield {0} netiek atbalstīts (nepieciešamas versijas 6-16)
+698	galvenē nav failu tabulas (nepieciešams data1.hdr blakus data1.cab)
+699	InstallShield failu tabula ir bojāta
+700	{0}: fails ir aizmiglots (FILE_OBFUSCATED), tādi pagaidām netiek atbalstīti
+701	data1.cab nav galvenes: ielieciet blakus data1.hdr
+702	{0} ir īsāks nekā vajag ({1} < {2} baiti): fails ir sadalīts starp sējumiem vai sējums nav lejupielādēts pilnībā
+703	{0}: saņemti {1} baiti, nevis {2}
+704	{0}: MD5 kontrolsumma nesakrīt (bojāts sējums?)
+705	{0}: ārējais fails nav atrasts blakus kabinetam
+706	{0}: negaidītas sējuma beigas
+707	{0}: bojāts datu bloks
+708	Kļūda: 
+709	{0}: atarhivēšanas kļūda ({1})
+710	Windows neļauj palaist uzbūvēto atarhivētāju (WinError 5, „Piekļuve liegta“): šajā datorā politika aizliedz palaist jaunas un mainītas programmas. ISDone repack šeit atarhivēt nevar: tam vajadzīgs gan tikko uzbūvēts atarhivētājs, gan pārveidoti kompresori, ko šāda politika arī bloķē. Izveidojiet pārnēsājamo mapi citā datorā, kur šāda aizlieguma nav, un pārnesiet to šurp.
+711	Derēja konfigurācija {0}: ierakstīta {1} (CfgName), nākamreiz to izmēģinās pirmo.
+712	Dziņa failus izgūstu ar innounp.
+713	innounp.exe nav atrasts, mēģinu innoextract: ISDone dzinim tas nav pārbaudīts.
+714	Brīdinājums: records.inf nav atrasts, atarhivēšana var neizdoties.
+715	Nav atrasts csc.exe (.NET Framework 4 ir daļa no Windows): nav ar ko kompilēt C#.
+716	Atarhivētāja uzbūvēšana neizdevās.
+717	Atarhivēšana ar ISDone darbojas tikai sistēmā Windows.
+718	Repack iestatījumi: {0}
+719	Faila {0} blakus instalētājam nav: mēģinu bez paroles un ar visiem .bin (tas ir pieņēmums). Ja arhīviem ir parole, ielieciet blakus {1} ar $PasswordHex = '...' (hex) un $Archives = @('data.bin', ...).
+720	Blakus instalētājam nav .bin failu: nav ko atarhivēt.
+721	Maz vietas: diskā ir {0:.1f} GB, bet atarhivēšanai vajag apmēram {1:.1f} GB ({2} no arhīvu izmēra). FreeArc neprot turpināt no vidus, tāpēc labāk atbrīvojiet vietu vai izvēlieties citu disku.
+722	Neizdevās ierakstīt konfigurāciju {0}: {1}
+723	Kompresori pielāgoti darbam bez administratora: 
+724	Nepieciešams innounp.exe (ielieciet blakus vai mapē tools/) vai innoextract.exe.
+725	. Tātad tas nav ISDone repack vai faili nav izgūti pilnībā.
+726	Failā {0} PasswordHex ierakstīts nepareizi (vajag hex rakstzīmju pārus, piemēram, 03050304).
+727	Arhīvi nav atrasti: 
+728	Brīdinājums: ceļā {0} ir rakstzīmes, kas nav latīņu. ISDone strādā ar ANSI ceļiem, ar kirilicu un citām rakstzīmēm var neatarhivēt.
+729	Instalētājā nav arhīvu konfigurācijas (arc.ini / arc,1.ini).
+730	Atarhivēju arhīvus: {0}, konfigurācija {1} ({2:.1f} GB arhīvu, tas var aizņemt stundas)...
+731	Instalētājā nav atrasti dziņa faili: 
+732	srep/lolz atmiņa samazināta (cls.ini), lai neuzpūstu mijmaiņas failu.
+733	ISDone parādīja kļūdas logu: atarhivēšana netiek uzskatīta par izdevušos.
+734	Dzinis ziņoja par neatbalstītu saspiešanas metodi: mēģinu nākamo konfigurāciju.
+735	Parole neder. Pārbaudiet PasswordHex failā {0}.
+736	Atteice pēc {0:.0f} s: tā mēdz būt ar nepareizu arhīvu konfigurāciju. Mēģinu nākamo (tā ir heiristika, programma neredz ISDone kļūdas tekstu).
+737	Atarhivēšana neizdevās. Darba faili atstāti mapē 
+738	Dziņa ziņojums: 
+739	 (tajā $PasswordHex hex formātā) blakus instalētājam vai mapē bin.
+740	Atteice pēc {0:.0f} s, konfigurācijas beigušās. Visbiežāk tā notiek, ja arhīviem ir parole, bet tā nav norādīta: pārbaudiet 
+741	sējuma deskriptors pārkāpa sektora izmēru
+742	\nGatavs: {0} ({1:.1f} MB)
+743	Mape nav atrasta: {0}
+744	Lietošana: python pzp_iso.py MAPE ATTĒLS.iso SĒJUMA_ETIĶETE
+745	Attēla failu nevar saglabāt mapē, no kuras tas tiek veidots.
+746	\nKļūda:
+747	Neizdevās nolasīt mapi {0}: {1}
+748	Pārtraukts.
+749	Fails {0} ir lielāks par 4 GB: ISO 9660 formātā tādu nevar ietilpināt.
+750	Fails mainījās rakstīšanas laikā: {0}
+751	nepieciešams PNG attēls
+752	nederīgs Hafmana kods
+753	nederīgs Hafmana koks
+754	loga izmērs 2^{0} netiek atbalstīts
+755	atsauce ārpus loga
+756	sakritība šķērso bloka robežu
+757	nezināms LZX bloka tips
+758	tas nav OLE2
+759	Avots nav atrasts: {0}
+760	Disks {0}: ņemu mapi {1}.
+761	Disks {0}: atarhivēju {1}.
+762	Disks {0}: ievietoju failu {1}.
+763	Neizdevās atarhivēt {0}.
+764	(nedrukājamas rakstzīmes)
+765	Parole ierakstīta {0}. Ja tā neder, izlabojiet PasswordHex šajā failā.
+766	Paroles meklēšana: nepieciešams innounp.exe (ielieciet blakus vai mapē tools/).
+767	Meklēju arhīvu paroli instalētāja skriptā.
+768	Instalētāja skriptā parole nav atrasta: atarhivēšana notiks bez tās.
+769	Atrasta arhīvu parole: {0} [HEX: {1}]
+770	Paroles meklēšana: instalētāja skripts (CompiledCode) nav izgūts.
+771	 (variants pēc netiešām pazīmēm, var nederēt)
+772	  cits variants: HEX {0}
+773	Neizdevās ierakstīt {0} blakus instalētājam: {1}
+774	Paroles meklēšana: nevar nolasīt {0}: {1}
+775	Dzēst un sākt
+776	Zilā (Qt paraugs)
+777	Radikālā versija (risks).\n\nAvots nepaliek: pēc veiksmīgas būvēšanas TIEK DZĒSTI avota fails (visi arhīva sējumi), avota mapes un vairākie diski, kā arī pagaidu kopijas. Pārnēsājamā mape tiek izveidota blakus avotam.\n\nDzēšana notiek tikai pēc pārbaudes, diska sakne un lietotāja mapes nekad netiek dzēstas. Ja pārtrauksiet pārvietošanu pusceļā, avota mape paliks nepilnīga, un izdzēsto atgūt nevarēs. Pirms katras palaišanas programma prasa apstiprinājumu. 
+778	Šī versija jau ir ieslēgta.
+779	Aizstāt
+780	nav mapes Data
+781	failā Install.lua nav failu saraksta
+782	VC++ 2005: nav Windows, izlaižu (ielieciet msvcr80.dll blakus spēlei, ja tās nav).
+783	nav Install.lua
+784	VC++ 2005: mapē Data nav vcredist.zip ar vajadzīgo izpildvidi - izlaižu.
+785	VC++ 2005: expand.exe atgrieza kodu {0}
+786	VC++ 2005 SP1: blakus spēlei ielikti izpildvides faili: {0}.
+787	VC++ 2005: izpildvides arhīvā nav atrasti vajadzīgie faili.
+788	VC++ 2005: neizdevās sagatavot izpildvidi ({0})
+789	Install.lua.zip ir tukšs
+790	tukšs zip
+791	Maz vietas: vajag apmēram {0} MB, brīvi {1} MB
+792	: kļūda ({0})
+793	Visual C++: {0} {1} ({2}) ielikts blakus spēlei, administratora tiesības nav vajadzīgas.
+794	Visual C++ {0} {1}: komplektu nevar nolasīt ({2})
+795	fails ir īsāks par galveni
+796	tiek atbalstīts tikai truecolor (2. un 10. tips)
+797	tiek atbalstīti 24 un 32 biti
+798	dīvains izmērs
+799	datu ir mazāk nekā vajag
+800	RLE pārtrūka

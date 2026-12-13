@@ -493,7 +493,6 @@
 493	Verifica dei cabinet saltata: {0}
 494	cartella
 495	file
-496	Non è riuscito e per questo motivo non c'è un suggerimento pronto. Il motivo di solito si trova nelle ultime righe del log qui sopra. Se non è chiaro, inviate portabilizer.log allo sviluppatore.
 496	Operazione non riuscita e per questa causa non c'è un suggerimento pronto. Il motivo di solito è nelle ultime righe del registro qui sopra. Se non è chiaro, inviate portabilizer.log allo sviluppatore.
 497	{0} h {1} min
 498	{0} min {1} s

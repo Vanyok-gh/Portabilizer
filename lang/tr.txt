@@ -493,4 +493,308 @@
 493	Kabinlerin denetimi atlandı: {0}
 494	klasör
 495	dosya
-496	Başarısız oldu ve bu neden için hazır bir ipucu yok. Neden genellikle yukarıdaki günlüğün son satırlarındadır. Anlaşılmazsa portabilizer.log dosyasını geliştiriciye gönderin.
+496	Başarısız oldu ve bu neden için hazır bir ipucu yok. Neden genellikle yukarıdaki günlüğün son satırlarındadır. Anlaşılmıyorsa portabilizer.log dosyasını geliştiriciye gönderin.
+497	{0} sa {1} dk
+498	{0} dk {1} sn
+499	{0} sn
+500	Çıkarma (ISDone)
+501	sistem bileşenleri yükleyicisi (redist klasörü vb.)
+502	Kurulu oyunda fsgame.ltx bulunamadı (genellikle yükleyici betiği oluşturur), bu yüzden standart bir dosya oluşturuldu: kayıtlar ve günlükler App\\_appdata_ içine yazılacak. Oyun yollardan şikâyet ederse bu dosyayı kurulu bir kopyadaki dosyayla değiştirin.
+503	fsgame.ltx standart dosyayla değiştirildi (işaretlediğiniz kutu gereği): kayıtlar, ayarlar ve günlükler App\\_appdata_ içine yazılacak. Önceki dosya fsgame.ltx.orig olarak saklandı.
+504	fsgame.ltx içindeki oyun verisi yolu (kayıtlar, ayarlar, günlükler) başka bir bilgisayara göre yazılmıştı ({0}): oyunun yanındaki App\\_appdata_ ile değiştirildi. Özgün dosya fsgame.ltx.orig olarak saklandı.
+505	fsgame.ltx içinde oyun verisi yolu yoktu (bunu yükleyici ekler): satırlar eklendi, kayıtlar, ayarlar ve günlükler App\\_appdata_ içinde olacak. Özgün dosya fsgame.ltx.orig olarak saklandı.
+506	DirectX 11 destekli X-Ray motoru oyunu: _appdata_\\user.ltx içinde renderer_r4 (DirectX 11) işleyicisi seçildi. Eski DirectX 9 işleyicisi bazı ekran kartlarında gölgelendiricileri derleyemez ve oyun ekran kartı hatasıyla kapanır. Ekran kartınız DirectX 10/11 desteklemiyorsa bu dosyadaki satırı renderer renderer_r1 ile değiştirin.
+507	X-Ray motoru oyunu: _appdata_\\user.ltx dosyasına varsayılan kontroller yazıldı. Bu olmadan tuşlar ancak ayarlarda "Varsayılan" düğmesine basıldıktan sonra çalışırdı.
+508	Virüs taraması
+509	Hazır uygulama klasörü: {0}. İçinde yükleyici yok, App içine kopyalanıyor.
+510	Klasör kopyalanıyor
+511	Kopyalanan dosya: {0}.
+512	GOG: innoextract ve 7-Zip (7z.exe + 7z.dll) gerekli.
+513	Yükleyicinin bazı parçaları eksik: {0}. Onları aynı klasöre indirin, yoksa çıkarma veya kurulum yarıda kalır.
+514	Oyun dili: {0} (languages\\{1} içinden localization klasörüne; bunu genellikle yükleyici yapar).
+515	fsgame.ltx standart dosyayla değiştirildi (App\\_appdata_)
+516	fsgame.ltx oluşturuldu (kayıt yolu: App\\_appdata_)
+517	fsgame.ltx dosyasına kayıt yolları eklendi (App\\_appdata_)
+518	fsgame.ltx: oyun verisi artık App\\_appdata_ içinde
+519	X-Ray: fsgame.ltx dosyasındaki oyun veri klasörü oluşturuldu
+520	X-Ray: oyun dili localization klasörüne konuldu
+521	X-Ray: DirectX 11 işleyicisi seçildi (_appdata_\\user.ltx)
+522	X-Ray: varsayılan kontroller _appdata_\\user.ltx dosyasına yazıldı
+523	UYARI: bu bir Unreal Engine oyununun proje klasörü, ancak yanında Engine klasörü yok. O olmadan oyun açılır açılmaz kapanır (Saved\\Logs günlüğünde "Failed to load DLL ../../../Engine/..." görülür). Kaynak olarak derlemenin kökünü seçin: Engine ile proje klasörünün yan yana durduğu klasörü veya onun arşivini.
+524	Unreal: Engine klasörü yok, oyun açılmayacak
+525	Antivirüs {0} bağlandı (protokol {1}).
+526	hazır uygulama klasörü
+527	exe dosyasını 'Ana exe' alanında belirtin (klasör içindeki yol, örneğin bin\\game.exe) ve yeniden başlatın.
+528	--on-threat şunları kabul eder: stop, delete, quarantine, continue
+529	--on-threat=continue ayrıca --yes gerektirir. Hiçbir şey yapılmadı.
+530	  Toplam: {0}
+531	 (diğer parçalardan küçükler). Onları yeniden indirin.
+532	fsgame.ltx oluşturulamadı: {0}
+533	fsgame.ltx değiştirilemedi: {0}
+534	fsgame.ltx düzeltilemedi: {0}
+535	fsgame.ltx tamamlanamadı: {0}
+536	Uyarı: localization klasörü boş ve oyunda hiç dil bulunamadı. Oyun açılmazsa veya metin ve seslendirme yoksa kaynak eksiktir.
+537	Oyun dili ayarlanamadı: {0}
+538	 Ayrıca mevcut: {0} - değiştirmek için localization içindeki dosyaları değiştirin.
+539	fsgame.ltx dosyasındaki oyun veri klasörü yoktu, oluşturuldu: {0}. O olmadan X-Ray motoru path_exist($app_data_root$) hatasıyla kapanır.
+540	Oyun veri klasörü oluşturulamadı: {0}
+541	DirectX 11 işleyicili user.ltx oluşturulamadı: {0}
+542	Varsayılan kontroller user.ltx dosyasına yazılamadı: {0}
+543	Install_redist.bat oluşturulamadı: {0}
+544	Kolaylık için Install_redist.bat oluşturuldu: bulunan bileşenleri sessizce kurar (oyunun olduğu bilgisayarda bir kez, yönetici olarak çalıştırın).
+545	Unreal Engine proje klasörü: yanında Engine bulundu ({0}), o da alınıyor. App içindeki yapı: {1}\\ ve Engine\\.
+546	{0} kopyalanamadı: {1}
+547	Virüs taraması tarafından durduruldu: {0}. Sonuçtaki hiçbir şeyi çalıştırmayın.
+548	virüs taraması: {0}
+549	Aşamalara göre süre:
+550	Boş parça dosyaları: 
+551	Tam indirilmemiş görünüyor: 
+552	Neden: 
+553	X-Ray oyununda açık bir default_controls.ltx dosyası yok (veriler muhtemelen gamedata.db* içinde). İlk açılışta tuşlar çalışmazsa bir kez Ayarlar → Kontroller bölümünü açıp "Varsayılan" düğmesine basın.
+554	Klasörde yükleyici (msi, Inno, NSIS, WiX) ve hiçbir exe yok: derlenecek bir şey yok. Bir yükleyici, arşiv veya hazır program klasörü verin.
+555	Program veya oyun klasörünü seçin
+556	X-Ray: fsgame.ltx dosyasını standartla değiştir (oyun yollar yüzünden açılmıyorsa)
+557	Şüpheli dosya
+558	Antivirüs dosyayı şüpheli buluyor:\n{0}\n\n{1}\n\nEvet - antivirüsü aç ve orada ilgilen (işlem durur).\nHayır - riski üstlenerek devam et.\nİptal - işlemi durdur.
+559	Tehdit bulundu
+560	Arayüz boyutu:
+561	Pencere saydamlığı:
+562	Taramasız çalışmak için --unscanned-ok ekleyin.
+563	Dosya şüpheli. Riski üstlenerek devam etmek için --unscanned-ok ekleyin.
+564	Antivirüs açılıyor: dosyayla ne yapılacağına orada karar verin ve işlemi yeniden başlatın.
+565	Antivirüs açılmadı.
+566	Arşiv ayrıca taranmıyor (daha hızlı): çıkarılanlar taranacak.
+567	Klasör seç...
+568	Tarama yapılamadı
+569	Microsoft Defender tarayamadı:\n{0}\n\nNeden: {1}\n\nBu, dosyanın temiz olduğu anlamına GELMEZ. Taramadan devam edilsin mi?
+570	Devam etmek istediğinizden emin misiniz? Dosya bilgisayara zarar verebilir.
+571	Sil
+572	resim okunamıyor
+573	Resim kullanılamadı: {0}
+574	Arka plan resmi seç...
+575	Resmi kaldır
+576	Önce görevin bitmesini bekleyin veya görevi iptal edin.
+577	GOG yükleyicisi: oyun .bin dosyalarında (RAR birimleri), yükleyici çalıştırılmadan çıkarılıyor.
+578	Yanında archives.cfg var: repack yükleyici olmadan ISDone motoruyla çıkarılıyor.
+579	Yükleyici çalışmadı. ISDone repack'i için motoru doğrudan deneniyor.
+580	Resimler
+581	Yeni pencere (Qt)
+582	GOG .bin dosyaları çıkarılamadı. İzin istemi çıkmaması için yükleyici çalıştırılmıyor.
+583	ISDone motoruyla çıkarma başarısız oldu. Repack yükleyicisi yönetici hakları olmadan çalışmaz, bu yüzden sessiz kurulum denenmiyor (yoksa UAC istemleri çıkardı). Nedeni yukarıdaki günlükte arayın: archives.cfg içindeki parola, arşiv listesi, arc*.ini yapılandırması, disk alanı.
+584	Devam etmek istediğinizden emin misiniz? Tehdit içeren dosya bilgisayara zarar verebilir.
+585	Tehditler:\n{0}\n\nDosyalar:\n{1}\n\n"Sil" bu dosyaları kalıcı olarak siler. Pencereyi kapatmak işlemi durdurur ve hiçbir şeye dokunmaz.
+586	Karantinaya al
+587	Yine de devam et
+588	Yükleyici, arşiv veya program
+589	Program veya oyun klasörü
+590	Ana exe
+591	Programlar (*.exe)
+592	Kapat
+593	Dosya veya klasör:
+594	Kesintisiz animasyon: son, başlangıca yumuşakça geçer
+595	Hareketli arka plan (resim yokken)
+596	Eski sürüm
+597	Eski Tkinter penceresi: R modu, birden çok disk
+598	Resim
+599	Hareketli resim
+600	Ana program:
+601	\n\nİşlem duraklatıldı.
+602	Tamamlandı.
+603	Başarısız oldu. Ayrıntılar günlükte.
+604	İşlem durdurulsun mu?
+605	Başlatma:
+606	Düğme, sekme ve panel saydamlığı:
+607	Resim seç...
+608	Hareketli resim ekle...
+609	Hareketli arka plan türü:
+610	Dalgalar
+611	Renkli lekeler
+612	Animasyon
+613	Sonucun konulacağı yer
+614	\n\nDosyalar:\n{0}\n\n"Sil" bu dosyaları kalıcı olarak siler.
+615	Kısayol
+616	Masaüstünde "{0}" kısayolu oluşturulsun mu?
+617	İşlemi iptal et
+618	Duraklatıldı: yer açın ve pencerede "Devam" düğmesine basın.
+619	Görev iptal edilip çıkılsın mı?
+620	Dosya...
+621	Klasör...
+622	Seç...
+623	Evet
+624	Hayır
+625	Microsoft Defender tarayamadı:\n{0}\n\nNeden: {1}\n\nBu, dosyanın temiz olduğu anlamına GELMEZ.
+626	Antivirüs dosyayı şüpheli buluyor:\n{0}\n\n
+627	Tehditler:\n
+628	Durdur
+629	bu bir animasyon değil veya dosya okunamıyor
+630	Antivirüsü aç
+631	Riski üstlenip devam et
+632	Oyunun yanına koy
+633	Atla
+634	Oluştur
+635	Çık
+636	Taramadan devam et
+637	Evet, devam et
+638	Yine de başlat
+639	Portabilizer protokolüne göre yanıt vermiyor (protocol alanı yok)
+640	protokol sürümü {0} desteklenmiyor ({1}-{2} gerekli)
+641	antivirüs tarayamadı
+642	--protocol komutuna yanıt vermedi ({0})
+643	yanıttaki protokol sürümü geçersiz
+644	Antivirüs {0} atlandı: {1}
+645	protokol sürümü {0} desteklenmiyor
+646	adsız
+647	antivirüs sonuç döndürmedi (kod {0})
+648	antivirüs {0} koduyla yanıt verdi
+649	dosya yerinde yok
+650	antivirüse bakın
+651	antivirüs başlatılamadı: {0}
+652	cab sıkıştırması {0} desteklenmiyor
+653	bozuk MSZIP bloğu
+654	Hangi dosyaların silineceği belirlenemedi: hiçbir şey silinmedi. Onları elle kaldırın.
+655	Karantinaya alınamadı: "Windows Güvenliği"ni açıp elle ilgilenin.
+656	{0} taraması: {1}
+657	tehdit bulundu
+658	Defender dosyayı taramadan geçti
+659	Microsoft Defender bulunamadı
+660	dosya yerinde yok (antivirüs onu çoktan kaldırmış olabilir)
+661	Silindi: {0}
+662	Defender dosyayı kaldırmadı, yerinde duruyor: {0}
+663	Defender dosyayı kaldırdı: {0}. "Windows Güvenliği" > "Koruma geçmişi" bölümüne bakın.
+664	Tehdit bulunmadı (bu, güvenlik garantisi değildir).
+665	Tarama yapılamadı: {0}
+666	dosya taranmadı
+667	dosya şüpheli
+668	TEHDİT BULUNDU: 
+669	  dosya: {0}
+670	Kararınız gereği tehditlere rağmen devam ediliyor.
+671	ad tanınamadı
+672	MpCmdRun başlatılamadı: {0}
+673	Kararınız gereği tarama YAPILMADAN devam ediliyor.
+674	ŞÜPHELİ DOSYA: 
+675	Kararınız gereği şüpheli dosyayla devam ediliyor.
+676	dönüş kodu {0}. {1}
+677	"{0}" uyumluluk yaması: {1} - {2}
+678	{0}, msi dosyasının yanında bulunamadı ({1} diskinde). Onu yükleyicinin yanına veya {2} diskinin komşu klasörüne koyun.
+679	Diskteki dosyalar: {0} adet, {1} konumundan {2} konumuna taşındı
+680	{0} kabini (disk {1}) {2} içinde bulundu ve yükleyiciye bağlandı.
+681	INI: {0} yazılamadı ({1})
+682	{0} yaması: yazılamadı ({1})
+683	{0} bağlanamadı: {1}
+684	GOG: 7-Zip .bin içindeki arşivi açamadı.
+685	GOG: yükleyiciden oyun kimliği okunamadı.
+686	GOG: yükleyicide oyun kimliği yok, arşiv parolası alınamıyor.
+687	Sabit bağlantı oluşturulamıyor, {0} kopyalanıyor (diskte yer kaplayacak).
+688	GOG: birimler hazırlanamadı: {0}
+689	data1.cab yanında data{0}.cab dosyası yok ({1})
+690	yanında InstallShield data1.hdr / data1.cab yok
+691	kabinde oyun dosyası bulunamadı
+692	diskte, kabinden ayrı duran dosyalar eksik ({0}): {1}. Yalnızca data1.cab ve data2.cab değil, diskin tamamını kopyalayın
+693	{0} grubu: dosyalar kabin yapısına göre {1} klasörüne konuldu (tahmin: yükleyici betiği şifreli). Oyun dosyalarını bulamazsa onları elle taşıyın.
+694	InstallShield {0}: {1} oyun dosyası, {2:.0f} MB; atlanan yükleyici grupları: 
+695	InstallShield başlığı çok kısa
+696	bu bir InstallShield başlığı değil (ISc( imzası yok)
+697	InstallShield {0} desteklenmiyor (6-16 sürümleri gerekli)
+698	başlıkta dosya tablosu yok (data1.cab yanında data1.hdr dosyası gerekli)
+699	InstallShield dosya tablosu bozuk
+700	{0}: dosya "karartılmış" (FILE_OBFUSCATED), bu tür henüz desteklenmiyor
+701	data1.cab içinde başlık yok: yanına data1.hdr koyun
+702	{0} gerekenden kısa ({1} < {2} bayt): dosya birimler arasında bölünmüş veya birim tam indirilmemiş
+703	{0}: {2} yerine {1} bayt alındı
+704	{0}: MD5 sağlama toplamı uyuşmadı (birim bozuk mu?)
+705	{0}: harici dosya kabinin yanında bulunamadı
+706	{0}: beklenmeyen birim sonu
+707	{0}: veri bloğu bozuk
+708	Hata: 
+709	{0}: çıkarma hatası ({1})
+710	Windows, derlenen çıkarıcının çalışmasına izin vermiyor (WinError 5, "Erişim engellendi"): bu bilgisayardaki ilke yeni ve değiştirilmiş programların çalışmasını yasaklıyor. ISDone repack'ini burada çıkarmak mümkün değil: bunun için hem yeni derlenen çıkarıcı hem de düzeltilmiş sıkıştırıcılar gerekir ve böyle bir ilke onları da engeller. Portatif klasörü bu yasağın olmadığı başka bir bilgisayarda oluşturup buraya taşıyın.
+711	{0} yapılandırması uydu: {1} içine yazıldı (CfgName), bir dahaki sefere ilk o denenecek.
+712	Motor dosyaları innounp ile çıkarılıyor.
+713	innounp.exe bulunamadı, innoextract deneniyor: ISDone motoru için bu sınanmadı.
+714	Uyarı: records.inf bulunamadı, çıkarma başarısız olabilir.
+715	csc.exe bulunamadı (.NET Framework 4, Windows ile gelir): C# derleyecek araç yok.
+716	Çıkarıcı derlenemedi.
+717	ISDone çıkarması yalnızca Windows'ta çalışır.
+718	Repack ayarları: {0}
+719	Yükleyicinin yanında {0} dosyası yok: parolasız ve tüm .bin dosyalarıyla deneniyor (bu bir tahmindir). Arşivler parolalıysa yanına $PasswordHex = '...' (hex) ve $Archives = @('data.bin', ...) içeren {1} koyun.
+720	Yükleyicinin yanında .bin dosyası yok: çıkarılacak bir şey yok.
+721	Yer yetersiz: diskte {0:.1f} GB var, çıkarma için yaklaşık {1:.1f} GB gerekiyor (arşiv boyutunun {2}). FreeArc yarıda kaldığı yerden devam edemez, bu yüzden yer açmak veya başka bir disk seçmek daha iyidir.
+722	Yapılandırma {0} içine yazılamadı: {1}
+723	Sıkıştırıcılar yönetici hakkı olmadan çalışacak şekilde düzeltildi: 
+724	innounp.exe (yanına veya tools/ içine koyun) ya da innoextract.exe gerekli.
+725	. Demek ki bu bir ISDone repack'i değil veya dosyalar tam çıkarılamadı.
+726	{0} içinde PasswordHex yanlış yazılmış (hex karakter çiftleri gerekli, örneğin 03050304).
+727	Arşivler bulunamadı: 
+728	Uyarı: {0} yolunda Latin olmayan karakterler var. ISDone ANSI yollarıyla çalışır; Kiril ve diğer karakterlerle çıkaramayabilir.
+729	Yükleyicide arşiv yapılandırması yok (arc.ini / arc,1.ini).
+730	{0} arşiv çıkarılıyor, yapılandırma {1} ({2:.1f} GB arşiv, bu saatler sürebilir)...
+731	Yükleyicide motor dosyaları bulunamadı: 
+732	Sayfa dosyasını şişirmemesi için srep/lolz belleği azaltıldı (cls.ini).
+733	ISDone bir hata penceresi gösterdi: çıkarma başarılı sayılmıyor.
+734	Motor desteklenmeyen bir sıkıştırma yöntemi bildirdi: sonraki yapılandırma deneniyor.
+735	Parola uymadı. {0} içindeki PasswordHex değerini kontrol edin.
+736	{0:.0f} sn içinde başarısız: yanlış arşiv yapılandırmasında böyle olur. Sonraki deneniyor (bu sezgisel bir tahmin, program ISDone hata metnini göremez).
+737	Çıkarma başarısız. Çalışma dosyaları şurada bırakıldı: 
+738	Motor mesajı: 
+739	 (içinde hex biçiminde $PasswordHex olmalı) yükleyicinin yanına veya bin klasörüne.
+740	{0:.0f} sn içinde başarısız, yapılandırmalar tükendi. Çoğunlukla arşivler parolalı olup parola verilmediğinde olur: kontrol edin 
+741	birim tanımlayıcısı sektör boyutunu aştı
+742	\nTamamlandı: {0} ({1:.1f} MB)
+743	Klasör bulunamadı: {0}
+744	Kullanım: python pzp_iso.py KLASÖR KALIP.iso BİRİM_ETİKETİ
+745	Kalıp dosyası, oluşturulduğu klasörün içine kaydedilemez.
+746	\nHata:
+747	{0} klasörü okunamadı: {1}
+748	İptal edildi.
+749	{0} dosyası 4 GB'tan büyük: ISO 9660 biçimi bunu desteklemez.
+750	Dosya yazma sırasında değişti: {0}
+751	PNG resmi gerekli
+752	geçersiz Huffman kodu
+753	geçersiz Huffman ağacı
+754	2^{0} pencere boyutu desteklenmiyor
+755	pencere dışına başvuru
+756	eşleşme blok sınırını aşıyor
+757	bilinmeyen LZX blok türü
+758	OLE2 değil
+759	Kaynak bulunamadı: {0}
+760	Disk {0}: {1} klasörü alınıyor.
+761	Disk {0}: {1} çıkarılıyor.
+762	Disk {0}: {1} dosyası konuluyor.
+763	{0} çıkarılamadı.
+764	(yazdırılamayan karakterler)
+765	Parola {0} dosyasına yazıldı. Uymazsa bu dosyadaki PasswordHex değerini düzeltin.
+766	Parola arama: innounp.exe gerekli (yanına veya tools/ içine koyun).
+767	Arşiv parolası yükleyici betiğinde aranıyor.
+768	Yükleyici betiğinde parola bulunamadı: çıkarma parolasız yapılacak.
+769	Arşiv parolası bulundu: {0} [HEX: {1}]
+770	Parola arama: yükleyici betiği (CompiledCode) çıkarılamadı.
+771	 (dolaylı belirtilere dayalı seçenek, uymayabilir)
+772	  diğer seçenek: HEX {0}
+773	{0} yükleyicinin yanına yazılamadı: {1}
+774	Parola arama: {0} okunamadı: {1}
+775	Sil ve başla
+776	Mavi (Qt örneği)
+777	Radikal sürüm (riskli).\n\nKaynak kalmaz: başarılı bir derlemeden sonra kaynak dosya (arşivin tüm birimleri), kaynak klasörler ve diskler ile geçici kopyalar SİLİNİR. Portatif klasör kaynağın yanında oluşturulur.\n\nSilme yalnızca doğrulamadan sonra yapılır; disk kökü ve kullanıcı klasörleri asla silinmez. Taşıma yarıda kesilirse kaynak klasör eksik kalır ve silinen geri getirilemez. Program her başlatmadan önce onay ister. 
+778	Bu sürüm zaten etkin.
+779	Değiştir
+780	Data klasörü yok
+781	Install.lua içinde dosya listesi yok
+782	VC++ 2005: Windows değil, atlanıyor (yoksa msvcr80.dll dosyasını oyunun yanına koyun).
+783	Install.lua yok
+784	VC++ 2005: Data içinde gerekli çalışma zamanını içeren vcredist.zip yok - atlanıyor.
+785	VC++ 2005: expand.exe {0} kodunu döndürdü
+786	VC++ 2005 SP1: {0} çalışma zamanı dosyası oyunun yanına konuldu.
+787	VC++ 2005: çalışma zamanı arşivinde gerekli dosyalar bulunamadı.
+788	VC++ 2005: çalışma zamanı hazırlanamadı ({0})
+789	Install.lua.zip boş
+790	boş zip
+791	Yer yetersiz: yaklaşık {0} MB gerekli, {1} MB boş
+792	: hata ({0})
+793	Visual C++: {0} {1} ({2}) oyunun yanına konuldu, yönetici hakkı gerekmez.
+794	Visual C++ {0} {1}: paket okunamıyor ({2})
+795	dosya başlıktan kısa
+796	yalnızca truecolor destekleniyor (tür 2 ve 10)
+797	24 ve 32 bit destekleniyor
+798	tuhaf boyut
+799	veri gerekenden az
+800	RLE yarıda kesildi

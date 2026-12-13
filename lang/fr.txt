@@ -493,7 +493,6 @@
 493	Vérification des cabinets ignorée : {0}
 494	dossier
 495	fichier
-496	Échec, et il n'existe pas d'astuce toute prête pour cette cause. La cause se trouve généralement dans les dernières lignes du journal ci-dessus. En cas de doute, envoyez portabilizer.log au développeur.
 496	Échec, et aucune astuce n'est prévue pour cette cause. La raison se trouve généralement dans les dernières lignes du journal ci-dessus. Si ce n'est pas clair, envoyez portabilizer.log au développeur.
 497	{0} h {1} min
 498	{0} min {1} s

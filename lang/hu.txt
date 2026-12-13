@@ -494,3 +494,307 @@
 494	mappa
 495	fájl
 496	Nem sikerült, és ehhez az okhoz nincs kész tipp. Az ok általában a fenti napló utolsó soraiban található. Ha nem világos, küldje el a portabilizer.log fájlt a fejlesztőnek.
+497	{0} ó {1} p
+498	{0} p {1} mp
+499	{0} mp
+500	Kicsomagolás (ISDone)
+501	rendszerösszetevők telepítője (redist mappa stb.)
+502	A telepített játékban nem volt fsgame.ltx (általában a telepítő szkriptje hozza létre), ezért egy alapértelmezett készült: a mentések és naplók az App\\_appdata_ mappába kerülnek. Ha a játék az útvonalakra panaszkodik, cserélje le egy telepített példány fájljára.
+503	Az fsgame.ltx alapértelmezettre lett cserélve (a jelölőnégyzet alapján): a mentések, beállítások és naplók az App\\_appdata_ mappába kerülnek. A korábbi fájl fsgame.ltx.orig néven maradt meg.
+504	Az fsgame.ltx fájlban a játékadatok útvonala (mentések, beállítások, naplók) egy másik számítógépre mutatott ({0}): lecserélve a játék melletti App\\_appdata_ mappára. Az eredeti fsgame.ltx.orig néven maradt meg.
+505	Az fsgame.ltx fájlból hiányzott a játékadatok útvonala (a telepítő írja be): a sorok hozzáadva, a mentések, beállítások és naplók az App\\_appdata_ mappában lesznek. Az eredeti fsgame.ltx.orig néven maradt meg.
+506	X-Ray motoros játék DirectX 11 támogatással: az _appdata_\\user.ltx fájlban a renderer_r4 (DirectX 11) megjelenítő van kiválasztva. A régi DirectX 9 megjelenítő egyes videokártyákon nem fordítja le a shadereket, és a játék videokártyára vonatkozó hibával bezárul. Ha a kártya nem támogatja a DirectX 10/11-et, írja át a sort ebben a fájlban erre: renderer renderer_r1.
+507	X-Ray motoros játék: az alapértelmezett irányítás beírva az _appdata_\\user.ltx fájlba. Enélkül a billentyűk csak a beállítások „Alapértelmezett” gombja után működnének.
+508	Vírusellenőrzés
+509	Kész alkalmazásmappa: {0}. Telepítő nincs benne, másolás az App mappába.
+510	Mappa másolása
+511	Átmásolt fájlok: {0}.
+512	GOG: innoextract és 7-Zip (7z.exe + 7z.dll) szükséges.
+513	A telepítő egyes részei hiányoznak: {0}. Töltse le őket ugyanabba a mappába, különben a kicsomagolás vagy telepítés félúton megáll.
+514	A játék nyelve: {0} (a languages\\{1} mappából a localization mappába, ezt általában a telepítő végzi).
+515	fsgame.ltx alapértelmezettre cserélve (App\\_appdata_)
+516	fsgame.ltx létrehozva (mentések útvonala: App\\_appdata_)
+517	fsgame.ltx kiegészítve a mentések útvonalaival (App\\_appdata_)
+518	fsgame.ltx: a játékadatok most az App\\_appdata_ mappában vannak
+519	X-Ray: a játékadat-mappa létrehozva az fsgame.ltx alapján
+520	X-Ray: a játék nyelve a localization mappába került
+521	X-Ray: DirectX 11 megjelenítő kiválasztva (_appdata_\\user.ltx)
+522	X-Ray: alapértelmezett irányítás beírva az _appdata_\\user.ltx fájlba
+523	FIGYELEM: ez egy Unreal Engine játék projektmappája, de mellette nincs Engine mappa. Enélkül a játék indítás után azonnal bezárul (a Saved\\Logs naplóban ez lesz: „Failed to load DLL ../../../Engine/...”). Forrásnak a build gyökerét válassza: azt a mappát, ahol az Engine és a projektmappa egymás mellett van, vagy annak archívumát.
+524	Unreal: nincs Engine mappa, a játék nem indul el
+525	Víruskereső csatlakoztatva: {0} (protokoll: {1}).
+526	kész alkalmazásmappa
+527	Adja meg az exe fájlt a 'Fő exe' mezőben (útvonal a mappán belül, pl. bin\\game.exe), és indítsa újra.
+528	A --on-threat lehetséges értékei: stop, delete, quarantine, continue
+529	A --on-threat=continue értékhez --yes is szükséges. Semmi nem történt.
+530	  Összesen: {0}
+531	 (kisebbek a többi résznél). Töltse le őket újra.
+532	fsgame.ltx nem jött létre: {0}
+533	fsgame.ltx nem lett lecserélve: {0}
+534	fsgame.ltx nem lett kijavítva: {0}
+535	fsgame.ltx nem lett kiegészítve: {0}
+536	Figyelem: a localization mappa üres, és a játékban nem találhatók nyelvek. Ha a játék nem indul el, vagy szöveg és hang nélkül fut, a forrás hiányos.
+537	A játék nyelve nincs beállítva: {0}
+538	 Elérhető még: {0} - a váltáshoz cserélje le a localization mappa fájljait.
+539	Az fsgame.ltx szerinti játékadat-mappa nem létezett, létrehozva: {0}. Enélkül az X-Ray motor path_exist($app_data_root$) hibával bezárul.
+540	A játékadat-mappa nem jött létre: {0}
+541	A DirectX 11 megjelenítőt beállító user.ltx nem jött létre: {0}
+542	Az alapértelmezett irányítás nem került a user.ltx fájlba: {0}
+543	Nem sikerült létrehozni az Install_redist.bat fájlt: {0}
+544	A kényelem érdekében elkészült az Install_redist.bat: csendben telepíti a talált összetevőket (rendszergazdaként, egyszer futtassa a játékos gépen).
+545	Unreal Engine projektmappa: mellette megvan az Engine ({0}), azt is átveszem. Szerkezet az App mappában: {1}\\ és Engine\\.
+546	Nem sikerült másolni: {0}: {1}
+547	A vírusellenőrzés leállította: {0}. Az eredményből semmit ne futtasson.
+548	vírusellenőrzés: {0}
+549	Idő szakaszonként:
+550	Üres részfájlok: 
+551	Valószínűleg nem töltődtek le teljesen: 
+552	Ok: 
+553	Az X-Ray játékban nincs nyílt default_controls.ltx fájl (az adatok valószínűleg a gamedata.db* fájlokban vannak). Ha az első indításkor nem működnek a billentyűk, nyissa meg egyszer a Beállítások → Irányítás menüt, és nyomja meg az „Alapértelmezett” gombot.
+554	A mappában nincs telepítő (msi, Inno, NSIS, WiX) és egyetlen exe sem: nincs mit összeállítani. Adjon meg telepítőt, archívumot vagy kész programot tartalmazó mappát.
+555	Válassza ki a programot vagy játékot tartalmazó mappát
+556	X-Ray: fsgame.ltx cseréje alapértelmezettre (ha a játék az útvonalak miatt nem indul)
+557	Gyanús fájl
+558	A víruskereső gyanúsnak tartja a fájlt:\n{0}\n\n{1}\n\nIgen - a víruskereső megnyitása és intézkedés ott (a munka leáll).\nNem - folytatás saját felelősségre.\nMégse - a munka leállítása.
+559	Fenyegetések találhatók
+560	Felület mérete:
+561	Ablak átlátszósága:
+562	Ellenőrzés nélküli működéshez adja hozzá a --unscanned-ok kapcsolót.
+563	A fájl gyanús. A saját felelősségre történő folytatáshoz adja hozzá a --unscanned-ok kapcsolót.
+564	Víruskereső megnyitása: döntse el ott, mi legyen a fájllal, majd indítsa újra a munkát.
+565	A víruskereső nem nyílt meg.
+566	Az archívumot nem ellenőrzöm külön (így gyorsabb): a kicsomagolt tartalmat ellenőrzöm.
+567	Mappa választása...
+568	Az ellenőrzés nem sikerült
+569	A Microsoft Defender nem tudta ellenőrizni:\n{0}\n\nOk: {1}\n\nEz NEM jelenti, hogy a fájl tiszta. Folytatja ellenőrzés nélkül?
+570	Biztosan folytatja? A fájl kárt tehet a számítógépben.
+571	Törlés
+572	a kép nem olvasható
+573	Nem sikerült a kép használata: {0}
+574	Háttérkép választása...
+575	Kép eltávolítása
+576	Előbb várja meg a feladat végét, vagy szakítsa meg.
+577	GOG telepítő: a játék a .bin fájlokban van (RAR-kötetek), a telepítő futtatása nélkül csomagolom ki őket.
+578	Mellette van az archives.cfg: a repack az ISDone motorral csomagolódik ki, telepítő nélkül.
+579	A telepítő nem működött. ISDone repacknél közvetlenül a motorját próbálom.
+580	Képek
+581	Új ablak (Qt)
+582	A GOG .bin fájljait nem sikerült kicsomagolni. A telepítőt nem indítom el, hogy ne jelenjen meg jogosultságkérés.
+583	Az ISDone motoros kicsomagolás nem sikerült. A repack telepítője rendszergazdai jog nélkül nem indul el, ezért csendes telepítést nem próbálok (különben UAC-kérések jönnének). Az okot fentebb a naplóban keresse: jelszó az archives.cfg fájlban, archívumlista, arc*.ini konfiguráció, lemezterület.
+584	Biztosan folytatja? A fenyegetést tartalmazó fájl kárt tehet a számítógépben.
+585	Fenyegetések:\n{0}\n\nFájlok:\n{1}\n\nA „Törlés” véglegesen eltávolítja ezeket a fájlokat. Az ablak bezárása leállítja a munkát, és semmihez nem nyúl.
+586	Karanténba
+587	Folytatás mindenképp
+588	Telepítő, archívum vagy program
+589	Programot vagy játékot tartalmazó mappa
+590	Fő exe
+591	Programok (*.exe)
+592	Bezárás
+593	Fájl vagy mappa:
+594	Varratmentes animáció: a vége simán átmegy az elejébe
+595	Mozgó háttér (ha nincs kép)
+596	Régi verzió
+597	Régi Tkinter ablak: R mód, több lemez
+598	Kép
+599	Animált kép
+600	Fő program:
+601	\n\nA munka szünetel.
+602	Kész.
+603	Nem sikerült. Részletek a naplóban.
+604	Leállítja a munkát?
+605	Indítás:
+606	Gombok, fülek és panelek átlátszósága:
+607	Kép választása...
+608	Animált kép hozzáadása...
+609	Mozgó háttér stílusa:
+610	Hullámok
+611	Színes foltok
+612	Animáció
+613	Hova kerüljön az eredmény
+614	\n\nFájlok:\n{0}\n\nA „Törlés” véglegesen eltávolítja ezeket a fájlokat.
+615	Parancsikon
+616	Létrehozza a(z) „{0}” parancsikont az asztalon?
+617	Munka megszakítása
+618	Szünet: szabadítson fel helyet, majd nyomja meg az ablakban a „Folytatás” gombot.
+619	Megszakítja a feladatot és kilép?
+620	Fájl...
+621	Mappa...
+622	Tallózás...
+623	Igen
+624	Nem
+625	A Microsoft Defender nem tudta ellenőrizni:\n{0}\n\nOk: {1}\n\nEz NEM jelenti, hogy a fájl tiszta.
+626	A víruskereső gyanúsnak tartja a fájlt:\n{0}\n\n
+627	Fenyegetések:\n
+628	Leállítás
+629	ez nem animáció, vagy a fájl nem olvasható
+630	Víruskereső megnyitása
+631	Folytatás saját felelősségre
+632	Elhelyezés a játék mellé
+633	Kihagyás
+634	Létrehozás
+635	Kilépés
+636	Folytatás ellenőrzés nélkül
+637	Igen, folytatás
+638	Indítás mindenképp
+639	nem a Portabilizer protokollja szerint válaszol (hiányzik a protocol mező)
+640	a(z) {0} protokollverzió nem támogatott (szükséges: {1}-{2})
+641	a víruskereső nem tudta ellenőrizni
+642	nem válaszolt a --protocol kérésre ({0})
+643	a válaszban hibás protokollverzió van
+644	A(z) {0} víruskereső kihagyva: {1}
+645	a(z) {0} protokollverzió nem támogatott
+646	névtelen
+647	a víruskereső nem adott eredményt (kód: {0})
+648	a víruskereső {0} kóddal válaszolt
+649	a fájl nincs a helyén
+650	lásd a víruskeresőt
+651	a víruskereső nem indult el: {0}
+652	a(z) {0} cab tömörítés nem támogatott
+653	hibás MSZIP blokk
+654	Nem sikerült megállapítani, mely fájlokat kell törölni: semmi nem törlődött. Távolítsa el őket kézzel.
+655	A karanténba helyezés nem sikerült: nyissa meg a „Windows biztonság” alkalmazást, és intézkedjen kézzel.
+656	Ellenőrzés {0}: {1}
+657	fenyegetések találhatók
+658	A Defender ellenőrzés nélkül kihagyta a fájlt
+659	A Microsoft Defender nem található
+660	a fájl nincs a helyén (lehet, hogy a víruskereső már eltávolította)
+661	Törölve: {0}
+662	A Defender nem távolította el a fájlt, a helyén van: {0}
+663	A Defender eltávolította a fájlt: {0}. Ellenőrizze: „Windows biztonság” > „Védelmi előzmények”.
+664	Nem található fenyegetés (ez nem garantálja a biztonságot).
+665	Az ellenőrzés nem sikerült: {0}
+666	a fájl nincs ellenőrizve
+667	gyanús fájl
+668	FENYEGETÉSEK TALÁLHATÓK: 
+669	  fájl: {0}
+670	Az Ön döntése alapján a fenyegetések ellenére folytatom.
+671	a név nem ismerhető fel
+672	Az MpCmdRun nem indult el: {0}
+673	Az Ön döntése alapján ellenőrzés NÉLKÜL folytatom.
+674	GYANÚS FÁJL: 
+675	Az Ön döntése alapján a gyanús fájllal folytatom.
+676	visszatérési kód: {0}. {1}
+677	„{0}” kompatibilitási javítás: {1} - {2}
+678	Az msi mellett nem található: {0} (a(z) {1}. lemezen van). Tegye a telepítő mellé vagy a(z) {2}. lemez szomszédos mappájába.
+679	Fájlok a lemezről: {0} db áthelyezve innen: {1}, ide: {2}
+680	A(z) {0} kabinet ({1}. lemez) megtalálva itt: {2}, és csatlakoztatva a telepítőhöz.
+681	INI: nem sikerült írni: {0} ({1})
+682	{0} javítás: nem sikerült írni ({1})
+683	Nem sikerült csatlakoztatni: {0}: {1}
+684	GOG: a 7-Zip nem tudta megnyitni a .bin fájlban lévő archívumot.
+685	GOG: nem sikerült kiolvasni a játék azonosítóját a telepítőből.
+686	GOG: a telepítőben nincs játékazonosító, az archívum jelszava nem szerezhető meg.
+687	Rögzített hivatkozás nem hozható létre, másolás: {0} (helyet foglal a lemezen).
+688	GOG: nem sikerült előkészíteni a köteteket: {0}
+689	a data1.cab mellett hiányzik a data{0}.cab fájl ({1})
+690	nincs mellette InstallShield data1.hdr / data1.cab
+691	a kabinetben nem találhatók játékfájlok
+692	a lemezen hiányoznak a kabinettől külön tárolt fájlok ({0}): {1}. A teljes lemezt másolja át, ne csak a data1.cab és data2.cab fájlt
+693	{0} csoport: a fájlok a(z) {1} mappába kerültek a kabinet szerkezete szerint (feltételezés: a telepítő szkriptje titkosított). Ha a játék nem találja a fájljait, helyezze át őket kézzel.
+694	InstallShield {0}: {1} játékfájl, {2:.0f} MB; kihagyott telepítőcsoportok: 
+695	az InstallShield fejléc túl rövid
+696	ez nem InstallShield fejléc (nincs ISc( aláírás)
+697	Az InstallShield {0} nem támogatott (6-16 verzió szükséges)
+698	a fejlécben nincs fájltábla (data1.hdr szükséges a data1.cab mellett)
+699	az InstallShield fájltábla sérült
+700	{0}: a fájl obfuszkált (FILE_OBFUSCATED), az ilyeneket még nem támogatjuk
+701	a data1.cab fájlban nincs fejléc: tegye mellé a data1.hdr fájlt
+702	{0} rövidebb a szükségesnél ({1} < {2} bájt): a fájl kötetek között van kettévágva, vagy a kötet nem töltődött le teljesen
+703	{0}: {1} bájt érkezett {2} helyett
+704	{0}: az MD5 ellenőrzőösszeg nem egyezik (sérült kötet?)
+705	{0}: a külső fájl nem található a kabinet mellett
+706	{0}: váratlan kötetvég
+707	{0}: sérült adatblokk
+708	Hiba: 
+709	{0}: kicsomagolási hiba ({1})
+710	A Windows nem engedi futtatni a lefordított kicsomagolót (WinError 5, „A hozzáférés megtagadva”): ezen a gépen a házirend tiltja az új és módosított programok indítását. ISDone repack itt nem csomagolható ki: ehhez frissen fordított kicsomagoló és módosított tömörítők is kellenek, amelyeket az ilyen házirend szintén blokkol. Készítse el a hordozható mappát egy másik gépen, ahol nincs ilyen tiltás, majd hozza át ide.
+711	A(z) {0} konfiguráció megfelelt: beírva ide: {1} (CfgName), legközelebb ezt próbálom először.
+712	A motor fájljait innounp segítségével nyerem ki.
+713	Az innounp.exe nem található, az innoextract programot próbálom: ISDone motorhoz ez nincs ellenőrizve.
+714	Figyelmeztetés: a records.inf nem található, a kicsomagolás lehet, hogy nem megy.
+715	A csc.exe nem található (a .NET Framework 4 a Windows része): nincs mivel lefordítani a C# kódot.
+716	A kicsomagoló fordítása nem sikerült.
+717	Az ISDone kicsomagolás csak Windows alatt működik.
+718	Repack beállításai: {0}
+719	A(z) {0} fájl nincs a telepítő mellett: jelszó nélkül és az összes .bin fájllal próbálom (ez feltételezés). Ha az archívumok jelszavasak, tegye mellé a(z) {1} fájlt ezzel: $PasswordHex = '...' (hex) és $Archives = @('data.bin', ...).
+720	A telepítő mellett nincsenek .bin fájlok: nincs mit kicsomagolni.
+721	Kevés a hely: a lemezen {0:.1f} GB van, a kicsomagoláshoz kb. {1:.1f} GB kell (az archívumok méretének {2}-szerese). A FreeArc nem tud félúton folytatni, ezért inkább szabadítson fel helyet, vagy válasszon másik lemezt.
+722	Nem sikerült a konfigurációt ide írni: {0}: {1}
+723	A tömörítők módosítva, hogy rendszergazda nélkül is működjenek: 
+724	innounp.exe (tegye mellé vagy a tools/ mappába) vagy innoextract.exe szükséges.
+725	. Tehát ez nem ISDone repack, vagy a fájlok nem teljesen nyerhetők ki.
+726	A(z) {0} fájlban a PasswordHex hibás (hex karakterpárok kellenek, pl. 03050304).
+727	Nem található archívumok: 
+728	Figyelmeztetés: a(z) {0} útvonalban nem latin karakterek vannak. Az ISDone ANSI-útvonalakkal dolgozik, cirill és más karakterekkel lehet, hogy nem tud kicsomagolni.
+729	A telepítőben nincs archívumkonfiguráció (arc.ini / arc,1.ini).
+730	{0} archívum kicsomagolása, konfiguráció: {1} ({2:.1f} GB archívum, órákig tarthat)...
+731	A telepítőben nem találhatók a motor fájljai: 
+732	Az srep/lolz memóriája csökkentve (cls.ini), hogy ne duzzassza a lapozófájlt.
+733	Az ISDone hibaablakot jelenített meg: a kicsomagolás nem tekinthető sikeresnek.
+734	A motor nem támogatott tömörítési módszert jelzett: a következő konfigurációt próbálom.
+735	A jelszó nem megfelelő. Ellenőrizze a PasswordHex értékét itt: {0}.
+736	Hiba {0:.0f} mp után: így szokott lenni rossz archívumkonfigurációnál. A következőt próbálom (ez heurisztika, az ISDone hibaszövegét a program nem látja).
+737	A kicsomagolás nem sikerült. A munkafájlok itt maradtak: 
+738	A motor üzenete: 
+739	 (benne a $PasswordHex hex formában) a telepítő mellett vagy a bin mappában.
+740	Hiba {0:.0f} mp után, elfogytak a konfigurációk. Leggyakrabban akkor fordul elő, ha az archívumok jelszavasak, és nem adták meg a jelszót: ellenőrizze: 
+741	a kötetleíró megsértette a szektorméretet
+742	\nKész: {0} ({1:.1f} MB)
+743	A mappa nem található: {0}
+744	Használat: python pzp_iso.py MAPPA KÉPFÁJL.iso KÖTETCÍMKE
+745	A képfájl nem menthető abba a mappába, amelyből készül.
+746	\nHiba:
+747	Nem sikerült beolvasni a mappát: {0}: {1}
+748	Megszakítva.
+749	A(z) {0} fájl 4 GB-nál nagyobb: az ISO 9660 formátum ezt nem tudja tárolni.
+750	A fájl írás közben megváltozott: {0}
+751	PNG kép szükséges
+752	érvénytelen Huffman-kód
+753	érvénytelen Huffman-fa
+754	a 2^{0} ablakméret nem támogatott
+755	hivatkozás az ablakon kívülre
+756	az egyezés átlépi a blokkhatárt
+757	ismeretlen LZX blokktípus
+758	nem OLE2
+759	A forrás nem található: {0}
+760	{0}. lemez: a(z) {1} mappát veszem.
+761	{0}. lemez: {1} kicsomagolása.
+762	{0}. lemez: a(z) {1} fájl elhelyezése.
+763	Nem sikerült kicsomagolni: {0}.
+764	(nem nyomtatható karakterek)
+765	A jelszó beírva ide: {0}. Ha nem megfelelő, javítsa a PasswordHex értékét ebben a fájlban.
+766	Jelszókeresés: innounp.exe szükséges (tegye mellé vagy a tools/ mappába).
+767	Archívumjelszó keresése a telepítő szkriptjében.
+768	A telepítő szkriptjében nem található jelszó: a kicsomagolás nélküle folytatódik.
+769	Archívumjelszó megtalálva: {0} [HEX: {1}]
+770	Jelszókeresés: a telepítő szkriptje (CompiledCode) nem lett kinyerve.
+771	 (közvetett jelek alapján adott változat, lehet, hogy nem jó)
+772	  másik változat: HEX {0}
+773	Nem sikerült a(z) {0} fájlt a telepítő mellé írni: {1}
+774	Jelszókeresés: nem olvasható: {0}: {1}
+775	Törlés és indítás
+776	Kék (Qt minta)
+777	Radikális verzió (kockázatos).\n\nA forrás nem marad meg: sikeres összeállítás után TÖRLŐDNEK a forrásfájl (az archívum minden kötete), a forrásmappák és a további lemezek, valamint az ideiglenes másolatok. A hordozható mappa a forrás mellett jön létre.\n\nA törlés csak ellenőrzés után történik, a meghajtó gyökere és a felhasználói mappák soha nem törlődnek. Ha az áthelyezést félúton megszakítja, a forrásmappa hiányos marad, a törölteket pedig nem lehet visszaállítani. Minden indítás előtt a program megerősítést kér. 
+778	Ez a verzió már be van kapcsolva.
+779	Csere
+780	nincs Data mappa
+781	az Install.lua fájlban nincs fájllista
+782	VC++ 2005: nem Windows, kihagyom (ha hiányzik, tegye az msvcr80.dll fájlt a játék mellé).
+783	nincs Install.lua
+784	VC++ 2005: a Data mappában nincs vcredist.zip a szükséges futtatókörnyezettel - kihagyom.
+785	VC++ 2005: az expand.exe {0} kódot adott vissza
+786	VC++ 2005 SP1: {0} futtatókörnyezeti fájl került a játék mellé.
+787	VC++ 2005: a szükséges fájlok nem találhatók a futtatókörnyezet archívumában.
+788	VC++ 2005: nem sikerült előkészíteni a futtatókörnyezetet ({0})
+789	Az Install.lua.zip üres
+790	üres zip
+791	Kevés a hely: kb. {0} MB kell, szabad {1} MB
+792	: hiba ({0})
+793	Visual C++: {0} {1} ({2}) a játék mellé került, rendszergazdai jog nem szükséges.
+794	Visual C++ {0} {1}: a készlet nem olvasható ({2})
+795	a fájl rövidebb a fejlécnél
+796	csak a truecolor támogatott (2. és 10. típus)
+797	24 és 32 bit támogatott
+798	furcsa méret
+799	a szükségesnél kevesebb adat
+800	az RLE megszakadt

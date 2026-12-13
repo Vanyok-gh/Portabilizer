@@ -493,7 +493,6 @@
 493	Cabinet check skipped: {0}
 494	folder
 495	file
-496	That did not work, and there is no ready hint for this reason. The reason is usually in the last lines of the log above. If unclear, send portabilizer.log to the developer.
 496	It did not work, and there is no ready-made hint for this reason. The cause is usually in the last lines of the log above. If it is unclear, send portabilizer.log to the developer.
 497	{0} h {1} min
 498	{0} min {1} s

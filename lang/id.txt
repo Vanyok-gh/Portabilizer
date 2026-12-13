@@ -493,4 +493,308 @@
 493	Pemeriksaan cabinet dilewati: {0}
 494	folder
 495	file
-496	Gagal, dan untuk penyebab ini belum ada petunjuk siap pakai. Penyebabnya biasanya ada di baris terakhir log di atas. Jika tidak jelas, kirimkan portabilizer.log ke pengembang.
+496	Gagal, dan belum ada petunjuk siap pakai untuk penyebab ini. Penyebabnya biasanya ada di baris-baris terakhir log di atas. Jika tidak jelas, kirim portabilizer.log ke pengembang.
+497	{0} j {1} mnt
+498	{0} mnt {1} dtk
+499	{0} dtk
+500	Ekstraksi (ISDone)
+501	penginstal komponen sistem (folder redist dan sejenisnya)
+502	fsgame.ltx tidak ditemukan di game terinstal (biasanya dibuat oleh skrip penginstal), jadi dibuatkan yang standar: simpanan dan log akan masuk ke App\\_appdata_. Jika game mengeluhkan jalur, ganti dengan file dari salinan terinstal.
+503	fsgame.ltx diganti dengan yang standar (sesuai centang Anda): simpanan, pengaturan, dan log akan masuk ke App\\_appdata_. File sebelumnya disimpan sebagai fsgame.ltx.orig.
+504	Di fsgame.ltx, jalur data game (simpanan, pengaturan, log) mengarah ke komputer lain ({0}): diganti dengan App\\_appdata_ di samping game. File asli disimpan sebagai fsgame.ltx.orig.
+505	fsgame.ltx tidak memiliki jalur data game (ditambahkan oleh penginstal): baris ditambahkan, simpanan, pengaturan, dan log akan berada di App\\_appdata_. File asli disimpan sebagai fsgame.ltx.orig.
+506	Game engine X-Ray dengan dukungan DirectX 11: renderer renderer_r4 (DirectX 11) dipilih di _appdata_\\user.ltx. Renderer lama DirectX 9 gagal mengompilasi shader di sebagian kartu grafis, dan game tertutup dengan galat kartu grafis. Jika kartu grafis tidak mendukung DirectX 10/11, ganti baris di file ini menjadi renderer renderer_r1.
+507	Game engine X-Ray: kontrol bawaan ditulis ke _appdata_\\user.ltx. Tanpanya tombol baru berfungsi setelah menekan "Bawaan" di pengaturan.
+508	Pemindaian virus
+509	Folder aplikasi siap pakai: {0}. Tidak ada penginstal di dalamnya, menyalin ke App.
+510	Menyalin folder
+511	File disalin: {0}.
+512	GOG: perlu innoextract dan 7-Zip (7z.exe + 7z.dll).
+513	Ada bagian penginstal yang kurang: {0}. Unduh ke folder yang sama, jika tidak ekstraksi atau instalasi akan berhenti di tengah jalan.
+514	Bahasa game: {0} (dari languages\\{1} ke localization, biasanya dilakukan penginstal).
+515	fsgame.ltx diganti dengan yang standar (App\\_appdata_)
+516	fsgame.ltx dibuat (jalur simpanan: App\\_appdata_)
+517	jalur simpanan ditambahkan ke fsgame.ltx (App\\_appdata_)
+518	fsgame.ltx: data game kini di App\\_appdata_
+519	X-Ray: folder data game dibuat sesuai fsgame.ltx
+520	X-Ray: bahasa game ditaruh di localization
+521	X-Ray: renderer DirectX 11 dipilih (_appdata_\\user.ltx)
+522	X-Ray: kontrol bawaan ditulis ke _appdata_\\user.ltx
+523	PERINGATAN: ini folder proyek game Unreal Engine, tetapi tidak ada folder Engine di sampingnya. Tanpanya game langsung tertutup setelah dijalankan (log Saved\\Logs akan berisi "Failed to load DLL ../../../Engine/..."). Pilih akar build sebagai sumber: folder tempat Engine dan folder proyek berdampingan, atau arsipnya.
+524	Unreal: folder Engine tidak ada, game tidak akan berjalan
+525	Antivirus {0} tersambung (protokol {1}).
+526	folder aplikasi siap pakai
+527	Isi exe di kolom 'exe utama' (jalur di dalam folder, misalnya bin\\game.exe) lalu jalankan lagi.
+528	--on-threat menerima: stop, delete, quarantine, continue
+529	--on-threat=continue juga memerlukan --yes. Tidak ada yang dilakukan.
+530	  Total: {0}
+531	 (lebih kecil daripada bagian lainnya). Unduh ulang.
+532	fsgame.ltx tidak dibuat: {0}
+533	fsgame.ltx tidak diganti: {0}
+534	fsgame.ltx tidak diperbaiki: {0}
+535	fsgame.ltx tidak dilengkapi: {0}
+536	Perhatian: folder localization kosong dan tidak ada bahasa yang ditemukan di game. Jika game tidak berjalan atau tanpa teks dan suara, sumbernya tidak lengkap.
+537	Bahasa game tidak terpasang: {0}
+538	 Tersedia juga: {0} - untuk mengganti, ganti file di localization.
+539	Folder data game dari fsgame.ltx belum ada, sudah dibuat: {0}. Tanpanya engine X-Ray tertutup dengan galat path_exist($app_data_root$).
+540	Folder data game tidak dibuat: {0}
+541	user.ltx dengan renderer DirectX 11 tidak dibuat: {0}
+542	Kontrol bawaan tidak ditulis ke user.ltx: {0}
+543	Gagal membuat Install_redist.bat: {0}
+544	Untuk kemudahan, Install_redist.bat dibuat: file ini memasang komponen yang ditemukan secara senyap (jalankan sebagai administrator, sekali di komputer yang ada gamenya).
+545	Folder proyek Unreal Engine: Engine ditemukan di sampingnya ({0}), ikut diambil. Struktur di App: {1}\\ dan Engine\\.
+546	Gagal menyalin {0}: {1}
+547	Dihentikan oleh pemindaian virus: {0}. Jangan jalankan apa pun dari hasilnya.
+548	pemindaian virus: {0}
+549	Waktu per tahap:
+550	File bagian kosong: 
+551	Tampaknya belum terunduh penuh: 
+552	Penyebab: 
+553	Game X-Ray ini tidak memiliki file default_controls.ltx terbuka (datanya mungkin di gamedata.db*). Jika tombol tidak berfungsi saat pertama dijalankan, buka Pengaturan → Kontrol sekali lalu tekan "Bawaan".
+554	Folder ini tidak berisi penginstal (msi, Inno, NSIS, WiX) maupun exe: tidak ada yang bisa dirakit. Berikan penginstal, arsip, atau folder berisi program jadi.
+555	Pilih folder program atau game
+556	X-Ray: ganti fsgame.ltx dengan yang standar (jika game tidak mau mulai karena jalur)
+557	File mencurigakan
+558	Antivirus menganggap file ini mencurigakan:\n{0}\n\n{1}\n\nYa - buka antivirus dan tangani di sana (pekerjaan berhenti).\nTidak - lanjutkan atas risiko sendiri.\nBatal - hentikan pekerjaan.
+559	Ancaman ditemukan
+560	Ukuran antarmuka:
+561	Transparansi jendela:
+562	Untuk bekerja tanpa pemindaian, tambahkan --unscanned-ok.
+563	File mencurigakan. Untuk lanjut atas risiko sendiri, tambahkan --unscanned-ok.
+564	Membuka antivirus: putuskan di sana apa yang dilakukan pada file, lalu jalankan pekerjaan lagi.
+565	Antivirus tidak terbuka.
+566	Arsip tidak dipindai tersendiri (lebih cepat): hasil ekstraksinya yang akan dipindai.
+567	Pilih folder...
+568	Pemindaian gagal
+569	Microsoft Defender tidak dapat memindai:\n{0}\n\nPenyebab: {1}\n\nIni TIDAK berarti file bersih. Lanjutkan tanpa pemindaian?
+570	Yakin lanjutkan? File ini bisa merusak komputer.
+571	Hapus
+572	gambar tidak terbaca
+573	Gambar tidak dapat digunakan: {0}
+574	Pilih gambar latar...
+575	Hapus gambar
+576	Tunggu tugas selesai atau batalkan dulu.
+577	Penginstal GOG: game ada di .bin (volume RAR), diekstrak tanpa menjalankan penginstal.
+578	Ada archives.cfg di sampingnya: repack diekstrak dengan engine ISDone, tanpa penginstal.
+579	Penginstal tidak berjalan. Untuk repack ISDone, engine-nya dicoba langsung.
+580	Gambar
+581	Jendela baru (Qt)
+582	Gagal mengekstrak .bin dari GOG. Penginstal tidak dijalankan agar tidak muncul permintaan izin.
+583	Ekstraksi dengan engine ISDone gagal. Penginstal repack tidak berjalan tanpa hak administrator, jadi instalasi senyap tidak dicoba (kalau dicoba akan muncul permintaan UAC). Cari penyebabnya di log di atas: kata sandi di archives.cfg, daftar arsip, konfigurasi arc*.ini, ruang disk.
+584	Yakin lanjutkan? File berisi ancaman bisa merusak komputer.
+585	Ancaman:\n{0}\n\nFile:\n{1}\n\n"Hapus" menghapus file ini secara permanen. Menutup jendela menghentikan pekerjaan tanpa menyentuh apa pun.
+586	Karantina
+587	Tetap lanjutkan
+588	Penginstal, arsip, atau program
+589	Folder program atau game
+590	exe utama
+591	Program (*.exe)
+592	Tutup
+593	File atau folder:
+594	Animasi tanpa sambungan: akhir beralih mulus ke awal
+595	Latar bergerak (saat tidak ada gambar)
+596	Versi lama
+597	Jendela Tkinter lama: mode R, beberapa disk
+598	Gambar
+599	Gambar animasi
+600	Program utama:
+601	\n\nPekerjaan dijeda.
+602	Selesai.
+603	Gagal. Rincian ada di log.
+604	Hentikan pekerjaan?
+605	Peluncuran:
+606	Transparansi tombol, tab, dan panel:
+607	Pilih gambar...
+608	Tambah gambar animasi...
+609	Jenis latar bergerak:
+610	Gelombang
+611	Bercak warna
+612	Animasi
+613	Tempat menaruh hasil
+614	\n\nFile:\n{0}\n\n"Hapus" menghapus file ini secara permanen.
+615	Pintasan
+616	Buat pintasan "{0}" di desktop?
+617	Batalkan pekerjaan
+618	Jeda: kosongkan ruang lalu tekan "Lanjutkan" di jendela.
+619	Batalkan tugas dan keluar?
+620	File...
+621	Folder...
+622	Pilih...
+623	Ya
+624	Tidak
+625	Microsoft Defender tidak dapat memindai:\n{0}\n\nPenyebab: {1}\n\nIni TIDAK berarti file bersih.
+626	Antivirus menganggap file ini mencurigakan:\n{0}\n\n
+627	Ancaman:\n
+628	Hentikan
+629	ini bukan animasi atau file tidak terbaca
+630	Buka antivirus
+631	Lanjutkan atas risiko sendiri
+632	Taruh di samping game
+633	Lewati
+634	Buat
+635	Keluar
+636	Lanjutkan tanpa pemindaian
+637	Ya, lanjutkan
+638	Tetap mulai
+639	tidak menjawab sesuai protokol Portabilizer (tidak ada kolom protocol)
+640	versi protokol {0} tidak didukung (perlu {1}-{2})
+641	antivirus gagal memindai
+642	tidak menjawab --protocol ({0})
+643	versi protokol dalam jawaban tidak valid
+644	Antivirus {0} dilewati: {1}
+645	versi protokol {0} tidak didukung
+646	tanpa nama
+647	antivirus tidak mengembalikan hasil (kode {0})
+648	antivirus menjawab dengan kode {0}
+649	file tidak ada di tempatnya
+650	lihat antivirus
+651	antivirus tidak berjalan: {0}
+652	kompresi cab {0} tidak didukung
+653	blok MSZIP rusak
+654	Tidak dapat menentukan file mana yang harus dihapus: tidak ada yang dihapus. Singkirkan secara manual.
+655	Gagal mengarantina: buka "Keamanan Windows" dan tangani secara manual.
+656	Pemindaian {0}: {1}
+657	ancaman ditemukan
+658	Defender melewati file tanpa memindainya
+659	Microsoft Defender tidak ditemukan
+660	file tidak ada di tempatnya (mungkin sudah disingkirkan antivirus)
+661	Dihapus: {0}
+662	Defender tidak menyingkirkan file, masih di tempatnya: {0}
+663	Defender menyingkirkan file: {0}. Periksa "Keamanan Windows" > "Riwayat perlindungan".
+664	Tidak ada ancaman ditemukan (ini bukan jaminan keamanan).
+665	Pemindaian gagal: {0}
+666	file belum dipindai
+667	file mencurigakan
+668	ANCAMAN DITEMUKAN: 
+669	  file: {0}
+670	Melanjutkan meski ada ancaman sesuai keputusan Anda.
+671	nama tidak dikenali
+672	MpCmdRun tidak berjalan: {0}
+673	Melanjutkan TANPA pemindaian sesuai keputusan Anda.
+674	FILE MENCURIGAKAN: 
+675	Melanjutkan dengan file mencurigakan sesuai keputusan Anda.
+676	kode keluar {0}. {1}
+677	Patch kompatibilitas "{0}": {1} - {2}
+678	{0} tidak ditemukan di samping msi (ada di disk {1}). Taruh di samping penginstal atau di folder sebelah milik disk {2}.
+679	File dari disk: {0} dipindahkan dari {1} ke {2}
+680	Kabinet {0} (disk {1}) ditemukan di {2} dan disambungkan ke penginstal.
+681	INI: gagal menulis {0} ({1})
+682	Patch {0}: gagal menulis ({1})
+683	Gagal menyambungkan {0}: {1}
+684	GOG: 7-Zip tidak dapat membuka arsip dari .bin.
+685	GOG: gagal membaca ID game dari penginstal.
+686	GOG: tidak ada ID game di penginstal, kata sandi arsip tidak bisa diperoleh.
+687	Hard link tidak dapat dibuat, menyalin {0} (akan memakan ruang disk).
+688	GOG: gagal menyiapkan volume: {0}
+689	tidak ada file data{0}.cab di samping data1.cab ({1})
+690	tidak ada data1.hdr / data1.cab InstallShield di sampingnya
+691	tidak ada file game di kabinet
+692	disk tidak memiliki file yang disimpan terpisah dari kabinet ({0}): {1}. Salin seluruh disk, bukan hanya data1.cab dan data2.cab
+693	Grup {0}: file ditaruh di folder {1} sesuai struktur kabinet (dugaan: skrip penginstal terenkripsi). Jika game tidak menemukan filenya, pindahkan secara manual.
+694	InstallShield {0}: {1} file game, {2:.0f} MB; grup penginstal yang dilewati: 
+695	header InstallShield terlalu pendek
+696	ini bukan header InstallShield (tidak ada tanda ISc()
+697	InstallShield {0} tidak didukung (perlu versi 6-16)
+698	tidak ada tabel file di header (perlu file data1.hdr di samping data1.cab)
+699	tabel file InstallShield rusak
+700	{0}: file "disamarkan" (FILE_OBFUSCATED), yang seperti ini belum didukung
+701	tidak ada header di data1.cab: taruh data1.hdr di sampingnya
+702	{0} lebih pendek dari yang diperlukan ({1} < {2} bita): file terbagi antarvolume atau ada volume yang tidak terunduh penuh
+703	{0}: diterima {1} bita, bukan {2}
+704	{0}: checksum MD5 tidak cocok (volume rusak?)
+705	{0}: file eksternal tidak ditemukan di samping kabinet
+706	{0}: akhir volume tak terduga
+707	{0}: blok data rusak
+708	Galat: 
+709	{0}: galat ekstraksi ({1})
+710	Windows tidak mengizinkan ekstraktor hasil build dijalankan (WinError 5, "Akses ditolak"): kebijakan di komputer ini melarang menjalankan program baru dan yang diubah. Ekstraksi repack ISDone tidak mungkin dilakukan di sini: diperlukan ekstraktor yang baru di-build dan kompresor yang sudah dimodifikasi, yang juga diblokir kebijakan semacam itu. Buat folder portabel di komputer lain tanpa larangan tersebut, lalu pindahkan ke sini.
+711	Konfigurasi {0} cocok: ditulis ke {1} (CfgName), lain kali akan dicoba pertama.
+712	Mengambil file engine dengan innounp.
+713	innounp.exe tidak ditemukan, mencoba innoextract: ini belum diuji untuk engine ISDone.
+714	Peringatan: records.inf tidak ditemukan, ekstraksi mungkin gagal.
+715	csc.exe tidak ditemukan (.NET Framework 4 sudah ada di Windows): tidak ada alat untuk mem-build C#.
+716	Build ekstraktor gagal.
+717	Ekstraksi ISDone hanya berjalan di Windows.
+718	Pengaturan repack: {0}
+719	File {0} tidak ada di samping penginstal: mencoba tanpa kata sandi dan dengan semua .bin (ini dugaan). Jika arsip berkata sandi, taruh {1} di sampingnya berisi $PasswordHex = '...' (hex) dan $Archives = @('data.bin', ...).
+720	Tidak ada file .bin di samping penginstal: tidak ada yang bisa diekstrak.
+721	Ruang kurang: di disk ada {0:.1f} GB, sedangkan ekstraksi perlu sekitar {1:.1f} GB ({2} ukuran arsip). FreeArc tidak bisa melanjutkan dari tengah, jadi sebaiknya kosongkan ruang atau pilih disk lain.
+722	Gagal menulis konfigurasi ke {0}: {1}
+723	Kompresor dimodifikasi agar berjalan tanpa admin: 
+724	Perlu innounp.exe (taruh di sampingnya atau di tools/) atau innoextract.exe.
+725	. Berarti ini bukan repack ISDone atau file tidak terambil seluruhnya.
+726	PasswordHex di {0} ditulis salah (perlu pasangan karakter hex, misalnya 03050304).
+727	Arsip tidak ditemukan: 
+728	Peringatan: jalur {0} berisi karakter non-Latin. ISDone bekerja dengan jalur ANSI, dengan huruf Kiril dan karakter lain mungkin gagal mengekstrak.
+729	Tidak ada konfigurasi arsip di penginstal (arc.ini / arc,1.ini).
+730	Mengekstrak {0} arsip, konfigurasi {1} ({2:.1f} GB arsip, bisa memakan waktu berjam-jam)...
+731	File engine tidak ditemukan di penginstal: 
+732	Memori srep/lolz dikurangi (cls.ini) agar page file tidak membengkak.
+733	ISDone menampilkan jendela galat: ekstraksi tidak dianggap berhasil.
+734	Engine melaporkan metode kompresi yang tidak didukung: mencoba konfigurasi berikutnya.
+735	Kata sandi tidak cocok. Periksa PasswordHex di {0}.
+736	Gagal dalam {0:.0f} dtk: ini terjadi jika konfigurasi arsip salah. Mencoba berikutnya (ini heuristik, program tidak melihat teks galat ISDone).
+737	Ekstraksi gagal. File kerja ditinggalkan di 
+738	Pesan engine: 
+739	 (berisi $PasswordHex dalam hex) di samping penginstal atau di folder bin.
+740	Gagal dalam {0:.0f} dtk, konfigurasi sudah habis. Paling sering terjadi jika arsip berkata sandi tetapi tidak diberikan: periksa 
+741	deskriptor volume melebihi ukuran sektor
+742	\nSelesai: {0} ({1:.1f} MB)
+743	Folder tidak ditemukan: {0}
+744	Penggunaan: python pzp_iso.py FOLDER IMAGE.iso LABEL_VOLUME
+745	File image tidak boleh disimpan di dalam folder yang menjadi sumbernya.
+746	\nGalat:
+747	Gagal membaca folder {0}: {1}
+748	Dibatalkan.
+749	File {0} lebih dari 4 GB: format ISO 9660 tidak dapat menampungnya.
+750	File berubah saat ditulis: {0}
+751	perlu gambar PNG
+752	kode Huffman tidak valid
+753	pohon Huffman tidak valid
+754	ukuran jendela 2^{0} tidak didukung
+755	referensi di luar jendela
+756	kecocokan melewati batas blok
+757	tipe blok LZX tidak dikenal
+758	bukan OLE2
+759	Sumber tidak ditemukan: {0}
+760	Disk {0}: mengambil folder {1}.
+761	Disk {0}: mengekstrak {1}.
+762	Disk {0}: menaruh file {1}.
+763	Gagal mengekstrak {0}.
+764	(karakter yang tidak dapat dicetak)
+765	Kata sandi ditulis ke {0}. Jika tidak cocok, perbaiki PasswordHex di file ini.
+766	Pencarian kata sandi: perlu innounp.exe (taruh di sampingnya atau di tools/).
+767	Mencari kata sandi arsip di skrip penginstal.
+768	Kata sandi tidak ditemukan di skrip penginstal: ekstraksi berjalan tanpanya.
+769	Kata sandi arsip ditemukan: {0} [HEX: {1}]
+770	Pencarian kata sandi: skrip penginstal (CompiledCode) tidak terekstrak.
+771	 (varian berdasarkan petunjuk tidak langsung, mungkin tidak cocok)
+772	  varian lain: HEX {0}
+773	Gagal menulis {0} di samping penginstal: {1}
+774	Pencarian kata sandi: gagal membaca {0}: {1}
+775	Hapus dan mulai
+776	Biru (contoh Qt)
+777	Versi radikal (berisiko).\n\nSumber tidak disisakan: setelah perakitan berhasil, file sumber (semua volume arsip), folder sumber dan beberapa disk, serta salinan sementara DIHAPUS. Folder portabel dibuat di samping sumber.\n\nPenghapusan hanya dilakukan setelah pemeriksaan, akar disk dan folder pengguna tidak pernah dihapus. Jika pemindahan terputus di tengah jalan, folder sumber akan tetap tidak lengkap dan yang sudah dihapus tidak bisa dikembalikan. Program meminta konfirmasi sebelum setiap peluncuran. 
+778	Versi ini sudah aktif.
+779	Ganti
+780	tidak ada folder Data
+781	tidak ada daftar file di Install.lua
+782	VC++ 2005: bukan Windows, dilewati (taruh msvcr80.dll di samping game jika belum ada).
+783	tidak ada Install.lua
+784	VC++ 2005: di Data tidak ada vcredist.zip dengan runtime yang diperlukan - dilewati.
+785	VC++ 2005: expand.exe mengembalikan kode {0}
+786	VC++ 2005 SP1: {0} file runtime ditaruh di samping game.
+787	VC++ 2005: file yang diperlukan tidak ditemukan di arsip runtime.
+788	VC++ 2005: gagal menyiapkan runtime ({0})
+789	Install.lua.zip kosong
+790	zip kosong
+791	Ruang kurang: perlu sekitar {0} MB, tersedia {1} MB
+792	: galat ({0})
+793	Visual C++: {0} {1} ({2}) ditaruh di samping game, tidak perlu hak administrator.
+794	Visual C++ {0} {1}: paket tidak terbaca ({2})
+795	file lebih pendek daripada header
+796	hanya truecolor yang didukung (tipe 2 dan 10)
+797	24 dan 32 bit yang didukung
+798	ukuran aneh
+799	data kurang dari yang diperlukan
+800	RLE terputus

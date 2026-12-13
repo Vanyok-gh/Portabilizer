@@ -494,3 +494,307 @@
 494	složka
 495	soubor
 496	Nepodařilo se a pro tuto příčinu není připraven žádný tip. Příčina bývá v posledních řádcích logu výše. Pokud to není jasné, pošlete portabilizer.log vývojáři.
+497	{0} h {1} min
+498	{0} min {1} s
+499	{0} s
+500	Rozbalování (ISDone)
+501	instalátor systémových komponent (složka redist apod.)
+502	V nainstalované hře se nenašel fsgame.ltx (obvykle ho vytváří skript instalátoru), proto byl vytvořen výchozí: uložené pozice a logy budou v App\\_appdata_. Pokud si hra bude stěžovat na cesty, nahraďte ho souborem z nainstalované kopie.
+503	fsgame.ltx byl nahrazen výchozím (podle vašeho zaškrtnutí): uložené pozice, nastavení a logy budou v App\\_appdata_. Původní soubor je uložen jako fsgame.ltx.orig.
+504	V fsgame.ltx byla cesta k datům hry (uložené pozice, nastavení, logy) nastavena na cizí počítač ({0}): nahrazena cestou App\\_appdata_ vedle hry. Originál je uložen jako fsgame.ltx.orig.
+505	V fsgame.ltx chyběla cesta k datům hry (doplňuje ji instalátor): řádky byly přidány, uložené pozice, nastavení a logy budou v App\\_appdata_. Originál je uložen jako fsgame.ltx.orig.
+506	Hra na enginu X-Ray s podporou DirectX 11: v _appdata_\\user.ltx je vybrán renderer renderer_r4 (DirectX 11). Starý renderer DirectX 9 na některých grafických kartách nezkompiluje shadery a hra skončí chybou o grafické kartě. Pokud karta nepodporuje DirectX 10/11, změňte v tomto souboru řádek na renderer renderer_r1.
+507	Hra na enginu X-Ray: do _appdata_\\user.ltx bylo zapsáno výchozí ovládání. Bez něj by klávesy fungovaly až po stisknutí „Výchozí“ v nastavení.
+508	Antivirová kontrola
+509	Hotová složka aplikace: {0}. Instalátor v ní není, kopíruji do App.
+510	Kopírování složky
+511	Zkopírováno souborů: {0}.
+512	GOG: je potřeba innoextract a 7-Zip (7z.exe + 7z.dll).
+513	Chybí části instalátoru: {0}. Stáhněte je do stejné složky, jinak se rozbalování nebo instalace zastaví v polovině.
+514	Jazyk hry: {0} (z languages\\{1} do localization, obvykle to dělá instalátor).
+515	fsgame.ltx nahrazen výchozím (App\\_appdata_)
+516	vytvořen fsgame.ltx (cesta k uloženým pozicím: App\\_appdata_)
+517	do fsgame.ltx doplněny cesty k uloženým pozicím (App\\_appdata_)
+518	fsgame.ltx: data hry jsou nyní v App\\_appdata_
+519	X-Ray: vytvořena složka dat hry z fsgame.ltx
+520	X-Ray: jazyk hry vložen do localization
+521	X-Ray: vybrán renderer DirectX 11 (_appdata_\\user.ltx)
+522	X-Ray: výchozí ovládání zapsáno do _appdata_\\user.ltx
+523	POZOR: toto je složka projektu hry na Unreal Engine, ale vedle chybí složka Engine. Bez ní se hra zavře hned po spuštění (v logu Saved\\Logs bude „Failed to load DLL ../../../Engine/...“). Jako zdroj vyberte kořen sestavení: složku, kde vedle sebe leží Engine a složka projektu, nebo její archiv.
+524	Unreal: chybí složka Engine, hra se nespustí
+525	Připojen antivirus {0} (protokol {1}).
+526	hotová složka aplikace
+527	Zadejte exe do pole 'Hlavní exe' (cesta uvnitř složky, např. bin\\game.exe) a spusťte znovu.
+528	--on-threat přijímá: stop, delete, quarantine, continue
+529	--on-threat=continue vyžaduje ještě --yes. Nic nebylo provedeno.
+530	  Celkem: {0}
+531	 (jsou menší než ostatní části). Stáhněte je znovu.
+532	fsgame.ltx nevytvořen: {0}
+533	fsgame.ltx nenahrazen: {0}
+534	fsgame.ltx neopraven: {0}
+535	fsgame.ltx nedoplněn: {0}
+536	Pozor: složka localization je prázdná a ve hře se nenašly žádné jazyky. Pokud se hra nespustí nebo bude bez textů a dabingu, zdroj je neúplný.
+537	Jazyk hry nenastaven: {0}
+538	 K dispozici také: {0} - chcete-li změnit, nahraďte soubory v localization.
+539	Složka dat hry z fsgame.ltx neexistovala, byla vytvořena: {0}. Bez ní engine X-Ray skončí chybou path_exist($app_data_root$).
+540	Složka dat hry nevytvořena: {0}
+541	user.ltx s rendererem DirectX 11 nevytvořen: {0}
+542	Výchozí ovládání do user.ltx nezapsáno: {0}
+543	Nepodařilo se vytvořit Install_redist.bat: {0}
+544	Pro pohodlí byl vytvořen Install_redist.bat: tiše nainstaluje nalezené komponenty (spusťte jako správce, jednou na počítači s hrou).
+545	Složka projektu Unreal Engine: vedle nalezena Engine ({0}), beru ji také. Struktura v App: {1}\\ a Engine\\.
+546	Nepodařilo se zkopírovat {0}: {1}
+547	Zastaveno antivirovou kontrolou: {0}. Nic z výsledku nespouštějte.
+548	antivirová kontrola: {0}
+549	Čas po fázích:
+550	Prázdné soubory částí: 
+551	Zřejmě nejsou stažené celé: 
+552	Příčina: 
+553	Hra na X-Ray nemá volně přístupný soubor default_controls.ltx (data jsou zřejmě v gamedata.db*). Pokud při prvním spuštění nefungují klávesy, jednou otevřete Nastavení → Ovládání a stiskněte „Výchozí“.
+554	Ve složce není instalátor (msi, Inno, NSIS, WiX) ani žádné exe: není co sestavit. Zadejte instalátor, archiv nebo složku s hotovým programem.
+555	Vyberte složku s programem nebo hrou
+556	X-Ray: nahradit fsgame.ltx výchozím (pokud se hra kvůli cestám nespustí)
+557	Podezřelý soubor
+558	Antivirus považuje soubor za podezřelý:\n{0}\n\n{1}\n\nAno - otevřít antivirus a vyřešit to tam (práce se zastaví).\nNe - pokračovat na vlastní riziko.\nZrušit - zastavit práci.
+559	Nalezeny hrozby
+560	Velikost rozhraní:
+561	Průhlednost okna:
+562	Chcete-li pracovat bez kontroly, přidejte --unscanned-ok.
+563	Soubor je podezřelý. Chcete-li pokračovat na vlastní riziko, přidejte --unscanned-ok.
+564	Otevírám antivirus: rozhodněte tam, co se souborem, a spusťte práci znovu.
+565	Antivirus se neotevřel.
+566	Archiv se nekontroluje zvlášť (je to rychlejší): zkontroluji rozbalené.
+567	Vybrat složku...
+568	Kontrola se nezdařila
+569	Microsoft Defender nemohl zkontrolovat:\n{0}\n\nPříčina: {1}\n\nTo NEZNAMENÁ, že je soubor čistý. Pokračovat bez kontroly?
+570	Opravdu pokračovat? Soubor může poškodit počítač.
+571	Odstranit
+572	obrázek nelze načíst
+573	Nepodařilo se použít obrázek: {0}
+574	Vybrat obrázek na pozadí...
+575	Odebrat obrázek
+576	Nejprve počkejte na dokončení úlohy nebo ji přerušte.
+577	Instalátor GOG: hra je v .bin (svazky RAR), rozbaluji je bez spuštění instalátoru.
+578	Vedle je archives.cfg: repack se rozbalí enginem ISDone, bez instalátoru.
+579	Instalátor selhal. U repacku s ISDone zkouším jeho engine přímo.
+580	Obrázky
+581	Nové okno (Qt)
+582	Rozbalit .bin od GOG se nepodařilo. Instalátor nespouštím, aby nevznikla žádost o oprávnění.
+583	Rozbalení enginem ISDone se nezdařilo. Instalátor repacku se bez práv správce nespustí, proto tichou instalaci nezkouším (jinak by se objevily výzvy UAC). Příčinu hledejte výše v logu: heslo v archives.cfg, seznam archivů, konfigurace arc*.ini, místo na disku.
+584	Opravdu pokračovat? Soubor s hrozbou může poškodit počítač.
+585	Hrozby:\n{0}\n\nSoubory:\n{1}\n\n„Odstranit“ tyto soubory trvale smaže. Zavření okna zastaví práci a ničeho se nedotkne.
+586	Do karantény
+587	Přesto pokračovat
+588	Instalátor, archiv nebo program
+589	Složka s programem nebo hrou
+590	Hlavní exe
+591	Programy (*.exe)
+592	Zavřít
+593	Soubor nebo složka:
+594	Plynulá smyčka: konec přechází v začátek
+595	Pohyblivé pozadí (když není obrázek)
+596	Stará verze
+597	Staré okno Tkinter: režim R, více disků
+598	Obrázek
+599	Animovaný obrázek
+600	Hlavní program:
+601	\n\nPráce je pozastavena.
+602	Hotovo.
+603	Nepodařilo se. Podrobnosti v logu.
+604	Zastavit práci?
+605	Spuštění:
+606	Průhlednost tlačítek, karet a panelů:
+607	Vybrat obrázek...
+608	Přidat animovaný obrázek...
+609	Vzhled pohyblivého pozadí:
+610	Vlny
+611	Barevné skvrny
+612	Animace
+613	Kam uložit výsledek
+614	\n\nSoubory:\n{0}\n\n„Odstranit“ tyto soubory trvale smaže.
+615	Zástupce
+616	Vytvořit na ploše zástupce „{0}“?
+617	Zrušit práci
+618	Pauza: uvolněte místo a v okně stiskněte „Pokračovat“.
+619	Přerušit úlohu a ukončit?
+620	Soubor...
+621	Složka...
+622	Vybrat...
+623	Ano
+624	Ne
+625	Microsoft Defender nemohl zkontrolovat:\n{0}\n\nPříčina: {1}\n\nTo NEZNAMENÁ, že je soubor čistý.
+626	Antivirus považuje soubor za podezřelý:\n{0}\n\n
+627	Hrozby:\n
+628	Zastavit
+629	není to animace nebo soubor nelze načíst
+630	Otevřít antivirus
+631	Pokračovat na vlastní riziko
+632	Umístit vedle hry
+633	Přeskočit
+634	Vytvořit
+635	Ukončit
+636	Pokračovat bez kontroly
+637	Ano, pokračovat
+638	Přesto spustit
+639	neodpovídá podle protokolu Portabilizeru (chybí pole protocol)
+640	verze protokolu {0} není podporována (je potřeba {1}-{2})
+641	antivirus nemohl zkontrolovat
+642	neodpověděl na --protocol ({0})
+643	v odpovědi je neplatná verze protokolu
+644	Antivirus {0} přeskočen: {1}
+645	verze protokolu {0} není podporována
+646	bez názvu
+647	antivirus nevrátil výsledek (kód {0})
+648	antivirus odpověděl kódem {0}
+649	soubor není na místě
+650	viz antivirus
+651	antivirus se nespustil: {0}
+652	komprese cab {0} není podporována
+653	vadný blok MSZIP
+654	Nepodařilo se určit, které soubory odstranit: nic nebylo odstraněno. Odstraňte je ručně.
+655	Přesun do karantény se nezdařil: otevřete „Zabezpečení Windows“ a vyřešte to ručně.
+656	Kontrola {0}: {1}
+657	nalezeny hrozby
+658	Defender soubor přeskočil bez kontroly
+659	Microsoft Defender nenalezen
+660	soubor není na místě (možná ho už odstranil antivirus)
+661	Odstraněn: {0}
+662	Defender soubor neodstranil, je stále na místě: {0}
+663	Defender soubor odstranil: {0}. Zkontrolujte „Zabezpečení Windows“ > „Historie ochrany“.
+664	Žádné hrozby nenalezeny (není to záruka bezpečnosti).
+665	Kontrola se nezdařila: {0}
+666	soubor nezkontrolován
+667	soubor je podezřelý
+668	NALEZENY HROZBY: 
+669	  soubor: {0}
+670	Na základě vašeho rozhodnutí pokračuji navzdory hrozbám.
+671	název nerozpoznán
+672	MpCmdRun se nespustil: {0}
+673	Na základě vašeho rozhodnutí pokračuji BEZ kontroly.
+674	PODEZŘELÝ SOUBOR: 
+675	Na základě vašeho rozhodnutí pokračuji s podezřelým souborem.
+676	návratový kód {0}. {1}
+677	Oprava kompatibility „{0}“: {1} - {2}
+678	Vedle msi nenalezen {0} (je na disku {1}). Umístěte ho vedle instalátoru nebo do sousední složky disku {2}.
+679	Soubory z disku: {0} přeneseno z {1} do {2}
+680	Kabinet {0} (disk {1}) nalezen v {2} a připojen k instalátoru.
+681	INI: nepodařilo se zapsat {0} ({1})
+682	Oprava {0}: nepodařilo se zapsat ({1})
+683	Nepodařilo se připojit {0}: {1}
+684	GOG: 7-Zip nedokázal otevřít archiv z .bin.
+685	GOG: nepodařilo se přečíst ID hry z instalátoru.
+686	GOG: instalátor neobsahuje ID hry, heslo k archivu nelze získat.
+687	Pevný odkaz nelze vytvořit, kopíruji {0} (zabere místo na disku).
+688	GOG: nepodařilo se připravit svazky: {0}
+689	vedle data1.cab chybí soubor data{0}.cab ({1})
+690	vedle není data1.hdr / data1.cab InstallShield
+691	v kabinetu se nenašly soubory hry
+692	na disku chybí soubory uložené mimo kabinet ({0}): {1}. Zkopírujte celý disk, ne jen data1.cab a data2.cab
+693	Skupina {0}: soubory uloženy do složky {1} podle struktury kabinetu (odhad: skript instalátoru je zašifrovaný). Pokud hra své soubory nenajde, přesuňte je ručně.
+694	InstallShield {0}: souborů hry {1}, {2:.0f} MB; vynechány skupiny instalátoru: 
+695	hlavička InstallShield je příliš krátká
+696	toto není hlavička InstallShield (chybí signatura ISc()
+697	InstallShield {0} není podporován (jsou potřeba verze 6-16)
+698	v hlavičce chybí tabulka souborů (je potřeba data1.hdr vedle data1.cab)
+699	tabulka souborů InstallShield je poškozená
+700	{0}: soubor je obfuskovaný (FILE_OBFUSCATED), takové zatím nejsou podporovány
+701	v data1.cab chybí hlavička: umístěte vedle data1.hdr
+702	{0} je kratší, než má být ({1} < {2} bajtů): soubor je rozdělen mezi svazky nebo svazek není stažen celý
+703	{0}: získáno {1} bajtů místo {2}
+704	{0}: kontrolní součet MD5 nesouhlasí (poškozený svazek?)
+705	{0}: externí soubor nenalezen vedle kabinetu
+706	{0}: neočekávaný konec svazku
+707	{0}: poškozený datový blok
+708	Chyba: 
+709	{0}: chyba rozbalování ({1})
+710	Windows nepovoluje spuštění sestaveného rozbalovače (WinError 5, „Přístup byl odepřen“): zásady na tomto počítači zakazují spouštět nové a upravené programy. Rozbalit repack s ISDone zde nelze: potřebuje čerstvě sestavený rozbalovač i upravené kompresory, které takové zásady také blokují. Vytvořte přenosnou složku na jiném počítači bez tohoto zákazu a přeneste ji sem.
+711	Vyhovuje konfigurace {0}: zapsána do {1} (CfgName), příště se vyzkouší jako první.
+712	Soubory enginu získávám přes innounp.
+713	innounp.exe nenalezen, zkouším innoextract: pro engine ISDone to není ověřeno.
+714	Upozornění: records.inf nenalezen, rozbalování nemusí fungovat.
+715	Nenalezen csc.exe (.NET Framework 4 je součástí Windows): C# není čím sestavit.
+716	Sestavení rozbalovače se nezdařilo.
+717	Rozbalování přes ISDone funguje jen ve Windows.
+718	Nastavení repacku: {0}
+719	Soubor {0} vedle instalátoru není: zkouším bez hesla a se všemi .bin (to je odhad). Pokud jsou archivy zaheslované, umístěte vedle {1} s $PasswordHex = '...' (hex) a $Archives = @('data.bin', ...).
+720	Vedle instalátoru nejsou soubory .bin: není co rozbalit.
+721	Málo místa: na disku je {0:.1f} GB, ale pro rozbalení je potřeba asi {1:.1f} GB ({2} velikosti archivů). FreeArc neumí pokračovat od poloviny, proto raději uvolněte místo nebo vyberte jiný disk.
+722	Nepodařilo se zapsat konfiguraci do {0}: {1}
+723	Kompresory upraveny, aby fungovaly bez práv správce: 
+724	Je potřeba innounp.exe (umístěte vedle nebo do tools/) nebo innoextract.exe.
+725	. To znamená, že to není repack s ISDone nebo soubory nebyly získány celé.
+726	V {0} je PasswordHex zapsán chybně (jsou potřeba dvojice hex znaků, např. 03050304).
+727	Nenalezeny archivy: 
+728	Upozornění: v cestě {0} jsou nelatinské znaky. ISDone pracuje s cestami ANSI, s cyrilicí a jinými znaky nemusí rozbalit.
+729	V instalátoru chybí konfigurace archivů (arc.ini / arc,1.ini).
+730	Rozbaluji archivy: {0}, konfigurace {1} ({2:.1f} GB archivů, může to trvat hodiny)...
+731	V instalátoru se nenašly soubory enginu: 
+732	Paměť srep/lolz snížena (cls.ini), aby nenafukovala stránkovací soubor.
+733	ISDone zobrazila chybové okno: rozbalení se nepovažuje za úspěšné.
+734	Engine ohlásil nepodporovanou metodu komprese: zkouším další konfiguraci.
+735	Heslo nesouhlasí. Zkontrolujte PasswordHex v {0}.
+736	Selhání po {0:.0f} s: tak to bývá při nesprávné konfiguraci archivů. Zkouším další (to je heuristika, text chyby ISDone program nevidí).
+737	Rozbalení se nezdařilo. Pracovní soubory zůstaly v 
+738	Zpráva enginu: 
+739	 (v něm $PasswordHex v hex) vedle instalátoru nebo ve složce bin.
+740	Selhání po {0:.0f} s, konfigurace došly. Nejčastěji to tak bývá, když jsou archivy zaheslované a heslo nebylo zadáno: zkontrolujte 
+741	deskriptor svazku porušil velikost sektoru
+742	\nHotovo: {0} ({1:.1f} MB)
+743	Složka nenalezena: {0}
+744	Použití: python pzp_iso.py SLOŽKA OBRAZ.iso JMENOVKA_SVAZKU
+745	Soubor obrazu nelze ukládat do složky, ze které se vytváří.
+746	\nChyba:
+747	Nepodařilo se přečíst složku {0}: {1}
+748	Přerušeno.
+749	Soubor {0} je větší než 4 GB: formát ISO 9660 to nepojme.
+750	Soubor se během zápisu změnil: {0}
+751	je potřeba obrázek PNG
+752	neplatný Huffmanův kód
+753	neplatný Huffmanův strom
+754	velikost okna 2^{0} není podporována
+755	odkaz mimo okno
+756	shoda překračuje hranici bloku
+757	neznámý typ bloku LZX
+758	není OLE2
+759	Zdroj nenalezen: {0}
+760	Disk {0}: beru složku {1}.
+761	Disk {0}: rozbaluji {1}.
+762	Disk {0}: ukládám soubor {1}.
+763	Nepodařilo se rozbalit {0}.
+764	(netisknutelné znaky)
+765	Heslo zapsáno do {0}. Pokud nebude fungovat, opravte PasswordHex v tomto souboru.
+766	Hledání hesla: je potřeba innounp.exe (umístěte vedle nebo do tools/).
+767	Hledám heslo archivů ve skriptu instalátoru.
+768	Heslo ve skriptu instalátoru nenalezeno: rozbalení proběhne bez něj.
+769	Nalezeno heslo archivů: {0} [HEX: {1}]
+770	Hledání hesla: skript instalátoru (CompiledCode) nebyl extrahován.
+771	 (varianta podle nepřímých znaků, nemusí vyhovovat)
+772	  jiná varianta: HEX {0}
+773	Nepodařilo se zapsat {0} vedle instalátoru: {1}
+774	Hledání hesla: nelze přečíst {0}: {1}
+775	Smazat a začít
+776	Modrá (vzor Qt)
+777	Radikální verze (riziko).\n\nZdroj nezůstává: po úspěšném sestavení se SMAŽOU zdrojový soubor (všechny svazky archivu), zdrojové složky a další disky i dočasné kopie. Přenosná složka se vytvoří vedle zdroje.\n\nMazání probíhá až po kontrole, kořen disku a uživatelské složky se nikdy nemažou. Přerušíte-li přesun uprostřed, zdrojová složka zůstane neúplná a smazané nelze vrátit. Před každým spuštěním program žádá o potvrzení. 
+778	Tato verze je už zapnutá.
+779	Nahradit
+780	chybí složka Data
+781	v Install.lua chybí seznam souborů
+782	VC++ 2005: není to Windows, přeskakuji (pokud msvcr80.dll chybí, umístěte ji vedle hry).
+783	chybí Install.lua
+784	VC++ 2005: v Data není vcredist.zip s potřebným runtime - přeskakuji.
+785	VC++ 2005: expand.exe vrátil kód {0}
+786	VC++ 2005 SP1: vedle hry umístěno souborů runtime: {0}.
+787	VC++ 2005: potřebné soubory v archivu runtime nenalezeny.
+788	VC++ 2005: nepodařilo se připravit runtime ({0})
+789	Install.lua.zip je prázdný
+790	prázdný zip
+791	Málo místa: je potřeba asi {0} MB, volných je {1} MB
+792	: chyba ({0})
+793	Visual C++: {0} {1} ({2}) umístěn vedle hry, práva správce nejsou potřeba.
+794	Visual C++ {0} {1}: sadu nelze přečíst ({2})
+795	soubor je kratší než hlavička
+796	podporován je pouze truecolor (typ 2 a 10)
+797	podporováno je 24 a 32 bitů
+798	podivná velikost
+799	méně dat, než je potřeba
+800	RLE předčasně skončilo

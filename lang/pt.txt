@@ -493,7 +493,6 @@
 493	Verificação dos cabinets ignorada: {0}
 494	pasta
 495	arquivo
-496	Não deu certo, e para este motivo não há uma dica pronta. O motivo geralmente está nas últimas linhas do registro acima. Se não ficar claro, envie portabilizer.log ao desenvolvedor.
 496	Não deu certo, e não há uma dica pronta para este motivo. A causa geralmente está nas últimas linhas do log acima. Se não estiver clara, envie o portabilizer.log ao desenvolvedor.
 497	{0} h {1} min
 498	{0} min {1} s

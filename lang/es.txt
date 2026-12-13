@@ -493,7 +493,6 @@
 493	Se omitió la comprobación de los cabinets: {0}
 494	carpeta
 495	archivo
-496	No se pudo, y para este motivo no hay una sugerencia preparada. El motivo suele estar en las últimas líneas del registro de arriba. Si no está claro, envíe portabilizer.log al desarrollador.
 496	No ha funcionado y no hay una sugerencia preparada para este motivo. La causa suele estar en las últimas líneas del registro de arriba. Si no está clara, envíe portabilizer.log al desarrollador.
 497	{0} h {1} min
 498	{0} min {1} s

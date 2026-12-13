@@ -494,3 +494,307 @@
 494	aplankas
 495	failas
 496	Nepavyko, o šiai priežasčiai paruošto patarimo nėra. Priežastis dažniausiai yra paskutinėse žurnalo eilutėse aukščiau. Jei neaišku, atsiųskite portabilizer.log kūrėjui.
+497	{0} val. {1} min.
+498	{0} min. {1} s
+499	{0} s
+500	Išpakavimas (ISDone)
+501	sistemos komponentų diegimo programa (aplankas redist ir pan.)
+502	Įdiegtame žaidime nerasta fsgame.ltx (paprastai jį sukuria diegimo programos scenarijus), todėl sukurtas standartinis: įrašymai ir žurnalai bus App\\_appdata_. Jei žaidimas skųsis dėl kelių, pakeiskite jį failu iš įdiegtos kopijos.
+503	fsgame.ltx pakeistas standartiniu (pagal jūsų žymą): įrašymai, nustatymai ir žurnalai bus App\\_appdata_. Ankstesnis failas išsaugotas kaip fsgame.ltx.orig.
+504	Faile fsgame.ltx žaidimo duomenų kelias (įrašymai, nustatymai, žurnalai) buvo nurodytas į svetimą kompiuterį ({0}): pakeistas į App\\_appdata_ šalia žaidimo. Originalas išsaugotas kaip fsgame.ltx.orig.
+505	Faile fsgame.ltx nebuvo žaidimo duomenų kelio (jį prirašo diegimo programa): eilutės pridėtos, įrašymai, nustatymai ir žurnalai bus App\\_appdata_. Originalas išsaugotas kaip fsgame.ltx.orig.
+506	X-Ray variklio žaidimas su DirectX 11 palaikymu: faile _appdata_\\user.ltx parinktas atvaizdavimo modulis renderer_r4 (DirectX 11). Senasis DirectX 9 modulis kai kuriose vaizdo plokštėse nesukompiliuoja šešėliuoklių, ir žaidimas užsidaro su klaida apie vaizdo plokštę. Jei plokštė nepalaiko DirectX 10/11, šiame faile pakeiskite eilutę į renderer renderer_r1.
+507	X-Ray variklio žaidimas: į _appdata_\\user.ltx įrašytas numatytasis valdymas. Be jo klavišai veiktų tik nustatymuose paspaudus „Numatytieji“.
+508	Virusų patikra
+509	Paruoštas programos aplankas: {0}. Diegimo programos jame nėra, kopijuoju į App.
+510	Aplanko kopijavimas
+511	Nukopijuota failų: {0}.
+512	GOG: reikia innoextract ir 7-Zip (7z.exe + 7z.dll).
+513	Trūksta diegimo programos dalių: {0}. Atsisiųskite jas į tą patį aplanką, kitaip išpakavimas ar diegimas sustos įpusėjęs.
+514	Žaidimo kalba: {0} (iš languages\\{1} į localization, paprastai tai padaro diegimo programa).
+515	fsgame.ltx pakeistas standartiniu (App\\_appdata_)
+516	sukurtas fsgame.ltx (įrašymų kelias: App\\_appdata_)
+517	fsgame.ltx papildytas įrašymų keliais (App\\_appdata_)
+518	fsgame.ltx: žaidimo duomenys dabar yra App\\_appdata_
+519	X-Ray: sukurtas žaidimo duomenų aplankas iš fsgame.ltx
+520	X-Ray: žaidimo kalba įdėta į localization
+521	X-Ray: parinktas DirectX 11 atvaizdavimo modulis (_appdata_\\user.ltx)
+522	X-Ray: numatytasis valdymas įrašytas į _appdata_\\user.ltx
+523	DĖMESIO: tai Unreal Engine žaidimo projekto aplankas, bet šalia nėra aplanko Engine. Be jo žaidimas užsidaro iškart po paleidimo (žurnale Saved\\Logs bus „Failed to load DLL ../../../Engine/...“). Šaltiniu pasirinkite versijos šakninį aplanką: tą, kuriame greta yra Engine ir projekto aplankas, arba jo archyvą.
+524	Unreal: nėra aplanko Engine, žaidimas nepasileis
+525	Prijungta antivirusinė {0} (protokolas {1}).
+526	paruoštas programos aplankas
+527	Nurodykite exe lauke 'Pagrindinis exe' (kelias aplanko viduje, pvz., bin\\game.exe) ir paleiskite iš naujo.
+528	--on-threat priima: stop, delete, quarantine, continue
+529	--on-threat=continue reikalauja ir --yes. Nieko nepadaryta.
+530	  Iš viso: {0}
+531	 (jos mažesnės už kitas dalis). Atsisiųskite jas iš naujo.
+532	fsgame.ltx nesukurtas: {0}
+533	fsgame.ltx nepakeistas: {0}
+534	fsgame.ltx nepataisytas: {0}
+535	fsgame.ltx nepapildytas: {0}
+536	Dėmesio: aplankas localization tuščias, o kalbų žaidime nerasta. Jei žaidimas nepasileis arba bus be teksto ir įgarsinimo, šaltinis nepilnas.
+537	Žaidimo kalba nenustatyta: {0}
+538	 Taip pat yra: {0} - norėdami pakeisti, pakeiskite failus aplanke localization.
+539	Žaidimo duomenų aplanko iš fsgame.ltx nebuvo, sukurtas: {0}. Be jo X-Ray variklis užsidaro su klaida path_exist($app_data_root$).
+540	Žaidimo duomenų aplankas nesukurtas: {0}
+541	user.ltx su DirectX 11 atvaizdavimo moduliu nesukurtas: {0}
+542	Numatytasis valdymas į user.ltx neįrašytas: {0}
+543	Nepavyko sukurti Install_redist.bat: {0}
+544	Patogumui sukurtas Install_redist.bat: jis tyliai įdiegs rastus komponentus (paleiskite administratoriaus teisėmis, vieną kartą kompiuteryje su žaidimu).
+545	Unreal Engine projekto aplankas: šalia rasta Engine ({0}), imu ir ją. Struktūra aplanke App: {1}\\ ir Engine\\.
+546	Nepavyko nukopijuoti {0}: {1}
+547	Sustabdyta virusų patikros: {0}. Nieko iš rezultato nepaleiskite.
+548	virusų patikra: {0}
+549	Laikas pagal etapus:
+550	Tušti dalių failai: 
+551	Panašu, kad atsisiųsti ne iki galo: 
+552	Priežastis: 
+553	X-Ray žaidime nėra atviro failo default_controls.ltx (duomenys tikriausiai yra gamedata.db*). Jei pirmą kartą paleidus klavišai neveikia, vieną kartą atverkite Nustatymai → Valdymas ir paspauskite „Numatytieji“.
+554	Aplanke nėra diegimo programos (msi, Inno, NSIS, WiX) ir nė vieno exe: nėra ko surinkti. Nurodykite diegimo programą, archyvą arba aplanką su paruošta programa.
+555	Pasirinkite aplanką su programa ar žaidimu
+556	X-Ray: pakeisti fsgame.ltx standartiniu (jei žaidimas nepasileidžia dėl kelių)
+557	Įtartinas failas
+558	Antivirusinė laiko failą įtartinu:\n{0}\n\n{1}\n\nTaip - atverti antivirusinę ir išsiaiškinti ten (darbas sustos).\nNe - tęsti savo rizika.\nAtšaukti - sustabdyti darbą.
+559	Rasta grėsmių
+560	Sąsajos dydis:
+561	Lango permatomumas:
+562	Norėdami dirbti be patikros, pridėkite --unscanned-ok.
+563	Failas įtartinas. Norėdami tęsti savo rizika, pridėkite --unscanned-ok.
+564	Atveriu antivirusinę: ten nuspręskite, ką daryti su failu, ir paleiskite darbą iš naujo.
+565	Antivirusinė neatsivėrė.
+566	Archyvas atskirai netikrinamas (taip greičiau): patikrinsiu išpakuotus failus.
+567	Pasirinkti aplanką...
+568	Patikrinti nepavyko
+569	Microsoft Defender nepavyko patikrinti:\n{0}\n\nPriežastis: {1}\n\nTai NEREIŠKIA, kad failas švarus. Tęsti be patikros?
+570	Tikrai tęsti? Failas gali pakenkti kompiuteriui.
+571	Ištrinti
+572	paveikslėlio nepavyksta perskaityti
+573	Nepavyko panaudoti paveikslėlio: {0}
+574	Pasirinkti fono paveikslėlį...
+575	Pašalinti paveikslėlį
+576	Pirma sulaukite užduoties pabaigos arba ją nutraukite.
+577	GOG diegimo programa: žaidimas yra .bin failuose (RAR tomai), išpakuoju juos nepaleisdamas diegimo programos.
+578	Šalia yra archives.cfg: repack išpakuojamas ISDone varikliu, be diegimo programos.
+579	Diegimo programa nesuveikė. ISDone repack atveju bandau jos variklį tiesiogiai.
+580	Paveikslėliai
+581	Naujas langas (Qt)
+582	GOG .bin išpakuoti nepavyko. Diegimo programos nepaleidžiu, kad nebūtų teisių užklausos.
+583	Išpakuoti ISDone varikliu nepavyko. Repack diegimo programa be administratoriaus teisių nepasileis, todėl tyliojo diegimo nebandau (kitaip atsirastų UAC užklausos). Priežasties ieškokite aukščiau žurnale: slaptažodis faile archives.cfg, archyvų sąrašas, arc*.ini konfigūracija, vieta diske.
+584	Tikrai tęsti? Failas su grėsme gali pakenkti kompiuteriui.
+585	Grėsmės:\n{0}\n\nFailai:\n{1}\n\n„Ištrinti“ visam laikui pašalina šiuos failus. Uždarius langą darbas sustoja ir niekas neliečiama.
+586	Į karantiną
+587	Vis tiek tęsti
+588	Diegimo programa, archyvas ar programa
+589	Aplankas su programa ar žaidimu
+590	Pagrindinis exe
+591	Programos (*.exe)
+592	Uždaryti
+593	Failas ar aplankas:
+594	Animacija be siūlės: pabaiga sklandžiai pereina į pradžią
+595	Judantis fonas (kai nėra paveikslėlio)
+596	Senoji versija
+597	Senasis Tkinter langas: režimas R, keli diskai
+598	Paveikslėlis
+599	Animuotas paveikslėlis
+600	Pagrindinė programa:
+601	\n\nDarbas pristabdytas.
+602	Atlikta.
+603	Nepavyko. Išsamiau žurnale.
+604	Sustabdyti darbą?
+605	Paleidimas:
+606	Mygtukų, kortelių ir skydelių permatomumas:
+607	Pasirinkti paveikslėlį...
+608	Pridėti animuotą paveikslėlį...
+609	Judančio fono tipas:
+610	Bangos
+611	Spalvotos dėmės
+612	Animacija
+613	Kur padėti rezultatą
+614	\n\nFailai:\n{0}\n\n„Ištrinti“ visam laikui pašalina šiuos failus.
+615	Nuoroda
+616	Sukurti darbalaukyje nuorodą „{0}“?
+617	Atšaukti darbą
+618	Pauzė: atlaisvinkite vietos ir lange paspauskite „Tęsti“.
+619	Nutraukti užduotį ir išeiti?
+620	Failas...
+621	Aplankas...
+622	Pasirinkti...
+623	Taip
+624	Ne
+625	Microsoft Defender nepavyko patikrinti:\n{0}\n\nPriežastis: {1}\n\nTai NEREIŠKIA, kad failas švarus.
+626	Antivirusinė laiko failą įtartinu:\n{0}\n\n
+627	Grėsmės:\n
+628	Sustabdyti
+629	tai ne animacija arba failo nepavyksta perskaityti
+630	Atverti antivirusinę
+631	Tęsti savo rizika
+632	Padėti šalia žaidimo
+633	Praleisti
+634	Sukurti
+635	Išeiti
+636	Tęsti be patikros
+637	Taip, tęsti
+638	Vis tiek pradėti
+639	neatsako pagal Portabilizer protokolą (nėra lauko protocol)
+640	protokolo versija {0} nepalaikoma (reikia {1}-{2})
+641	antivirusinei nepavyko patikrinti
+642	neatsakė į --protocol ({0})
+643	atsakyme neteisinga protokolo versija
+644	Antivirusinė {0} praleista: {1}
+645	protokolo versija {0} nepalaikoma
+646	be pavadinimo
+647	antivirusinė negrąžino rezultato (kodas {0})
+648	antivirusinė atsakė kodu {0}
+649	failo nėra vietoje
+650	žr. antivirusinę
+651	antivirusinė nepasileido: {0}
+652	cab glaudinimas {0} nepalaikomas
+653	sugadintas MSZIP blokas
+654	Nepavyko nustatyti, kuriuos failus trinti: niekas neištrinta. Pašalinkite juos rankiniu būdu.
+655	Perkelti į karantiną nepavyko: atverkite „Windows sauga“ ir susitvarkykite rankiniu būdu.
+656	Patikra {0}: {1}
+657	rasta grėsmių
+658	Defender praleido failą jo nepatikrinęs
+659	Microsoft Defender nerastas
+660	failo nėra vietoje (galbūt antivirusinė jį jau pašalino)
+661	Ištrinta: {0}
+662	Defender failo nepašalino, jis vietoje: {0}
+663	Defender pašalino failą: {0}. Patikrinkite „Windows sauga“ > „Apsaugos retrospektyva“.
+664	Grėsmių nerasta (tai nėra saugumo garantija).
+665	Patikrinti nepavyko: {0}
+666	failas nepatikrintas
+667	įtartinas failas
+668	RASTA GRĖSMIŲ: 
+669	  failas: {0}
+670	Jūsų sprendimu tęsiu nepaisydamas grėsmių.
+671	pavadinimas neatpažintas
+672	MpCmdRun nepasileido: {0}
+673	Jūsų sprendimu tęsiu BE patikros.
+674	ĮTARTINAS FAILAS: 
+675	Jūsų sprendimu tęsiu su įtartinu failu.
+676	grąžinimo kodas {0}. {1}
+677	Suderinamumo pataisa „{0}“: {1} - {2}
+678	Šalia msi nerasta {0} (jis yra diske {1}). Padėkite jį šalia diegimo programos arba į gretimą disko {2} aplanką.
+679	Failai iš disko: {0} vnt. perkelta iš {1} į {2}
+680	Kabinetas {0} (diskas {1}) rastas {2} ir prijungtas prie diegimo programos.
+681	INI: nepavyko įrašyti {0} ({1})
+682	Pataisa {0}: nepavyko įrašyti ({1})
+683	Nepavyko prijungti {0}: {1}
+684	GOG: 7-Zip nepavyko atverti archyvo iš .bin.
+685	GOG: nepavyko perskaityti žaidimo ID iš diegimo programos.
+686	GOG: diegimo programoje nėra žaidimo ID, archyvo slaptažodžio gauti neįmanoma.
+687	Kietosios nuorodos sukurti negalima, kopijuoju {0} (užims vietos diske).
+688	GOG: nepavyko paruošti tomų: {0}
+689	šalia data1.cab nėra failo data{0}.cab ({1})
+690	šalia nėra InstallShield data1.hdr / data1.cab
+691	kabinete nerasta žaidimo failų
+692	diske nėra failų, kurie laikomi atskirai nuo kabineto ({0}): {1}. Nukopijuokite visą diską, ne tik data1.cab ir data2.cab
+693	Grupė {0}: failai sudėti į aplanką {1} pagal kabineto struktūrą (spėjimas: diegimo programos scenarijus užšifruotas). Jei žaidimas neranda savo failų, perkelkite juos rankiniu būdu.
+694	InstallShield {0}: žaidimo failų {1}, {2:.0f} MB; praleistos diegimo programos grupės: 
+695	InstallShield antraštė per trumpa
+696	tai ne InstallShield antraštė (nėra parašo ISc()
+697	InstallShield {0} nepalaikomas (reikia 6-16 versijų)
+698	antraštėje nėra failų lentelės (reikia data1.hdr šalia data1.cab)
+699	InstallShield failų lentelė sugadinta
+700	{0}: failas obfuskuotas (FILE_OBFUSCATED), tokie kol kas nepalaikomi
+701	data1.cab neturi antraštės: padėkite šalia data1.hdr
+702	{0} trumpesnis nei reikia ({1} < {2} baitų): failas padalytas tarp tomų arba tomas atsisiųstas ne visas
+703	{0}: gauta {1} baitų vietoj {2}
+704	{0}: MD5 kontrolinė suma nesutampa (sugadintas tomas?)
+705	{0}: išorinis failas nerastas šalia kabineto
+706	{0}: netikėta tomo pabaiga
+707	{0}: sugadintas duomenų blokas
+708	Klaida: 
+709	{0}: išpakavimo klaida ({1})
+710	Windows neleidžia paleisti surinkto išpakuotuvo (WinError 5, „Prieiga uždrausta“): šiame kompiuteryje politika draudžia paleisti naujas ir pakeistas programas. ISDone repack čia išpakuoti neįmanoma: tam reikia ir ką tik surinkto išpakuotuvo, ir pakeistų glaudintuvų, kuriuos tokia politika taip pat blokuoja. Sukurkite nešiojamąjį aplanką kitame kompiuteryje be tokio draudimo ir perkelkite jį čia.
+711	Tiko konfigūracija {0}: įrašyta į {1} (CfgName), kitą kartą ji bus išbandyta pirma.
+712	Variklio failus ištraukiu naudodamas innounp.
+713	innounp.exe nerastas, bandau innoextract: ISDone varikliui tai nepatikrinta.
+714	Įspėjimas: records.inf nerastas, išpakavimas gali nepavykti.
+715	Nerastas csc.exe (.NET Framework 4 yra Windows dalis): nėra kuo kompiliuoti C#.
+716	Išpakuotuvo surinkti nepavyko.
+717	Išpakavimas su ISDone veikia tik Windows sistemoje.
+718	Repack nustatymai: {0}
+719	Failo {0} šalia diegimo programos nėra: bandau be slaptažodžio ir su visais .bin (tai spėjimas). Jei archyvai apsaugoti slaptažodžiu, padėkite šalia {1} su $PasswordHex = '...' (hex) ir $Archives = @('data.bin', ...).
+720	Šalia diegimo programos nėra .bin failų: nėra ko išpakuoti.
+721	Mažai vietos: diske yra {0:.1f} GB, o išpakuoti reikia apie {1:.1f} GB ({2} archyvų dydžio). FreeArc negali tęsti nuo vidurio, todėl geriau atlaisvinkite vietos arba pasirinkite kitą diską.
+722	Nepavyko įrašyti konfigūracijos į {0}: {1}
+723	Glaudintuvai pataisyti, kad veiktų be administratoriaus: 
+724	Reikia innounp.exe (padėkite šalia arba į tools/) arba innoextract.exe.
+725	. Vadinasi, tai ne ISDone repack arba failai ištraukti ne visi.
+726	Faile {0} PasswordHex įrašytas neteisingai (reikia hex simbolių porų, pvz., 03050304).
+727	Nerasta archyvų: 
+728	Įspėjimas: kelyje {0} yra nelotyniškų simbolių. ISDone dirba su ANSI keliais, su kirilica ir kitais simboliais gali neišpakuoti.
+729	Diegimo programoje nėra archyvų konfigūracijos (arc.ini / arc,1.ini).
+730	Išpakuoju archyvus: {0}, konfigūracija {1} ({2:.1f} GB archyvų, tai gali užtrukti valandas)...
+731	Diegimo programoje nerasta variklio failų: 
+732	srep/lolz atmintis sumažinta (cls.ini), kad neišpūstų mainų failo.
+733	ISDone parodė klaidos langą: išpakavimas nelaikomas sėkmingu.
+734	Variklis pranešė apie nepalaikomą glaudinimo metodą: bandau kitą konfigūraciją.
+735	Slaptažodis netiko. Patikrinkite PasswordHex faile {0}.
+736	Nesėkmė po {0:.0f} s: taip būna esant netinkamai archyvų konfigūracijai. Bandau kitą (tai euristika, ISDone klaidos teksto programa nemato).
+737	Išpakuoti nepavyko. Darbiniai failai palikti 
+738	Variklio pranešimas: 
+739	 (jame $PasswordHex hex formatu) šalia diegimo programos arba aplanke bin.
+740	Nesėkmė po {0:.0f} s, konfigūracijos baigėsi. Dažniausiai taip būna, kai archyvai apsaugoti slaptažodžiu, o jis nenurodytas: patikrinkite 
+741	tomo deskriptorius pažeidė sektoriaus dydį
+742	\nAtlikta: {0} ({1:.1f} MB)
+743	Aplankas nerastas: {0}
+744	Naudojimas: python pzp_iso.py APLANKAS ATVAIZDAS.iso TOMO_ŽYMA
+745	Atvaizdo failo negalima įrašyti į aplanką, iš kurio jis kuriamas.
+746	\nKlaida:
+747	Nepavyko perskaityti aplanko {0}: {1}
+748	Nutraukta.
+749	Failas {0} didesnis nei 4 GB: ISO 9660 formatas tokio nesutalpina.
+750	Failas pasikeitė įrašymo metu: {0}
+751	reikia PNG paveikslėlio
+752	neteisingas Huffmano kodas
+753	neteisingas Huffmano medis
+754	lango dydis 2^{0} nepalaikomas
+755	nuoroda už lango ribų
+756	atitikmuo kerta bloko ribą
+757	nežinomas LZX bloko tipas
+758	tai ne OLE2
+759	Šaltinis nerastas: {0}
+760	Diskas {0}: imu aplanką {1}.
+761	Diskas {0}: išpakuoju {1}.
+762	Diskas {0}: dedu failą {1}.
+763	Nepavyko išpakuoti {0}.
+764	(nespausdinami simboliai)
+765	Slaptažodis įrašytas į {0}. Jei jis netiks, pataisykite PasswordHex šiame faile.
+766	Slaptažodžio paieška: reikia innounp.exe (padėkite šalia arba į tools/).
+767	Ieškau archyvų slaptažodžio diegimo programos scenarijuje.
+768	Diegimo programos scenarijuje slaptažodis nerastas: išpakuojama bus be jo.
+769	Rastas archyvų slaptažodis: {0} [HEX: {1}]
+770	Slaptažodžio paieška: diegimo programos scenarijus (CompiledCode) neištrauktas.
+771	 (variantas pagal netiesioginius požymius, gali netikti)
+772	  kitas variantas: HEX {0}
+773	Nepavyko įrašyti {0} šalia diegimo programos: {1}
+774	Slaptažodžio paieška: nepavyksta perskaityti {0}: {1}
+775	Ištrinti ir pradėti
+776	Mėlyna (Qt pavyzdys)
+777	Radikali versija (rizika).\n\nŠaltinis neišlieka: sėkmingai surinkus IŠTRINAMI šaltinio failas (visi archyvo tomai), šaltinio aplankai ir keli diskai, taip pat laikinosios kopijos. Nešiojamasis aplankas sukuriamas šalia šaltinio.\n\nTrinama tik po patikros, disko šaknis ir naudotojo aplankai niekada netrinami. Jei perkėlimą nutrauksite viduryje, šaltinio aplankas liks nepilnas, o ištrintų duomenų grąžinti nebus galima. Prieš kiekvieną paleidimą programa prašo patvirtinimo. 
+778	Ši versija jau įjungta.
+779	Pakeisti
+780	nėra aplanko Data
+781	faile Install.lua nėra failų sąrašo
+782	VC++ 2005: ne Windows, praleidžiu (jei msvcr80.dll nėra, padėkite ją šalia žaidimo).
+783	nėra Install.lua
+784	VC++ 2005: aplanke Data nėra vcredist.zip su reikiama vykdymo aplinka - praleidžiu.
+785	VC++ 2005: expand.exe grąžino kodą {0}
+786	VC++ 2005 SP1: šalia žaidimo padėta vykdymo aplinkos failų: {0}.
+787	VC++ 2005: vykdymo aplinkos archyve reikiamų failų nerasta.
+788	VC++ 2005: nepavyko paruošti vykdymo aplinkos ({0})
+789	Install.lua.zip tuščias
+790	tuščias zip
+791	Mažai vietos: reikia apie {0} MB, laisva {1} MB
+792	: klaida ({0})
+793	Visual C++: {0} {1} ({2}) padėta šalia žaidimo, administratoriaus teisių nereikia.
+794	Visual C++ {0} {1}: rinkinio nepavyksta perskaityti ({2})
+795	failas trumpesnis už antraštę
+796	palaikomas tik truecolor (2 ir 10 tipai)
+797	palaikomi 24 ir 32 bitai
+798	keistas dydis
+799	duomenų mažiau nei reikia
+800	RLE nutrūko
