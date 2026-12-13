@@ -494,3 +494,307 @@
 494	folder
 495	plik
 496	Nie udało się, a dla tej przyczyny nie ma gotowej wskazówki. Przyczyna zwykle znajduje się w ostatnich wierszach dziennika powyżej. Jeśli to niejasne, wyślij portabilizer.log deweloperowi.
+497	{0} godz. {1} min
+498	{0} min {1} s
+499	{0} s
+500	Rozpakowywanie (ISDone)
+501	instalator składników systemowych (folder redist itp.)
+502	W zainstalowanej grze nie było fsgame.ltx (zwykle tworzy go skrypt instalatora), dlatego utworzono standardowy: zapisy i logi trafią do App\\_appdata_. Jeśli gra będzie zgłaszać błędy ścieżek, zastąp go plikiem z zainstalowanej kopii.
+503	fsgame.ltx zastąpiono standardowym (zgodnie z Twoim zaznaczeniem): zapisy, ustawienia i logi trafią do App\\_appdata_. Poprzedni plik zachowano jako fsgame.ltx.orig.
+504	W fsgame.ltx ścieżka danych gry (zapisy, ustawienia, logi) wskazywała na cudzy komputer ({0}): zastąpiono ją przez App\\_appdata_ obok gry. Oryginał zachowano jako fsgame.ltx.orig.
+505	W fsgame.ltx brakowało ścieżki danych gry (dopisuje ją instalator): dodano wiersze, zapisy, ustawienia i logi będą w App\\_appdata_. Oryginał zachowano jako fsgame.ltx.orig.
+506	Gra na silniku X-Ray z obsługą DirectX 11: w _appdata_\\user.ltx wybrano renderer renderer_r4 (DirectX 11). Stary renderer DirectX 9 na części kart graficznych nie kompiluje shaderów i gra zamyka się z błędem dotyczącym karty graficznej. Jeśli karta nie obsługuje DirectX 10/11, zmień w tym pliku wiersz na renderer renderer_r1.
+507	Gra na silniku X-Ray: w _appdata_\\user.ltx zapisano domyślne sterowanie. Bez tego klawisze działałyby dopiero po naciśnięciu „Domyślne” w ustawieniach.
+508	Skanowanie antywirusowe
+509	Gotowy folder aplikacji: {0}. Nie ma w nim instalatora, kopiuję do App.
+510	Kopiowanie folderu
+511	Skopiowano plików: {0}.
+512	GOG: potrzebne są innoextract i 7-Zip (7z.exe + 7z.dll).
+513	Brakuje części instalatora: {0}. Pobierz je do tego samego folderu, inaczej rozpakowywanie lub instalacja zatrzyma się w połowie.
+514	Język gry: {0} (z languages\\{1} do localization, zwykle robi to instalator).
+515	fsgame.ltx zastąpiono standardowym (App\\_appdata_)
+516	utworzono fsgame.ltx (ścieżka zapisów: App\\_appdata_)
+517	fsgame.ltx uzupełniono o ścieżki zapisów (App\\_appdata_)
+518	fsgame.ltx: dane gry są teraz w App\\_appdata_
+519	X-Ray: utworzono folder danych gry z fsgame.ltx
+520	X-Ray: język gry umieszczono w localization
+521	X-Ray: wybrano renderer DirectX 11 (_appdata_\\user.ltx)
+522	X-Ray: domyślne sterowanie zapisano w _appdata_\\user.ltx
+523	UWAGA: to folder projektu gry na Unreal Engine, a obok nie ma folderu Engine. Bez niego gra zamyka się zaraz po uruchomieniu (w logu Saved\\Logs będzie „Failed to load DLL ../../../Engine/...”). Jako źródło wybierz katalog główny kompilacji: folder, w którym obok siebie leżą Engine i folder projektu, albo jego archiwum.
+524	Unreal: brak folderu Engine, gra się nie uruchomi
+525	Podłączono antywirus {0} (protokół {1}).
+526	gotowy folder aplikacji
+527	Wskaż exe w polu 'Główny exe' (ścieżka wewnątrz folderu, np. bin\\game.exe) i uruchom ponownie.
+528	--on-threat przyjmuje: stop, delete, quarantine, continue
+529	--on-threat=continue wymaga jeszcze --yes. Nic nie zrobiono.
+530	  Razem: {0}
+531	 (są mniejsze od pozostałych części). Pobierz je ponownie.
+532	Nie utworzono fsgame.ltx: {0}
+533	Nie zastąpiono fsgame.ltx: {0}
+534	Nie naprawiono fsgame.ltx: {0}
+535	Nie uzupełniono fsgame.ltx: {0}
+536	Uwaga: folder localization jest pusty, a w grze nie znaleziono języków. Jeśli gra się nie uruchomi albo będzie bez tekstów i dźwięku, źródło jest niekompletne.
+537	Nie zainstalowano języka gry: {0}
+538	 Są też: {0} - aby zmienić, podmień pliki w localization.
+539	Folder danych gry z fsgame.ltx nie istniał, utworzono: {0}. Bez niego silnik X-Ray zamyka się z błędem path_exist($app_data_root$).
+540	Nie utworzono folderu danych gry: {0}
+541	Nie utworzono user.ltx z rendererem DirectX 11: {0}
+542	Nie zapisano domyślnego sterowania w user.ltx: {0}
+543	Nie udało się utworzyć Install_redist.bat: {0}
+544	Dla wygody utworzono Install_redist.bat: po cichu zainstaluje znalezione składniki (uruchom jako administrator, raz na komputerze z grą).
+545	Folder projektu Unreal Engine: obok znaleziono Engine ({0}), biorę go również. Struktura w App: {1}\\ i Engine\\.
+546	Nie udało się skopiować {0}: {1}
+547	Zatrzymano przez skanowanie antywirusowe: {0}. Nie uruchamiaj niczego z wyniku.
+548	skanowanie antywirusowe: {0}
+549	Czas według etapów:
+550	Puste pliki części: 
+551	Wyglądają na niedokończone pobieranie: 
+552	Przyczyna: 
+553	W grze na X-Ray nie ma dostępnego osobno pliku default_controls.ltx (dane są prawdopodobnie w gamedata.db*). Jeśli przy pierwszym uruchomieniu klawisze nie działają, otwórz raz Ustawienia → Sterowanie i naciśnij „Domyślne”.
+554	W folderze nie ma instalatora (msi, Inno, NSIS, WiX) ani żadnego exe: nie ma z czego budować. Podaj instalator, archiwum lub folder z gotowym programem.
+555	Wybierz folder z programem lub grą
+556	X-Ray: zastąp fsgame.ltx standardowym (jeśli gra nie startuje przez ścieżki)
+557	Podejrzany plik
+558	Antywirus uznaje plik za podejrzany:\n{0}\n\n{1}\n\nTak - otwórz antywirus i załatw to tam (praca zostanie zatrzymana).\nNie - kontynuuj na własne ryzyko.\nAnuluj - zatrzymaj pracę.
+559	Znaleziono zagrożenia
+560	Rozmiar interfejsu:
+561	Przezroczystość okna:
+562	Aby pracować bez skanowania, dodaj --unscanned-ok.
+563	Plik jest podejrzany. Aby kontynuować na własne ryzyko, dodaj --unscanned-ok.
+564	Otwieram antywirus: zdecyduj tam, co zrobić z plikiem, i uruchom pracę od nowa.
+565	Nie udało się otworzyć antywirusa.
+566	Archiwum nie jest skanowane osobno (tak jest szybciej): przeskanuję rozpakowane pliki.
+567	Wybierz folder...
+568	Nie udało się przeskanować
+569	Microsoft Defender nie mógł przeskanować:\n{0}\n\nPrzyczyna: {1}\n\nTo NIE oznacza, że plik jest czysty. Kontynuować bez skanowania?
+570	Na pewno kontynuować? Plik może zaszkodzić komputerowi.
+571	Usuń
+572	nie można odczytać obrazka
+573	Nie udało się użyć obrazka: {0}
+574	Wybierz obrazek na tło...
+575	Usuń obrazek
+576	Najpierw poczekaj na koniec zadania lub je przerwij.
+577	Instalator GOG: gra leży w .bin (woluminy RAR), rozpakowuję je bez uruchamiania instalatora.
+578	Obok leży archives.cfg: repack rozpakowywany jest silnikiem ISDone, bez instalatora.
+579	Instalator nie zadziałał. W przypadku repacka na ISDone próbuję użyć jego silnika bezpośrednio.
+580	Obrazki
+581	Nowe okno (Qt)
+582	Nie udało się rozpakować .bin od GOG. Nie uruchamiam instalatora, aby nie było prośby o uprawnienia.
+583	Rozpakowywanie silnikiem ISDone nie powiodło się. Instalator repacka nie uruchomi się bez praw administratora, więc nie próbuję cichej instalacji (inaczej pojawiłyby się prośby UAC). Przyczyny szukaj wyżej w dzienniku: hasło w archives.cfg, lista archiwów, konfiguracja arc*.ini, miejsce na dysku.
+584	Na pewno kontynuować? Plik z zagrożeniem może zaszkodzić komputerowi.
+585	Zagrożenia:\n{0}\n\nPliki:\n{1}\n\n„Usuń” kasuje te pliki na zawsze. Zamknięcie okna zatrzymuje pracę i niczego nie rusza.
+586	Do kwarantanny
+587	Mimo to kontynuuj
+588	Instalator, archiwum lub program
+589	Folder z programem lub grą
+590	Główny exe
+591	Programy (*.exe)
+592	Zamknij
+593	Plik lub folder:
+594	Animacja bez szwu: koniec płynnie przechodzi w początek
+595	Ruchome tło (gdy nie ma obrazka)
+596	Stara wersja
+597	Stare okno Tkinter: tryb R, kilka dysków
+598	Obrazek
+599	Animowany obrazek
+600	Główny program:
+601	\n\nPraca wstrzymana.
+602	Gotowe.
+603	Nie udało się. Szczegóły w dzienniku.
+604	Zatrzymać pracę?
+605	Uruchamianie:
+606	Przezroczystość przycisków, kart i paneli:
+607	Wybierz obrazek...
+608	Dodaj animowany obrazek...
+609	Rodzaj ruchomego tła:
+610	Fale
+611	Kolorowe plamy
+612	Animacja
+613	Gdzie zapisać wynik
+614	\n\nPliki:\n{0}\n\n„Usuń” kasuje te pliki na zawsze.
+615	Skrót
+616	Utworzyć skrót „{0}” na pulpicie?
+617	Anuluj pracę
+618	Pauza: zwolnij miejsce i naciśnij „Kontynuuj” w oknie.
+619	Przerwać zadanie i wyjść?
+620	Plik...
+621	Folder...
+622	Wybierz...
+623	Tak
+624	Nie
+625	Microsoft Defender nie mógł przeskanować:\n{0}\n\nPrzyczyna: {1}\n\nTo NIE oznacza, że plik jest czysty.
+626	Antywirus uznaje plik za podejrzany:\n{0}\n\n
+627	Zagrożenia:\n
+628	Zatrzymaj
+629	to nie animacja albo nie można odczytać pliku
+630	Otwórz antywirus
+631	Kontynuuj na własne ryzyko
+632	Umieść obok gry
+633	Pomiń
+634	Utwórz
+635	Wyjdź
+636	Kontynuuj bez skanowania
+637	Tak, kontynuuj
+638	Zacznij mimo to
+639	nie odpowiada zgodnie z protokołem Portabilizera (brak pola protocol)
+640	wersja protokołu {0} nie jest obsługiwana (wymagana {1}-{2})
+641	antywirus nie mógł przeskanować
+642	brak odpowiedzi na --protocol ({0})
+643	nieprawidłowa wersja protokołu w odpowiedzi
+644	Pominięto antywirus {0}: {1}
+645	wersja protokołu {0} nie jest obsługiwana
+646	bez nazwy
+647	antywirus nie zwrócił wyniku (kod {0})
+648	antywirus odpowiedział kodem {0}
+649	pliku nie ma na miejscu
+650	zobacz antywirus
+651	antywirus się nie uruchomił: {0}
+652	kompresja cab {0} nie jest obsługiwana
+653	błędny blok MSZIP
+654	Nie udało się ustalić, które pliki usunąć: niczego nie usunięto. Usuń je ręcznie.
+655	Nie udało się umieścić w kwarantannie: otwórz „Zabezpieczenia Windows” i załatw to ręcznie.
+656	Skanowanie {0}: {1}
+657	znaleziono zagrożenia
+658	Defender pominął plik bez skanowania
+659	Nie znaleziono Microsoft Defender
+660	pliku nie ma na miejscu (być może usunął go już antywirus)
+661	Usunięto: {0}
+662	Defender nie usunął pliku, nadal jest na miejscu: {0}
+663	Defender usunął plik: {0}. Sprawdź „Zabezpieczenia Windows” > „Historia ochrony”.
+664	Nie znaleziono zagrożeń (to nie gwarancja bezpieczeństwa).
+665	Nie udało się przeskanować: {0}
+666	plik nieprzeskanowany
+667	plik podejrzany
+668	ZNALEZIONO ZAGROŻENIA: 
+669	  plik: {0}
+670	Kontynuuję mimo zagrożeń zgodnie z Twoją decyzją.
+671	nazwa nierozpoznana
+672	MpCmdRun się nie uruchomił: {0}
+673	Kontynuuję BEZ skanowania zgodnie z Twoją decyzją.
+674	PODEJRZANY PLIK: 
+675	Kontynuuję z podejrzanym plikiem zgodnie z Twoją decyzją.
+676	kod wyjścia {0}. {1}
+677	Poprawka zgodności „{0}”: {1} - {2}
+678	Nie znaleziono {0} obok msi (jest na dysku {1}). Umieść go obok instalatora lub w sąsiednim folderze dysku {2}.
+679	Pliki z dysku: przeniesiono {0} szt. z {1} do {2}
+680	Plik cabinet {0} (dysk {1}) znaleziono w {2} i podłączono do instalatora.
+681	INI: nie udało się zapisać {0} ({1})
+682	Poprawka {0}: nie udało się zapisać ({1})
+683	Nie udało się podłączyć {0}: {1}
+684	GOG: 7-Zip nie mógł otworzyć archiwum z .bin.
+685	GOG: nie udało się odczytać ID gry z instalatora.
+686	GOG: w instalatorze nie ma ID gry, nie można uzyskać hasła do archiwum.
+687	Nie można utworzyć twardego dowiązania, kopiuję {0} (zajmie miejsce na dysku).
+688	GOG: nie udało się przygotować woluminów: {0}
+689	brak pliku data{0}.cab obok data1.cab ({1})
+690	obok nie ma data1.hdr / data1.cab InstallShield
+691	w pliku cabinet nie znaleziono plików gry
+692	na dysku brakuje plików leżących poza plikiem cabinet ({0}): {1}. Skopiuj cały dysk, a nie tylko data1.cab i data2.cab
+693	Grupa {0}: pliki umieszczono w folderze {1} według struktury cabinet (przypuszczenie: skrypt instalatora jest zaszyfrowany). Jeśli gra nie znajduje swoich plików, przenieś je ręcznie.
+694	InstallShield {0}: plików gry {1}, {2:.0f} MB; pominięte grupy instalatora: 
+695	nagłówek InstallShield jest za krótki
+696	to nie jest nagłówek InstallShield (brak sygnatury ISc()
+697	InstallShield {0} nie jest obsługiwany (wymagane wersje 6-16)
+698	w nagłówku nie ma tabeli plików (potrzebny plik data1.hdr obok data1.cab)
+699	tabela plików InstallShield jest uszkodzona
+700	{0}: plik jest zaciemniony (FILE_OBFUSCATED), takie nie są jeszcze obsługiwane
+701	w data1.cab nie ma nagłówka: umieść obok data1.hdr
+702	{0} jest krótszy, niż powinien ({1} < {2} bajtów): plik jest podzielony między woluminy albo wolumin nie został pobrany w całości
+703	{0}: otrzymano {1} bajtów zamiast {2}
+704	{0}: suma kontrolna MD5 się nie zgadza (uszkodzony wolumin?)
+705	{0}: nie znaleziono pliku zewnętrznego obok cabinet
+706	{0}: nieoczekiwany koniec woluminu
+707	{0}: uszkodzony blok danych
+708	Błąd: 
+709	{0}: błąd rozpakowywania ({1})
+710	Windows nie pozwala uruchomić zbudowanego rozpakowywacza (WinError 5, „Odmowa dostępu”): zasady na tym komputerze zabraniają uruchamiania nowych i zmienionych programów. Rozpakowanie repacka na ISDone nie jest tu możliwe: wymaga świeżo zbudowanego rozpakowywacza i poprawionych kompresorów, które takie zasady również blokują. Zrób folder przenośny na innym komputerze bez takiego zakazu i przenieś go tutaj.
+711	Pasuje konfiguracja {0}: zapisano ją w {1} (CfgName), następnym razem zostanie wypróbowana jako pierwsza.
+712	Pliki silnika wyciągam przez innounp.
+713	Nie znaleziono innounp.exe, próbuję innoextract: dla silnika ISDone nie zostało to sprawdzone.
+714	Ostrzeżenie: nie znaleziono records.inf, rozpakowywanie może się nie udać.
+715	Nie znaleziono csc.exe (.NET Framework 4 jest częścią Windows): nie ma czym skompilować C#.
+716	Nie udało się zbudować rozpakowywacza.
+717	Rozpakowywanie przez ISDone działa tylko w Windows.
+718	Ustawienia repacka: {0}
+719	Obok instalatora nie ma pliku {0}: próbuję bez hasła i ze wszystkimi .bin (to przypuszczenie). Jeśli archiwa mają hasło, umieść obok {1} z $PasswordHex = '...' (hex) i $Archives = @('data.bin', ...).
+720	Obok instalatora nie ma plików .bin: nie ma czego rozpakowywać.
+721	Za mało miejsca: na dysku jest {0:.1f} GB, a do rozpakowania potrzeba około {1:.1f} GB ({2} rozmiaru archiwów). FreeArc nie umie wznawiać od połowy, więc lepiej zwolnić miejsce albo wybrać inny dysk.
+722	Nie udało się zapisać konfiguracji do {0}: {1}
+723	Kompresory poprawiono, aby działały bez administratora: 
+724	Potrzebny innounp.exe (umieść obok lub w tools/) albo innoextract.exe.
+725	. Zatem to nie jest repack na ISDone albo pliki wydobyto niekompletnie.
+726	W {0} PasswordHex zapisano błędnie (potrzebne pary znaków hex, np. 03050304).
+727	Nie znaleziono archiwów: 
+728	Ostrzeżenie: ścieżka {0} zawiera znaki spoza alfabetu łacińskiego. ISDone działa na ścieżkach ANSI i przy cyrylicy lub innych znakach może nie rozpakować.
+729	W instalatorze nie ma konfiguracji archiwów (arc.ini / arc,1.ini).
+730	Rozpakowuję archiwa: {0}, konfiguracja {1} ({2:.1f} GB archiwów, to może potrwać godziny)...
+731	W instalatorze nie znaleziono plików silnika: 
+732	Zmniejszono pamięć srep/lolz (cls.ini), aby nie rozdymać pliku stronicowania.
+733	ISDone pokazał okno błędu: rozpakowywanie uznaje się za nieudane.
+734	Silnik zgłosił nieobsługiwaną metodę kompresji: próbuję następnej konfiguracji.
+735	Hasło nie pasuje. Sprawdź PasswordHex w {0}.
+736	Odmowa po {0:.0f} s: tak bywa przy niewłaściwej konfiguracji archiwów. Próbuję następnej (to heurystyka, program nie widzi treści błędu ISDone).
+737	Rozpakowywanie nie powiodło się. Pliki robocze pozostawiono w 
+738	Komunikat silnika: 
+739	 (zawierający $PasswordHex w hex) obok instalatora lub w folderze bin.
+740	Odmowa po {0:.0f} s, konfiguracje się skończyły. Najczęściej dzieje się tak, gdy archiwa mają hasło, a go nie podano: sprawdź 
+741	deskryptor woluminu przekroczył rozmiar sektora
+742	\nGotowe: {0} ({1:.1f} MB)
+743	Nie znaleziono folderu: {0}
+744	Użycie: python pzp_iso.py FOLDER OBRAZ.iso ETYKIETA_WOLUMINU
+745	Pliku obrazu nie można zapisać w folderze, z którego jest tworzony.
+746	\nBłąd:
+747	Nie udało się odczytać folderu {0}: {1}
+748	Przerwano.
+749	Plik {0} jest większy niż 4 GB: format ISO 9660 tego nie pomieści.
+750	Plik zmienił się podczas zapisu: {0}
+751	potrzebny obrazek PNG
+752	błędny kod Huffmana
+753	błędne drzewo Huffmana
+754	rozmiar okna 2^{0} nie jest obsługiwany
+755	odwołanie poza okno
+756	dopasowanie przekracza granicę bloku
+757	nieznany typ bloku LZX
+758	to nie OLE2
+759	Nie znaleziono źródła: {0}
+760	Dysk {0}: biorę folder {1}.
+761	Dysk {0}: rozpakowuję {1}.
+762	Dysk {0}: umieszczam plik {1}.
+763	Nie udało się rozpakować {0}.
+764	(znaki niedrukowalne)
+765	Hasło zapisano w {0}. Jeśli nie będzie pasować, popraw PasswordHex w tym pliku.
+766	Szukanie hasła: potrzebny innounp.exe (umieść obok lub w tools/).
+767	Szukam hasła archiwów w skrypcie instalatora.
+768	Nie znaleziono hasła w skrypcie instalatora: rozpakowywanie odbędzie się bez niego.
+769	Znaleziono hasło archiwów: {0} [HEX: {1}]
+770	Szukanie hasła: nie wyodrębniono skryptu instalatora (CompiledCode).
+771	 (wariant na podstawie poszlak, może nie pasować)
+772	  inny wariant: HEX {0}
+773	Nie udało się zapisać {0} obok instalatora: {1}
+774	Szukanie hasła: nie można odczytać {0}: {1}
+775	Usuń i zacznij
+776	Niebieski (wzorzec Qt)
+777	Wersja radykalna (ryzyko).\n\nŹródło nie zostaje: po udanym zbudowaniu USUWANE są plik źródłowy (wszystkie woluminy archiwum), foldery źródłowe i kilka dysków oraz kopie tymczasowe. Folder przenośny powstaje obok źródła.\n\nUsuwanie następuje dopiero po sprawdzeniu, katalog główny dysku i foldery użytkownika nigdy nie są usuwane. Jeśli przerwiesz przenoszenie w połowie, folder źródłowy pozostanie niekompletny, a usuniętych plików nie da się odzyskać. Przed każdym uruchomieniem program prosi o potwierdzenie. 
+778	Ta wersja jest już włączona.
+779	Zastąp
+780	brak folderu Data
+781	w Install.lua nie ma listy plików
+782	VC++ 2005: to nie Windows, pomijam (umieść msvcr80.dll obok gry, jeśli go brakuje).
+783	brak Install.lua
+784	VC++ 2005: w Data nie ma vcredist.zip z potrzebnym środowiskiem - pomijam.
+785	VC++ 2005: expand.exe zwrócił kod {0}
+786	VC++ 2005 SP1: umieszczono pliki środowiska obok gry: {0}.
+787	VC++ 2005: nie znaleziono potrzebnych plików w archiwum środowiska.
+788	VC++ 2005: nie udało się przygotować środowiska ({0})
+789	Install.lua.zip jest pusty
+790	pusty zip
+791	Za mało miejsca: potrzeba około {0} MB, wolne {1} MB
+792	: błąd ({0})
+793	Visual C++: {0} {1} ({2}) umieszczono obok gry, prawa administratora nie są potrzebne.
+794	Visual C++ {0} {1}: nie można odczytać zestawu ({2})
+795	plik krótszy niż nagłówek
+796	obsługiwany jest tylko truecolor (typ 2 i 10)
+797	obsługiwane są 24 i 32 bity
+798	dziwny rozmiar
+799	za mało danych
+800	RLE się urwało

@@ -493,4 +493,308 @@
 493	Cabinet check skipped: {0}
 494	folder
 495	file
-496	That did not work, and there is no ready hint for this reason. The reason is usually in the last lines of the log above. If unclear, send portabilizer.log to the developer.
+496	It did not work, and there is no ready-made hint for this reason. The cause is usually in the last lines of the log above. If it is unclear, send portabilizer.log to the developer.
+497	{0} h {1} min
+498	{0} min {1} s
+499	{0} s
+500	Unpacking (ISDone)
+501	system component installer (redist folder, etc.)
+502	The installed game had no fsgame.ltx (usually created by the installer script), so a standard one was created: saves and logs will go to App\\_appdata_. If the game complains about paths, replace it with the file from an installed copy.
+503	fsgame.ltx was replaced with the standard one (as you checked): saves, settings and logs will go to App\\_appdata_. The previous file was saved as fsgame.ltx.orig.
+504	In fsgame.ltx the game data path (saves, settings, logs) pointed to someone else's computer ({0}): replaced with App\\_appdata_ next to the game. The original was saved as fsgame.ltx.orig.
+505	fsgame.ltx had no game data path (the installer adds it): lines were added, saves, settings and logs will be in App\\_appdata_. The original was saved as fsgame.ltx.orig.
+506	X-Ray engine game with DirectX 11 support: the renderer_r4 (DirectX 11) renderer was selected in _appdata_\\user.ltx. The old DirectX 9 renderer fails to compile shaders on some graphics cards, and the game closes with a graphics card error. If your card does not support DirectX 10/11, replace the line in this file with renderer renderer_r1.
+507	X-Ray engine game: default controls were written to _appdata_\\user.ltx. Without this, the keys would work only after clicking "Default" in the settings.
+508	Virus scan
+509	Ready application folder: {0}. There is no installer in it, copying to App.
+510	Copying the folder
+511	Files copied: {0}.
+512	GOG: innoextract and 7-Zip (7z.exe + 7z.dll) are required.
+513	Installer parts are missing: {0}. Download them into the same folder, otherwise unpacking or installation will stop halfway.
+514	Game language: {0} (from languages\\{1} into localization, which the installer usually does).
+515	fsgame.ltx replaced with the standard one (App\\_appdata_)
+516	fsgame.ltx created (save path: App\\_appdata_)
+517	save paths added to fsgame.ltx (App\\_appdata_)
+518	fsgame.ltx: game data is now in App\\_appdata_
+519	X-Ray: game data folder from fsgame.ltx created
+520	X-Ray: game language placed into localization
+521	X-Ray: DirectX 11 renderer selected (_appdata_\\user.ltx)
+522	X-Ray: default controls written to _appdata_\\user.ltx
+523	WARNING: this is an Unreal Engine game project folder, and there is no Engine folder next to it. Without it the game closes right after launch (the Saved\\Logs log will show "Failed to load DLL ../../../Engine/..."). Choose the build root as the source: the folder containing both Engine and the project folder, or an archive of it.
+524	Unreal: no Engine folder, the game will not start
+525	Antivirus {0} connected (protocol {1}).
+526	ready application folder
+527	Specify the exe in the 'Main exe' field (path inside the folder, for example bin\\game.exe) and run again.
+528	--on-threat accepts: stop, delete, quarantine, continue
+529	--on-threat=continue also requires --yes. Nothing was done.
+530	  Total: {0}
+531	 (they are smaller than the other parts). Download them again.
+532	fsgame.ltx was not created: {0}
+533	fsgame.ltx was not replaced: {0}
+534	fsgame.ltx was not fixed: {0}
+535	fsgame.ltx was not updated: {0}
+536	Warning: the localization folder is empty and no languages were found in the game. If the game does not start or has no text and voice-over, the source is incomplete.
+537	Game language not installed: {0}
+538	 Also available: {0} - to switch, replace the files in localization.
+539	The game data folder from fsgame.ltx did not exist and was created: {0}. Without it the X-Ray engine closes with a path_exist($app_data_root$) error.
+540	Game data folder not created: {0}
+541	user.ltx with the DirectX 11 renderer was not created: {0}
+542	Default controls were not written to user.ltx: {0}
+543	Could not create Install_redist.bat: {0}
+544	Install_redist.bat was created for convenience: it silently installs the components found (run as administrator, once on the computer with the game).
+545	Unreal Engine project folder: Engine found next to it ({0}), taking it too. Structure in App: {1}\\ and Engine\\.
+546	Could not copy {0}: {1}
+547	Stopped by the virus scan: {0}. Do not run anything from the result.
+548	virus scan: {0}
+549	Time by stage:
+550	Empty part files: 
+551	Apparently not fully downloaded: 
+552	Reason: 
+553	This X-Ray game has no loose default_controls.ltx file (the data is probably in gamedata.db*). If the keys do not work on first launch, open Settings → Controls once and click "Default".
+554	The folder has no installer (msi, Inno, NSIS, WiX) and no exe at all: there is nothing to build. Provide an installer, an archive or a folder with a ready program.
+555	Choose the folder with the program or game
+556	X-Ray: replace fsgame.ltx with the standard one (if the game fails to start because of paths)
+557	Suspicious file
+558	The antivirus considers the file suspicious:\n{0}\n\n{1}\n\nYes - open the antivirus and deal with it there (the work will stop).\nNo - continue at your own risk.\nCancel - stop the work.
+559	Threats found
+560	Interface size:
+561	Window transparency:
+562	To work without scanning, add --unscanned-ok.
+563	The file is suspicious. To continue at your own risk, add --unscanned-ok.
+564	Opening the antivirus: decide there what to do with the file, then start the work again.
+565	The antivirus did not open.
+566	The archive itself is not scanned (this is faster): the unpacked files will be scanned.
+567	Choose folder...
+568	Scan failed
+569	Microsoft Defender could not scan:\n{0}\n\nReason: {1}\n\nThis does NOT mean the file is clean. Continue without scanning?
+570	Really continue? The file may harm your computer.
+571	Delete
+572	the image cannot be read
+573	Could not use the image: {0}
+574	Choose background image...
+575	Remove image
+576	Wait for the task to finish or abort it first.
+577	GOG installer: the game is in .bin files (RAR volumes), unpacking them without running the installer.
+578	archives.cfg is next to it: the repack is unpacked by the ISDone engine, without the installer.
+579	The installer did not work. For an ISDone repack, trying its engine directly.
+580	Images
+581	New window (Qt)
+582	Could not unpack the GOG .bin files. The installer is not run, to avoid a permission prompt.
+583	Unpacking with the ISDone engine failed. The repack installer will not run without administrator rights, so silent installation is not attempted (it would trigger UAC prompts). Look for the reason in the log above: password in archives.cfg, archive list, arc*.ini configuration, disk space.
+584	Really continue? A file with a threat may harm your computer.
+585	Threats:\n{0}\n\nFiles:\n{1}\n\n"Delete" erases these files permanently. Closing the window stops the work and touches nothing.
+586	Quarantine
+587	Continue anyway
+588	Installer, archive or program
+589	Folder with a program or game
+590	Main exe
+591	Programs (*.exe)
+592	Close
+593	File or folder:
+594	Seamless animation: the end fades smoothly into the beginning
+595	Moving background (when there is no image)
+596	Old version
+597	Old Tkinter window: Mode R, several discs
+598	Image
+599	Animated image
+600	Main program:
+601	\n\nThe work is paused.
+602	Done.
+603	It did not work. Details are in the log.
+604	Stop the work?
+605	Launch:
+606	Transparency of buttons, tabs and panels:
+607	Choose image...
+608	Add animated image...
+609	Moving background style:
+610	Waves
+611	Color blobs
+612	Animation
+613	Destination
+614	\n\nFiles:\n{0}\n\n"Delete" erases these files permanently.
+615	Shortcut
+616	Create the "{0}" shortcut on the desktop?
+617	Cancel the work
+618	Paused: free up space and click "Continue" in the window.
+619	Abort the task and exit?
+620	File...
+621	Folder...
+622	Choose...
+623	Yes
+624	No
+625	Microsoft Defender could not scan:\n{0}\n\nReason: {1}\n\nThis does NOT mean the file is clean.
+626	The antivirus considers the file suspicious:\n{0}\n\n
+627	Threats:\n
+628	Stop
+629	this is not an animation or the file cannot be read
+630	Open antivirus
+631	Continue at my own risk
+632	Put next to the game
+633	Skip
+634	Create
+635	Exit
+636	Continue without scanning
+637	Yes, continue
+638	Start anyway
+639	does not respond using the Portabilizer protocol (no protocol field)
+640	protocol version {0} is not supported ({1}-{2} required)
+641	the antivirus could not scan
+642	did not respond to --protocol ({0})
+643	invalid protocol version in the response
+644	Antivirus {0} skipped: {1}
+645	protocol version {0} is not supported
+646	unnamed
+647	the antivirus returned no result (code {0})
+648	the antivirus exited with code {0}
+649	the file is not there
+650	see the antivirus
+651	the antivirus did not start: {0}
+652	cab compression {0} is not supported
+653	bad MSZIP block
+654	Could not determine which files to delete: nothing was deleted. Remove them manually.
+655	Quarantine failed: open "Windows Security" and deal with it manually.
+656	{0} scan: {1}
+657	threats found
+658	Defender skipped the file without scanning it
+659	Microsoft Defender not found
+660	the file is not there (the antivirus may have already removed it)
+661	Deleted: {0}
+662	Defender did not remove the file, it is still there: {0}
+663	Defender removed the file: {0}. Check "Windows Security" > "Protection history".
+664	No threats found (this is no guarantee of safety).
+665	Scan failed: {0}
+666	file not scanned
+667	the file is suspicious
+668	THREATS FOUND: 
+669	  file: {0}
+670	Continuing despite the threats, as you decided.
+671	name not recognized
+672	MpCmdRun did not start: {0}
+673	Continuing WITHOUT scanning, as you decided.
+674	SUSPICIOUS FILE: 
+675	Continuing with a suspicious file, as you decided.
+676	exit code {0}. {1}
+677	Compatibility patch "{0}": {1} - {2}
+678	{0} was not found next to the msi (it is on disc {1}). Put it next to the installer or into the neighboring folder of disc {2}.
+679	Files from the disc: {0} moved from {1} to {2}
+680	Cabinet {0} (disc {1}) found in {2} and attached to the installer.
+681	INI: could not write {0} ({1})
+682	Patch {0}: could not write ({1})
+683	Could not attach {0}: {1}
+684	GOG: 7-Zip could not open the archive from .bin.
+685	GOG: could not read the game ID from the installer.
+686	GOG: the installer has no game ID, the archive password cannot be obtained.
+687	Cannot create a hard link, copying {0} (it will take up disk space).
+688	GOG: could not prepare the volumes: {0}
+689	no data{0}.cab file next to data1.cab ({1})
+690	no InstallShield data1.hdr / data1.cab next to it
+691	no game files found in the cabinet
+692	the disc is missing files stored outside the cabinet ({0}): {1}. Copy the whole disc, not just data1.cab and data2.cab
+693	Group {0}: files were put into folder {1} following the cabinet structure (a guess: the installer script is encrypted). If the game does not find its files, move them manually.
+694	InstallShield {0}: {1} game files, {2:.0f} MB; installer groups skipped: 
+695	InstallShield header is too short
+696	this is not an InstallShield header (no ISc( signature)
+697	InstallShield {0} is not supported (versions 6-16 required)
+698	the header has no file table (the data1.hdr file is needed next to data1.cab)
+699	the InstallShield file table is damaged
+700	{0}: the file is obfuscated (FILE_OBFUSCATED), such files are not supported yet
+701	data1.cab has no header: put data1.hdr next to it
+702	{0} is shorter than required ({1} < {2} bytes): the file is split between volumes or a volume is not fully downloaded
+703	{0}: got {1} bytes instead of {2}
+704	{0}: MD5 checksum mismatch (damaged volume?)
+705	{0}: external file not found next to the cabinet
+706	{0}: unexpected end of volume
+707	{0}: damaged data block
+708	Error: 
+709	{0}: unpacking error ({1})
+710	Windows does not allow the built unpacker to run (WinError 5, "Access is denied"): a policy on this computer forbids running new and modified programs. Unpacking an ISDone repack is impossible here: it needs both the freshly built unpacker and patched compressors, which such a policy also blocks. Make the portable folder on another computer without this restriction and move it here.
+711	Configuration {0} worked: saved to {1} (CfgName), it will be tried first next time.
+712	Getting the engine files with innounp.
+713	innounp.exe not found, trying innoextract: this has not been tested for the ISDone engine.
+714	Warning: records.inf not found, unpacking may fail.
+715	csc.exe not found (.NET Framework 4 is part of Windows): nothing to build C# with.
+716	Could not build the unpacker.
+717	ISDone unpacking works only on Windows.
+718	Repack settings: {0}
+719	There is no {0} file next to the installer: trying without a password and with all .bin files (this is a guess). If the archives are password-protected, put {1} next to it with $PasswordHex = '...' (hex) and $Archives = @('data.bin', ...).
+720	There are no .bin files next to the installer: nothing to unpack.
+721	Low disk space: the disk has {0:.1f} GB, and unpacking needs about {1:.1f} GB ({2} the size of the archives). FreeArc cannot resume midway, so it is better to free up space or choose another drive.
+722	Could not write the configuration to {0}: {1}
+723	Compressors patched to work without admin rights: 
+724	innounp.exe (put it next to the program or in tools/) or innoextract.exe is required.
+725	. So this is not an ISDone repack, or not all files were extracted.
+726	PasswordHex in {0} is written incorrectly (pairs of hex characters are required, for example 03050304).
+727	Archives not found: 
+728	Warning: the path {0} has non-Latin characters. ISDone works with ANSI paths and may fail to unpack with Cyrillic and other characters.
+729	The installer has no archive configuration (arc.ini / arc,1.ini).
+730	Unpacking {0} archive(s), configuration {1} ({2:.1f} GB of archives, this may take hours)...
+731	Engine files not found in the installer: 
+732	srep/lolz memory reduced (cls.ini) so that the page file does not bloat.
+733	ISDone showed an error window: unpacking is not considered successful.
+734	The engine reported an unsupported compression method: trying the next configuration.
+735	Wrong password. Check PasswordHex in {0}.
+736	Failed after {0:.0f} s: this happens with a wrong archive configuration. Trying the next one (this is a heuristic, the program does not see the ISDone error text).
+737	Unpacking failed. Working files were left in 
+738	Engine message: 
+739	 (with $PasswordHex in hex) next to the installer or in the bin folder.
+740	Failed after {0:.0f} s, no more configurations. Most often this happens when the archives are password-protected and no password was given: check 
+741	a volume descriptor broke the sector size
+742	\nDone: {0} ({1:.1f} MB)
+743	Folder not found: {0}
+744	Usage: python pzp_iso.py FOLDER IMAGE.iso VOLUME_LABEL
+745	The image file cannot be saved inside the folder it is built from.
+746	\nError:
+747	Could not read folder {0}: {1}
+748	Aborted.
+749	File {0} is larger than 4 GB: the ISO 9660 format cannot hold it.
+750	The file changed while being written: {0}
+751	a PNG image is required
+752	invalid Huffman code
+753	invalid Huffman tree
+754	window size 2^{0} is not supported
+755	reference outside the window
+756	match crosses a block boundary
+757	unknown LZX block type
+758	not OLE2
+759	Source not found: {0}
+760	Disc {0}: taking folder {1}.
+761	Disc {0}: unpacking {1}.
+762	Disc {0}: placing file {1}.
+763	Could not unpack {0}.
+764	(non-printable characters)
+765	The password was saved to {0}. If it does not work, correct PasswordHex in this file.
+766	Password search: innounp.exe is required (put it next to the program or in tools/).
+767	Looking for the archive password in the installer script.
+768	No password found in the installer script: unpacking will proceed without it.
+769	Archive password found: {0} [HEX: {1}]
+770	Password search: the installer script (CompiledCode) was not extracted.
+771	 (a variant based on indirect signs, may not work)
+772	  another variant: HEX {0}
+773	Could not write {0} next to the installer: {1}
+774	Password search: cannot read {0}: {1}
+775	Delete and start
+776	Blue (Qt sample)
+777	Radical version (risky).\n\nThe source is not kept: after a successful build the source file (all archive volumes), source folders and several discs, as well as temporary copies, are DELETED. The portable folder is created next to the source.\n\nDeletion happens only after verification; a disc root and user folders are never deleted. If the move is interrupted midway, the source folder will stay incomplete, and what was deleted cannot be restored. The program asks for confirmation before every run. 
+778	This version is already active.
+779	Replace
+780	no Data folder
+781	Install.lua has no file list
+782	VC++ 2005: not Windows, skipping (put msvcr80.dll next to the game if it is missing).
+783	no Install.lua
+784	VC++ 2005: Data has no vcredist.zip with the required runtime - skipping.
+785	VC++ 2005: expand.exe returned code {0}
+786	VC++ 2005 SP1: put {0} runtime file(s) next to the game.
+787	VC++ 2005: the required files were not found in the runtime archive.
+788	VC++ 2005: could not prepare the runtime ({0})
+789	Install.lua.zip is empty
+790	empty zip
+791	Low disk space: about {0} MB required, {1} MB free
+792	: error ({0})
+793	Visual C++: {0} {1} ({2}) was put next to the game, no administrator rights needed.
+794	Visual C++ {0} {1}: the set cannot be read ({2})
+795	the file is shorter than the header
+796	only truecolor is supported (types 2 and 10)
+797	24 and 32 bits are supported
+798	odd size
+799	less data than required
+800	RLE data ended prematurely

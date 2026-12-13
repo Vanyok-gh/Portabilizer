@@ -494,3 +494,307 @@
 494	mappe
 495	fil
 496	Det mislykkedes, og der findes intet færdigt tip til denne årsag. Årsagen står som regel i de sidste linjer i loggen ovenfor. Hvis det er uklart, så send portabilizer.log til udvikleren.
+497	{0} t {1} min
+498	{0} min {1} s
+499	{0} s
+500	Udpakning (ISDone)
+501	installationsprogram til systemkomponenter (mappen redist o.l.)
+502	Der blev ikke fundet fsgame.ltx i det installerede spil (den oprettes normalt af installationsscriptet), så en standardfil er oprettet: gemte spil og logfiler lægges i App\\_appdata_. Hvis spillet klager over stier, så erstat den med filen fra en installeret kopi.
+503	fsgame.ltx er erstattet med standardfilen (på grund af dit flueben): gemte spil, indstillinger og logfiler lægges i App\\_appdata_. Den tidligere fil er gemt som fsgame.ltx.orig.
+504	I fsgame.ltx pegede stien til spildata (gemte spil, indstillinger, logfiler) på en andens computer ({0}): erstattet med App\\_appdata_ ved siden af spillet. Originalen er gemt som fsgame.ltx.orig.
+505	fsgame.ltx manglede stien til spildata (den tilføjes af installationsprogrammet): linjer er tilføjet, gemte spil, indstillinger og logfiler lægges i App\\_appdata_. Originalen er gemt som fsgame.ltx.orig.
+506	Spil på X-Ray-motoren med understøttelse af DirectX 11: rendereren renderer_r4 (DirectX 11) er valgt i _appdata_\\user.ltx. Den gamle DirectX 9-renderer kan ikke kompilere shadere på visse grafikkort, og spillet lukker med en fejl om grafikkortet. Hvis grafikkortet ikke understøtter DirectX 10/11, så erstat linjen i filen med renderer renderer_r1.
+507	Spil på X-Ray-motoren: standardstyringen er skrevet i _appdata_\\user.ltx. Uden den ville tasterne først virke efter et tryk på ”Standard” i indstillingerne.
+508	Virusscanning
+509	Færdig programmappe: {0}. Der er intet installationsprogram i den, kopierer til App.
+510	Kopierer mappe
+511	Kopierede filer: {0}.
+512	GOG: der kræves innoextract og 7-Zip (7z.exe + 7z.dll).
+513	Der mangler dele af installationsprogrammet: {0}. Hent dem til samme mappe, ellers stopper udpakningen eller installationen midtvejs.
+514	Spillets sprog: {0} (fra languages\\{1} til localization, det gør installationsprogrammet normalt).
+515	fsgame.ltx erstattet med standardfilen (App\\_appdata_)
+516	fsgame.ltx oprettet (sti til gemte spil: App\\_appdata_)
+517	fsgame.ltx suppleret med stier til gemte spil (App\\_appdata_)
+518	fsgame.ltx: spildata ligger nu i App\\_appdata_
+519	X-Ray: mappe til spildata oprettet ud fra fsgame.ltx
+520	X-Ray: spillets sprog lagt i localization
+521	X-Ray: DirectX 11-rendereren valgt (_appdata_\\user.ltx)
+522	X-Ray: standardstyring skrevet i _appdata_\\user.ltx
+523	ADVARSEL: dette er projektmappen til et Unreal Engine-spil, men mappen Engine mangler ved siden af. Uden den lukker spillet straks efter start (loggen Saved\\Logs viser ”Failed to load DLL ../../../Engine/...”). Vælg buildets rodmappe som kilde: mappen, hvor Engine og projektmappen ligger side om side, eller dens arkiv.
+524	Unreal: mappen Engine mangler, spillet starter ikke
+525	Antivirusprogrammet {0} er tilsluttet (protokol {1}).
+526	færdig programmappe
+527	Angiv exe-filen i feltet 'Primær exe' (sti inde i mappen, f.eks. bin\\game.exe), og start igen.
+528	--on-threat accepterer: stop, delete, quarantine, continue
+529	--on-threat=continue kræver også --yes. Intet er gjort.
+530	  I alt: {0}
+531	 (de er mindre end de øvrige dele). Hent dem igen.
+532	fsgame.ltx blev ikke oprettet: {0}
+533	fsgame.ltx blev ikke erstattet: {0}
+534	fsgame.ltx blev ikke rettet: {0}
+535	fsgame.ltx blev ikke suppleret: {0}
+536	Advarsel: mappen localization er tom, og der blev ikke fundet sprog i spillet. Hvis spillet ikke starter eller mangler tekst og tale, er kilden ufuldstændig.
+537	Spillets sprog blev ikke indstillet: {0}
+538	 Der findes også: {0} - skift ved at erstatte filerne i localization.
+539	Mappen til spildata fra fsgame.ltx fandtes ikke og er oprettet: {0}. Uden den lukker X-Ray-motoren med fejlen path_exist($app_data_root$).
+540	Mappen til spildata blev ikke oprettet: {0}
+541	user.ltx med DirectX 11-rendereren blev ikke oprettet: {0}
+542	Standardstyringen blev ikke skrevet i user.ltx: {0}
+543	Kunne ikke oprette Install_redist.bat: {0}
+544	For nemheds skyld er Install_redist.bat oprettet: den installerer de fundne komponenter stille (kør som administrator, én gang på computeren med spillet).
+545	Projektmappe til Unreal Engine: Engine fundet ved siden af ({0}), tager den også med. Struktur i App: {1}\\ og Engine\\.
+546	Kunne ikke kopiere {0}: {1}
+547	Stoppet af virusscanningen: {0}. Kør intet fra resultatet.
+548	virusscanning: {0}
+549	Tid pr. trin:
+550	Tomme delfiler: 
+551	Ser ud til ikke at være hentet helt: 
+552	Årsag: 
+553	I dette X-Ray-spil er der ingen løs fil default_controls.ltx (dataene ligger sandsynligvis i gamedata.db*). Hvis tasterne ikke virker ved første start, så åbn Indstillinger → Styring én gang, og tryk på ”Standard”.
+554	Mappen indeholder hverken et installationsprogram (msi, Inno, NSIS, WiX) eller nogen exe: der er intet at bygge. Angiv et installationsprogram, et arkiv eller en mappe med et færdigt program.
+555	Vælg mappen med programmet eller spillet
+556	X-Ray: erstat fsgame.ltx med standardfilen (hvis spillet ikke starter på grund af stier)
+557	Mistænkelig fil
+558	Antivirusprogrammet anser filen for mistænkelig:\n{0}\n\n{1}\n\nJa - åbn antivirusprogrammet og håndter det dér (arbejdet stopper).\nNej - fortsæt på eget ansvar.\nAnnuller - stop arbejdet.
+559	Der blev fundet trusler
+560	Grænsefladens størrelse:
+561	Vinduets gennemsigtighed:
+562	Tilføj --unscanned-ok for at arbejde uden scanning.
+563	Filen er mistænkelig. Tilføj --unscanned-ok for at fortsætte på eget ansvar.
+564	Åbner antivirusprogrammet: beslut dér, hvad der skal ske med filen, og start arbejdet igen.
+565	Antivirusprogrammet åbnede ikke.
+566	Arkivet scannes ikke separat (det er hurtigere): jeg scanner det udpakkede.
+567	Vælg mappe...
+568	Scanningen mislykkedes
+569	Microsoft Defender kunne ikke scanne:\n{0}\n\nÅrsag: {1}\n\nDet betyder IKKE, at filen er ren. Fortsæt uden scanning?
+570	Vil du virkelig fortsætte? Filen kan skade computeren.
+571	Slet
+572	billedet kan ikke læses
+573	Kunne ikke bruge billedet: {0}
+574	Vælg baggrundsbillede...
+575	Fjern billedet
+576	Vent først, til opgaven er færdig, eller afbryd den.
+577	GOG-installationsprogram: spillet ligger i .bin (RAR-diskenheder), udpakker dem uden at køre installationsprogrammet.
+578	Der ligger en archives.cfg ved siden af: repacken udpakkes med ISDone-motoren, uden installationsprogram.
+579	Installationsprogrammet virkede ikke. For en ISDone-repack prøver jeg motoren direkte.
+580	Billeder
+581	Nyt vindue (Qt)
+582	Kunne ikke udpakke GOG's .bin. Jeg kører ikke installationsprogrammet for at undgå en anmodning om rettigheder.
+583	Udpakningen med ISDone-motoren mislykkedes. Repackens installationsprogram starter ikke uden administratorrettigheder, så jeg prøver ikke stille installation (ellers ville der komme UAC-anmodninger). Find årsagen ovenfor i loggen: adgangskoden i archives.cfg, listen over arkiver, konfigurationen arc*.ini, diskplads.
+584	Vil du virkelig fortsætte? En fil med en trussel kan skade computeren.
+585	Trusler:\n{0}\n\nFiler:\n{1}\n\n”Slet” fjerner disse filer permanent. Lukker du vinduet, stopper arbejdet, og intet ændres.
+586	Sæt i karantæne
+587	Fortsæt alligevel
+588	Installationsprogram, arkiv eller program
+589	Mappe med program eller spil
+590	Primær exe
+591	Programmer (*.exe)
+592	Luk
+593	Fil eller mappe:
+594	Sømløs animation: slutningen går blødt over i begyndelsen
+595	Bevægelig baggrund (når der ikke er et billede)
+596	Gammel version
+597	Gammelt Tkinter-vindue: tilstand R, flere diske
+598	Billede
+599	Animeret billede
+600	Hovedprogram:
+601	\n\nArbejdet er sat på pause.
+602	Færdig.
+603	Det mislykkedes. Se detaljer i loggen.
+604	Stop arbejdet?
+605	Start:
+606	Gennemsigtighed for knapper, faner og paneler:
+607	Vælg billede...
+608	Tilføj animeret billede...
+609	Type af bevægelig baggrund:
+610	Bølger
+611	Farvepletter
+612	Animation
+613	Hvor resultatet skal gemmes
+614	\n\nFiler:\n{0}\n\n”Slet” fjerner disse filer permanent.
+615	Genvej
+616	Opret genvejen ”{0}” på skrivebordet?
+617	Annuller arbejdet
+618	Pause: frigør plads, og tryk på ”Fortsæt” i vinduet.
+619	Afbryd opgaven og afslut?
+620	Fil...
+621	Mappe...
+622	Vælg...
+623	Ja
+624	Nej
+625	Microsoft Defender kunne ikke scanne:\n{0}\n\nÅrsag: {1}\n\nDet betyder IKKE, at filen er ren.
+626	Antivirusprogrammet anser filen for mistænkelig:\n{0}\n\n
+627	Trusler:\n
+628	Stop
+629	det er ikke en animation, eller filen kan ikke læses
+630	Åbn antivirusprogrammet
+631	Fortsæt på eget ansvar
+632	Læg ved siden af spillet
+633	Spring over
+634	Opret
+635	Afslut
+636	Fortsæt uden scanning
+637	Ja, fortsæt
+638	Start alligevel
+639	svarer ikke efter Portabilizer-protokollen (feltet protocol mangler)
+640	protokolversion {0} understøttes ikke (kræver {1}-{2})
+641	antivirusprogrammet kunne ikke scanne
+642	svarede ikke på --protocol ({0})
+643	ugyldig protokolversion i svaret
+644	Antivirusprogrammet {0} sprunget over: {1}
+645	protokolversion {0} understøttes ikke
+646	unavngivet
+647	antivirusprogrammet returnerede intet resultat (kode {0})
+648	antivirusprogrammet svarede med kode {0}
+649	filen er der ikke længere
+650	se antivirusprogrammet
+651	antivirusprogrammet startede ikke: {0}
+652	cab-komprimering {0} understøttes ikke
+653	ugyldig MSZIP-blok
+654	Kunne ikke afgøre, hvilke filer der skal slettes: intet er slettet. Fjern dem manuelt.
+655	Kunne ikke sætte i karantæne: åbn ”Windows Sikkerhed”, og håndter det manuelt.
+656	Scanning af {0}: {1}
+657	der blev fundet trusler
+658	Defender sprang filen over uden at scanne den
+659	Microsoft Defender blev ikke fundet
+660	filen er der ikke længere (antivirusprogrammet har muligvis allerede fjernet den)
+661	Slettet: {0}
+662	Defender fjernede ikke filen, den er der stadig: {0}
+663	Defender fjernede filen: {0}. Se ”Windows Sikkerhed” > ”Beskyttelseshistorik”.
+664	Ingen trusler fundet (det er ingen garanti for sikkerhed).
+665	Scanningen mislykkedes: {0}
+666	filen er ikke scannet
+667	mistænkelig fil
+668	TRUSLER FUNDET: 
+669	  fil: {0}
+670	Fortsætter trods truslerne efter din beslutning.
+671	navnet blev ikke genkendt
+672	MpCmdRun startede ikke: {0}
+673	Fortsætter UDEN scanning efter din beslutning.
+674	MISTÆNKELIG FIL: 
+675	Fortsætter med den mistænkelige fil efter din beslutning.
+676	returkode {0}. {1}
+677	Kompatibilitetspatch ”{0}”: {1} - {2}
+678	{0} blev ikke fundet ved siden af msi-filen (den ligger på disk {1}). Læg den ved siden af installationsprogrammet eller i nabomappen for disk {2}.
+679	Filer fra disken: {0} stk. flyttet fra {1} til {2}
+680	Cabinetfilen {0} (disk {1}) fundet i {2} og koblet til installationsprogrammet.
+681	INI: kunne ikke skrive {0} ({1})
+682	Patch {0}: kunne ikke skrive ({1})
+683	Kunne ikke tilkoble {0}: {1}
+684	GOG: 7-Zip kunne ikke åbne arkivet fra .bin.
+685	GOG: kunne ikke læse spillets ID fra installationsprogrammet.
+686	GOG: installationsprogrammet har intet spil-ID, adgangskoden til arkivet kan ikke hentes.
+687	Der kan ikke oprettes et hårdt link, kopierer {0} (optager diskplads).
+688	GOG: kunne ikke klargøre diskenhederne: {0}
+689	filen data{0}.cab mangler ved siden af data1.cab ({1})
+690	der er ingen InstallShield data1.hdr / data1.cab ved siden af
+691	der blev ikke fundet spilfiler i cabinetfilen
+692	disken mangler filer, der ligger uden for cabinetfilen ({0}): {1}. Kopiér hele disken, ikke kun data1.cab og data2.cab
+693	Gruppe {0}: filerne er lagt i mappen {1} efter cabinetfilens struktur (antagelse: installationsscriptet er krypteret). Hvis spillet ikke finder sine filer, så flyt dem manuelt.
+694	InstallShield {0}: {1} spilfiler, {2:.0f} MB; oversprungne grupper i installationsprogrammet: 
+695	InstallShield-headeren er for kort
+696	dette er ikke en InstallShield-header (signaturen ISc( mangler)
+697	InstallShield {0} understøttes ikke (kræver version 6-16)
+698	ingen filtabel i headeren (filen data1.hdr skal ligge ved siden af data1.cab)
+699	InstallShield-filtabellen er beskadiget
+700	{0}: filen er sløret (FILE_OBFUSCATED), sådanne understøttes ikke endnu
+701	data1.cab har ingen header: læg data1.hdr ved siden af
+702	{0} er kortere end nødvendigt ({1} < {2} byte): filen er delt mellem diskenheder, eller en del er ikke hentet helt
+703	{0}: modtog {1} byte i stedet for {2}
+704	{0}: MD5-kontrolsummen passer ikke (beskadiget del?)
+705	{0}: den eksterne fil blev ikke fundet ved siden af cabinetfilen
+706	{0}: uventet slutning på delen
+707	{0}: beskadiget datablok
+708	Fejl: 
+709	{0}: udpakningsfejl ({1})
+710	Windows tillader ikke, at det kompilerede udpakningsprogram køres (WinError 5, ”Adgang nægtet”): en politik på denne computer forbyder nye og ændrede programmer. En ISDone-repack kan ikke udpakkes her: det kræver både et nykompileret udpakningsprogram og tilrettede komprimeringsprogrammer, som sådan en politik også blokerer. Lav den bærbare mappe på en anden computer uden den spærring, og flyt den hertil.
+711	Konfigurationen {0} passede: gemt i {1} (CfgName), næste gang prøves den først.
+712	Henter motorfilerne med innounp.
+713	innounp.exe blev ikke fundet, prøver innoextract: det er ikke testet for ISDone-motoren.
+714	Advarsel: records.inf blev ikke fundet, udpakningen lykkes måske ikke.
+715	csc.exe blev ikke fundet (.NET Framework 4 følger med Windows): der er intet at kompilere C# med.
+716	Kunne ikke kompilere udpakningsprogrammet.
+717	Udpakning med ISDone virker kun i Windows.
+718	Repackens indstillinger: {0}
+719	Filen {0} findes ikke ved siden af installationsprogrammet: prøver uden adgangskode og med alle .bin (det er en antagelse). Hvis arkiverne har adgangskode, så læg {1} ved siden af med $PasswordHex = '...' (hex) og $Archives = @('data.bin', ...).
+720	Der er ingen .bin-filer ved siden af installationsprogrammet: intet at udpakke.
+721	Ikke nok plads: {0:.1f} GB ledigt på disken, men udpakningen kræver ca. {1:.1f} GB ({2} af arkivernes størrelse). FreeArc kan ikke fortsætte midtvejs, så frigør hellere plads, eller vælg en anden disk.
+722	Kunne ikke skrive konfigurationen til {0}: {1}
+723	Komprimeringsprogrammer rettet, så de virker uden administrator: 
+724	Der kræves innounp.exe (læg den ved siden af eller i tools/) eller innoextract.exe.
+725	. Det er altså ikke en ISDone-repack, eller filerne er ikke komplette.
+726	PasswordHex i {0} er forkert (der kræves par af hex-tegn, f.eks. 03050304).
+727	Arkiver ikke fundet: 
+728	Advarsel: stien {0} indeholder ikke-latinske tegn. ISDone arbejder med ANSI-stier og kan måske ikke udpakke med kyrilliske og andre tegn.
+729	Installationsprogrammet har ingen arkivkonfiguration (arc.ini / arc,1.ini).
+730	Udpakker {0} arkiv(er), konfiguration {1} ({2:.1f} GB arkiver, det kan tage timer)...
+731	Der blev ikke fundet motorfiler i installationsprogrammet: 
+732	Hukommelsen til srep/lolz er reduceret (cls.ini), så sidefilen ikke svulmer op.
+733	ISDone viste et fejlvindue: udpakningen regnes som mislykket.
+734	Motoren meldte en ikke-understøttet komprimeringsmetode: prøver næste konfiguration.
+735	Forkert adgangskode. Kontrollér PasswordHex i {0}.
+736	Mislykkedes efter {0:.0f} s: sådan går det med en forkert arkivkonfiguration. Prøver den næste (en tommelfingerregel, programmet ser ikke ISDones fejltekst).
+737	Udpakningen mislykkedes. Arbejdsfilerne ligger stadig i 
+738	Besked fra motoren: 
+739	 (med $PasswordHex i hex) ved siden af installationsprogrammet eller i mappen bin.
+740	Mislykkedes efter {0:.0f} s, der er ikke flere konfigurationer. Det skyldes oftest, at arkiverne har adgangskode, og den ikke er angivet: kontrollér 
+741	diskenhedsdeskriptoren overskrider sektorstørrelsen
+742	\nFærdig: {0} ({1:.1f} MB)
+743	Mappen blev ikke fundet: {0}
+744	Brug: python pzp_iso.py MAPPE AFBILDNING.iso DISKNAVN
+745	Aftrykfilen må ikke gemmes i den mappe, den oprettes fra.
+746	\nFejl:
+747	Kunne ikke læse mappen {0}: {1}
+748	Afbrudt.
+749	Filen {0} er større end 4 GB: formatet ISO 9660 kan ikke rumme den.
+750	Filen blev ændret under skrivningen: {0}
+751	der kræves et PNG-billede
+752	ugyldig Huffman-kode
+753	ugyldigt Huffman-træ
+754	vinduesstørrelsen 2^{0} understøttes ikke
+755	reference uden for vinduet
+756	matchet krydser blokgrænsen
+757	ukendt LZX-bloktype
+758	ikke OLE2
+759	Kilden blev ikke fundet: {0}
+760	Disk {0}: tager mappen {1}.
+761	Disk {0}: udpakker {1}.
+762	Disk {0}: lægger filen {1} ind.
+763	Kunne ikke udpakke {0}.
+764	(tegn, der ikke kan udskrives)
+765	Adgangskoden er gemt i {0}. Hvis den ikke passer, så ret PasswordHex i filen.
+766	Søgning efter adgangskode: der kræves innounp.exe (læg den ved siden af eller i tools/).
+767	Søger efter arkivernes adgangskode i installationsscriptet.
+768	Ingen adgangskode fundet i installationsscriptet: der udpakkes uden.
+769	Arkivadgangskode fundet: {0} [HEX: {1}]
+770	Søgning efter adgangskode: installationsscriptet (CompiledCode) blev ikke udtrukket.
+771	 (mulighed baseret på indirekte tegn, passer måske ikke)
+772	  anden mulighed: HEX {0}
+773	Kunne ikke skrive {0} ved siden af installationsprogrammet: {1}
+774	Søgning efter adgangskode: kan ikke læse {0}: {1}
+775	Slet og start
+776	Blå (Qt-forlæg)
+777	Radikal version (risiko).\n\nKilden bevares ikke: efter et vellykket build SLETTES kildefilen (alle arkivdele), kildemapperne og flere diske samt de midlertidige kopier. Den bærbare mappe oprettes ved siden af kilden.\n\nDer slettes først efter kontrol, et drevs rod og brugermapper slettes aldrig. Afbryder du flytningen midtvejs, bliver kildemappen ufuldstændig, og det slettede kan ikke gendannes. Før hver kørsel beder programmet om bekræftelse. 
+778	Denne version er allerede i brug.
+779	Erstat
+780	mappen Data mangler
+781	Install.lua har ingen filliste
+782	VC++ 2005: ikke Windows, springer over (læg msvcr80.dll ved siden af spillet, hvis den mangler).
+783	Install.lua mangler
+784	VC++ 2005: Data har ingen vcredist.zip med det rette kørselsmiljø - springer over.
+785	VC++ 2005: expand.exe returnerede kode {0}
+786	VC++ 2005 SP1: {0} kørselsfil(er) lagt ved siden af spillet.
+787	VC++ 2005: de nødvendige filer blev ikke fundet i arkivet med kørselsmiljøet.
+788	VC++ 2005: kunne ikke klargøre kørselsmiljøet ({0})
+789	Install.lua.zip er tom
+790	tom zip
+791	Ikke nok plads: der kræves ca. {0} MB, ledigt {1} MB
+792	: fejl ({0})
+793	Visual C++: {0} {1} ({2}) er lagt ved siden af spillet, administratorrettigheder kræves ikke.
+794	Visual C++ {0} {1}: pakken kan ikke læses ({2})
+795	filen er kortere end headeren
+796	kun truecolor understøttes (type 2 og 10)
+797	24 og 32 bit understøttes
+798	mærkelig størrelse
+799	færre data end nødvendigt
+800	RLE blev afbrudt

@@ -494,3 +494,307 @@
 494	thư mục
 495	tệp
 496	Không thành công, và chưa có gợi ý sẵn cho nguyên nhân này. Nguyên nhân thường nằm ở những dòng cuối của nhật ký phía trên. Nếu chưa rõ, hãy gửi portabilizer.log cho nhà phát triển.
+497	{0} giờ {1} phút
+498	{0} phút {1} giây
+499	{0} giây
+500	Giải nén (ISDone)
+501	trình cài đặt các thành phần hệ thống (thư mục redist, v.v.)
+502	Trò chơi đã cài không có fsgame.ltx (thường do tập lệnh của trình cài đặt tạo ra), nên đã tạo tệp chuẩn: bản lưu và nhật ký sẽ nằm trong App\\_appdata_. Nếu trò chơi báo lỗi đường dẫn, hãy thay bằng tệp từ bản đã cài.
+503	Đã thay fsgame.ltx bằng tệp chuẩn (theo ô bạn đã chọn): bản lưu, thiết lập và nhật ký sẽ nằm trong App\\_appdata_. Tệp cũ được lưu thành fsgame.ltx.orig.
+504	Đường dẫn dữ liệu trò chơi trong fsgame.ltx (bản lưu, thiết lập, nhật ký) trỏ tới máy tính của người khác ({0}): đã đổi thành App\\_appdata_ cạnh trò chơi. Bản gốc được lưu thành fsgame.ltx.orig.
+505	fsgame.ltx không có đường dẫn dữ liệu trò chơi (do trình cài đặt ghi thêm): đã thêm các dòng, bản lưu, thiết lập và nhật ký sẽ nằm trong App\\_appdata_. Bản gốc được lưu thành fsgame.ltx.orig.
+506	Trò chơi dùng engine X-Ray có hỗ trợ DirectX 11: đã chọn trình kết xuất renderer_r4 (DirectX 11) trong _appdata_\\user.ltx. Trình kết xuất DirectX 9 cũ không biên dịch được shader trên một số card đồ họa và trò chơi sẽ đóng với lỗi về card đồ họa. Nếu card đồ họa không hỗ trợ DirectX 10/11, hãy đổi dòng trong tệp này thành renderer renderer_r1.
+507	Trò chơi dùng engine X-Ray: đã ghi điều khiển mặc định vào _appdata_\\user.ltx. Nếu không có, các phím chỉ hoạt động sau khi bấm "Mặc định" trong phần thiết lập.
+508	Quét virus
+509	Thư mục ứng dụng làm sẵn: {0}. Trong đó không có trình cài đặt, đang sao chép vào App.
+510	Sao chép thư mục
+511	Số tệp đã sao chép: {0}.
+512	GOG: cần innoextract và 7-Zip (7z.exe + 7z.dll).
+513	Thiếu một số phần của trình cài đặt: {0}. Hãy tải thêm vào cùng thư mục, nếu không việc giải nén hoặc cài đặt sẽ dừng giữa chừng.
+514	Ngôn ngữ trò chơi: {0} (từ languages\\{1} vào localization, thường do trình cài đặt thực hiện).
+515	đã thay fsgame.ltx bằng tệp chuẩn (App\\_appdata_)
+516	đã tạo fsgame.ltx (đường dẫn bản lưu: App\\_appdata_)
+517	đã bổ sung đường dẫn bản lưu vào fsgame.ltx (App\\_appdata_)
+518	fsgame.ltx: dữ liệu trò chơi giờ nằm trong App\\_appdata_
+519	X-Ray: đã tạo thư mục dữ liệu trò chơi theo fsgame.ltx
+520	X-Ray: đã đặt ngôn ngữ trò chơi vào localization
+521	X-Ray: đã chọn trình kết xuất DirectX 11 (_appdata_\\user.ltx)
+522	X-Ray: đã ghi điều khiển mặc định vào _appdata_\\user.ltx
+523	CHÚ Ý: đây là thư mục dự án của một trò chơi Unreal Engine, nhưng bên cạnh không có thư mục Engine. Thiếu nó, trò chơi sẽ đóng ngay sau khi khởi động (nhật ký trong Saved\\Logs sẽ có "Failed to load DLL ../../../Engine/..."). Hãy chọn thư mục gốc của bản dựng làm nguồn: thư mục chứa cả Engine lẫn thư mục dự án, hoặc tệp nén của nó.
+524	Unreal: không có thư mục Engine, trò chơi sẽ không chạy
+525	Đã kết nối phần mềm diệt virus {0} (giao thức {1}).
+526	thư mục ứng dụng làm sẵn
+527	Hãy chỉ định exe trong ô 'exe chính' (đường dẫn bên trong thư mục, ví dụ bin\\game.exe) rồi chạy lại.
+528	--on-threat nhận: stop, delete, quarantine, continue
+529	--on-threat=continue còn cần thêm --yes. Chưa thực hiện gì.
+530	  Tổng cộng: {0}
+531	 (chúng nhỏ hơn các phần khác). Hãy tải lại.
+532	chưa tạo được fsgame.ltx: {0}
+533	chưa thay được fsgame.ltx: {0}
+534	chưa sửa được fsgame.ltx: {0}
+535	chưa bổ sung được fsgame.ltx: {0}
+536	Chú ý: thư mục localization trống và không tìm thấy ngôn ngữ nào trong trò chơi. Nếu trò chơi không chạy hoặc thiếu chữ và lồng tiếng, nguồn không đầy đủ.
+537	Chưa cài được ngôn ngữ trò chơi: {0}
+538	 Còn có: {0} - để đổi, hãy thay các tệp trong localization.
+539	Thư mục dữ liệu trò chơi ghi trong fsgame.ltx không tồn tại, đã tạo: {0}. Thiếu nó, engine X-Ray sẽ đóng với lỗi path_exist($app_data_root$).
+540	Chưa tạo được thư mục dữ liệu trò chơi: {0}
+541	chưa tạo được user.ltx dùng trình kết xuất DirectX 11: {0}
+542	Chưa ghi được điều khiển mặc định vào user.ltx: {0}
+543	Không tạo được Install_redist.bat: {0}
+544	Để tiện dùng, đã tạo Install_redist.bat: tệp này sẽ cài ngầm các thành phần tìm thấy (chạy với quyền quản trị, một lần trên máy chơi trò chơi).
+545	Thư mục dự án Unreal Engine: tìm thấy Engine bên cạnh ({0}), lấy luôn. Cấu trúc trong App: {1}\\ và Engine\\.
+546	Không sao chép được {0}: {1}
+547	Đã dừng do quét virus: {0}. Đừng chạy bất cứ thứ gì trong kết quả.
+548	quét virus: {0}
+549	Thời gian theo từng giai đoạn:
+550	Các tệp phần bị rỗng: 
+551	Có vẻ chưa tải xong: 
+552	Nguyên nhân: 
+553	Trò chơi X-Ray này không có sẵn tệp default_controls.ltx dạng rời (dữ liệu có lẽ nằm trong gamedata.db*). Nếu lần chạy đầu các phím không hoạt động, hãy mở Thiết lập → Điều khiển một lần và bấm "Mặc định".
+554	Trong thư mục không có trình cài đặt (msi, Inno, NSIS, WiX) và không có exe nào: không có gì để đóng gói. Hãy đưa vào trình cài đặt, tệp nén hoặc thư mục chứa chương trình làm sẵn.
+555	Chọn thư mục chứa chương trình hoặc trò chơi
+556	X-Ray: thay fsgame.ltx bằng tệp chuẩn (nếu trò chơi không khởi động do đường dẫn)
+557	Tệp đáng ngờ
+558	Phần mềm diệt virus cho rằng tệp đáng ngờ:\n{0}\n\n{1}\n\nCó - mở phần mềm diệt virus và xử lý tại đó (công việc sẽ dừng).\nKhông - tiếp tục và tự chịu rủi ro.\nHủy - dừng công việc.
+559	Phát hiện mối đe dọa
+560	Kích thước giao diện:
+561	Độ trong suốt của cửa sổ:
+562	Để chạy mà không quét, hãy thêm --unscanned-ok.
+563	Tệp đáng ngờ. Để tiếp tục và tự chịu rủi ro, hãy thêm --unscanned-ok.
+564	Đang mở phần mềm diệt virus: hãy quyết định xử lý tệp tại đó rồi chạy lại công việc.
+565	Không mở được phần mềm diệt virus.
+566	Không quét riêng tệp nén (nhanh hơn): sẽ quét nội dung sau khi giải nén.
+567	Chọn thư mục...
+568	Không quét được
+569	Microsoft Defender không quét được:\n{0}\n\nNguyên nhân: {1}\n\nĐiều này KHÔNG có nghĩa là tệp sạch. Tiếp tục mà không quét?
+570	Vẫn chắc chắn tiếp tục? Tệp có thể gây hại cho máy tính.
+571	Xóa
+572	không đọc được ảnh
+573	Không dùng được ảnh: {0}
+574	Chọn ảnh làm nền...
+575	Bỏ ảnh
+576	Trước tiên hãy đợi tác vụ kết thúc hoặc hủy nó.
+577	Trình cài đặt GOG: trò chơi nằm trong .bin (volume RAR), đang giải nén mà không chạy trình cài đặt.
+578	Bên cạnh có archives.cfg: bản repack được giải nén bằng engine ISDone, không dùng trình cài đặt.
+579	Trình cài đặt không hoạt động. Với bản repack ISDone, đang thử trực tiếp engine của nó.
+580	Hình ảnh
+581	Cửa sổ mới (Qt)
+582	Không giải nén được .bin của GOG. Không chạy trình cài đặt để tránh bị yêu cầu cấp quyền.
+583	Giải nén bằng engine ISDone không thành công. Trình cài đặt của bản repack không chạy được nếu thiếu quyền quản trị, nên không thử cài ngầm (nếu không sẽ hiện yêu cầu UAC). Tìm nguyên nhân trong nhật ký phía trên: mật khẩu trong archives.cfg, danh sách tệp nén, cấu hình arc*.ini, dung lượng đĩa.
+584	Vẫn chắc chắn tiếp tục? Tệp chứa mối đe dọa có thể gây hại cho máy tính.
+585	Mối đe dọa:\n{0}\n\nTệp:\n{1}\n\n"Xóa" sẽ xóa vĩnh viễn các tệp này. Đóng cửa sổ sẽ dừng công việc và không đụng đến gì cả.
+586	Cách ly
+587	Vẫn tiếp tục
+588	Trình cài đặt, tệp nén hoặc chương trình
+589	Thư mục chứa chương trình hoặc trò chơi
+590	exe chính
+591	Chương trình (*.exe)
+592	Đóng
+593	Tệp hoặc thư mục:
+594	Hoạt ảnh liền mạch: đoạn cuối chuyển mượt về đoạn đầu
+595	Nền chuyển động (khi không có ảnh)
+596	Phiên bản cũ
+597	Cửa sổ Tkinter cũ: chế độ R, nhiều đĩa
+598	Ảnh
+599	Ảnh động
+600	Chương trình chính:
+601	\n\nCông việc đang tạm dừng.
+602	Xong.
+603	Không thành công. Xem chi tiết trong nhật ký.
+604	Dừng công việc?
+605	Khởi chạy:
+606	Độ trong suốt của nút, thẻ và bảng:
+607	Chọn ảnh...
+608	Thêm ảnh động...
+609	Kiểu nền chuyển động:
+610	Sóng
+611	Đốm màu
+612	Hoạt ảnh
+613	Nơi lưu kết quả
+614	\n\nTệp:\n{0}\n\n"Xóa" sẽ xóa vĩnh viễn các tệp này.
+615	Lối tắt
+616	Tạo lối tắt "{0}" trên màn hình nền?
+617	Hủy công việc
+618	Tạm dừng: hãy giải phóng dung lượng rồi bấm "Tiếp tục" trong cửa sổ.
+619	Hủy tác vụ và thoát?
+620	Tệp...
+621	Thư mục...
+622	Chọn...
+623	Có
+624	Không
+625	Microsoft Defender không quét được:\n{0}\n\nNguyên nhân: {1}\n\nĐiều này KHÔNG có nghĩa là tệp sạch.
+626	Phần mềm diệt virus cho rằng tệp đáng ngờ:\n{0}\n\n
+627	Mối đe dọa:\n
+628	Dừng
+629	đây không phải hoạt ảnh hoặc không đọc được tệp
+630	Mở phần mềm diệt virus
+631	Tiếp tục, tự chịu rủi ro
+632	Đặt cạnh trò chơi
+633	Bỏ qua
+634	Tạo
+635	Thoát
+636	Tiếp tục không quét
+637	Có, tiếp tục
+638	Vẫn bắt đầu
+639	không phản hồi theo giao thức Portabilizer (thiếu trường protocol)
+640	không hỗ trợ giao thức phiên bản {0} (cần {1}-{2})
+641	phần mềm diệt virus không quét được
+642	không phản hồi --protocol ({0})
+643	phiên bản giao thức trong phản hồi không hợp lệ
+644	Đã bỏ qua phần mềm diệt virus {0}: {1}
+645	không hỗ trợ giao thức phiên bản {0}
+646	không có tên
+647	phần mềm diệt virus không trả về kết quả (mã {0})
+648	phần mềm diệt virus trả về mã {0}
+649	tệp không còn ở vị trí cũ
+650	xem phần mềm diệt virus
+651	phần mềm diệt virus không khởi chạy được: {0}
+652	không hỗ trợ kiểu nén cab {0}
+653	khối MSZIP bị lỗi
+654	Không xác định được cần xóa tệp nào: chưa xóa gì cả. Hãy tự loại bỏ chúng.
+655	Không đưa được vào khu cách ly: hãy mở "Bảo mật Windows" và xử lý thủ công.
+656	Quét {0}: {1}
+657	phát hiện mối đe dọa
+658	Defender đã bỏ qua tệp mà không quét
+659	Không tìm thấy Microsoft Defender
+660	tệp không còn ở vị trí cũ (có thể phần mềm diệt virus đã loại bỏ)
+661	Đã xóa: {0}
+662	Defender không loại bỏ tệp, tệp vẫn còn: {0}
+663	Defender đã loại bỏ tệp: {0}. Hãy kiểm tra "Bảo mật Windows" > "Lịch sử bảo vệ".
+664	Không phát hiện mối đe dọa (điều này không đảm bảo an toàn).
+665	Không quét được: {0}
+666	tệp chưa được quét
+667	tệp đáng ngờ
+668	PHÁT HIỆN MỐI ĐE DỌA: 
+669	  tệp: {0}
+670	Tiếp tục bất chấp mối đe dọa theo quyết định của bạn.
+671	không nhận diện được tên
+672	MpCmdRun không khởi chạy được: {0}
+673	Tiếp tục mà KHÔNG quét theo quyết định của bạn.
+674	TỆP ĐÁNG NGỜ: 
+675	Tiếp tục với tệp đáng ngờ theo quyết định của bạn.
+676	mã trả về {0}. {1}
+677	Bản vá tương thích "{0}": {1} - {2}
+678	Không tìm thấy {0} cạnh msi (nó nằm trên đĩa {1}). Hãy đặt nó cạnh trình cài đặt hoặc trong thư mục kề bên của đĩa {2}.
+679	Tệp từ đĩa: đã chuyển {0} tệp từ {1} sang {2}
+680	Đã tìm thấy cabinet {0} (đĩa {1}) trong {2} và kết nối với trình cài đặt.
+681	INI: không ghi được {0} ({1})
+682	Bản vá {0}: không ghi được ({1})
+683	Không kết nối được {0}: {1}
+684	GOG: 7-Zip không mở được tệp nén từ .bin.
+685	GOG: không đọc được ID trò chơi từ trình cài đặt.
+686	GOG: trình cài đặt không có ID trò chơi, không thể lấy mật khẩu tệp nén.
+687	Không tạo được liên kết cứng, đang sao chép {0} (sẽ chiếm dung lượng đĩa).
+688	GOG: không chuẩn bị được các volume: {0}
+689	không có tệp data{0}.cab cạnh data1.cab ({1})
+690	bên cạnh không có data1.hdr / data1.cab của InstallShield
+691	không tìm thấy tệp trò chơi trong cabinet
+692	trên đĩa không có các tệp nằm ngoài cabinet ({0}): {1}. Hãy sao chép toàn bộ đĩa, không chỉ data1.cab và data2.cab
+693	Nhóm {0}: đã đặt tệp vào thư mục {1} theo cấu trúc cabinet (phỏng đoán: tập lệnh cài đặt bị mã hóa). Nếu trò chơi không tìm thấy tệp của mình, hãy tự chuyển chúng.
+694	InstallShield {0}: {1} tệp trò chơi, {2:.0f} MB; đã bỏ qua các nhóm của trình cài đặt: 
+695	phần đầu InstallShield quá ngắn
+696	đây không phải phần đầu InstallShield (thiếu chữ ký ISc()
+697	không hỗ trợ InstallShield {0} (cần phiên bản 6-16)
+698	phần đầu không có bảng tệp (cần tệp data1.hdr cạnh data1.cab)
+699	bảng tệp InstallShield bị hỏng
+700	{0}: tệp bị làm rối (FILE_OBFUSCATED), hiện chưa hỗ trợ
+701	data1.cab không có phần đầu: hãy đặt data1.hdr bên cạnh
+702	{0} ngắn hơn yêu cầu ({1} < {2} byte): tệp bị chia giữa các volume hoặc volume chưa tải đủ
+703	{0}: nhận được {1} byte thay vì {2}
+704	{0}: mã kiểm MD5 không khớp (volume bị hỏng?)
+705	{0}: không tìm thấy tệp ngoài cạnh cabinet
+706	{0}: volume kết thúc bất ngờ
+707	{0}: khối dữ liệu bị hỏng
+708	Lỗi: 
+709	{0}: lỗi giải nén ({1})
+710	Windows không cho phép chạy trình giải nén vừa biên dịch (WinError 5, "Truy cập bị từ chối"): chính sách trên máy này cấm chạy các chương trình mới hoặc đã sửa đổi. Không thể giải nén bản repack ISDone tại đây: nó cần cả trình giải nén vừa biên dịch lẫn các bộ nén đã chỉnh sửa, mà chính sách này cũng chặn. Hãy tạo thư mục portable trên một máy khác không bị cấm như vậy rồi chuyển sang đây.
+711	Cấu hình {0} phù hợp: đã ghi vào {1} (CfgName), lần sau sẽ thử nó đầu tiên.
+712	Đang lấy các tệp engine bằng innounp.
+713	Không tìm thấy innounp.exe, đang thử innoextract: chưa được kiểm chứng với engine ISDone.
+714	Cảnh báo: không tìm thấy records.inf, việc giải nén có thể không thành công.
+715	Không tìm thấy csc.exe (.NET Framework 4 có sẵn trong Windows): không có gì để biên dịch C#.
+716	Biên dịch trình giải nén không thành công.
+717	Giải nén ISDone chỉ hoạt động trên Windows.
+718	Thiết lập repack: {0}
+719	Cạnh trình cài đặt không có tệp {0}: đang thử không dùng mật khẩu và với tất cả .bin (đây là phỏng đoán). Nếu tệp nén có mật khẩu, hãy đặt {1} bên cạnh với $PasswordHex = '...' (hex) và $Archives = @('data.bin', ...).
+720	Cạnh trình cài đặt không có tệp .bin: không có gì để giải nén.
+721	Không đủ dung lượng: đĩa còn {0:.1f} GB, trong khi giải nén cần khoảng {1:.1f} GB ({2} lần kích thước tệp nén). FreeArc không thể tiếp tục giữa chừng, vì vậy nên giải phóng dung lượng hoặc chọn đĩa khác.
+722	Không ghi được cấu hình vào {0}: {1}
+723	Đã chỉnh sửa các bộ nén để chạy không cần quyền quản trị: 
+724	Cần innounp.exe (đặt bên cạnh hoặc trong tools/) hoặc innoextract.exe.
+725	. Nghĩa là đây không phải bản repack ISDone hoặc các tệp lấy ra chưa đầy đủ.
+726	PasswordHex trong {0} được ghi sai (cần các cặp ký tự hex, ví dụ 03050304).
+727	Không tìm thấy tệp nén: 
+728	Cảnh báo: đường dẫn {0} có ký tự không phải chữ Latinh. ISDone dùng đường dẫn ANSI, có thể không giải nén được với chữ Kirin và các ký tự khác.
+729	Trình cài đặt không có cấu hình tệp nén (arc.ini / arc,1.ini).
+730	Đang giải nén {0} tệp nén, cấu hình {1} (tệp nén {2:.1f} GB, có thể mất hàng giờ)...
+731	Không tìm thấy tệp engine trong trình cài đặt: 
+732	Đã giảm bộ nhớ srep/lolz (cls.ini) để tệp hoán trang không phình to.
+733	ISDone đã hiện cửa sổ lỗi: việc giải nén không được coi là thành công.
+734	Engine báo phương thức nén không được hỗ trợ: đang thử cấu hình tiếp theo.
+735	Mật khẩu không đúng. Hãy kiểm tra PasswordHex trong {0}.
+736	Thất bại sau {0:.0f} giây: thường gặp khi cấu hình tệp nén không đúng. Đang thử cấu hình tiếp theo (đây là suy đoán, chương trình không thấy được nội dung lỗi của ISDone).
+737	Giải nén không thành công. Các tệp làm việc được giữ lại trong 
+738	Thông báo của engine: 
+739	 (trong đó có $PasswordHex dạng hex) cạnh trình cài đặt hoặc trong thư mục bin.
+740	Thất bại sau {0:.0f} giây, đã hết cấu hình để thử. Thường là do tệp nén có mật khẩu nhưng chưa được cung cấp: hãy kiểm tra 
+741	bộ mô tả volume vượt quá kích thước sector
+742	\nXong: {0} ({1:.1f} MB)
+743	Không tìm thấy thư mục: {0}
+744	Cách dùng: python pzp_iso.py THƯ_MỤC ẢNH_ĐĨA.iso NHÃN_VOLUME
+745	Không được lưu tệp ảnh đĩa bên trong thư mục dùng để tạo ra nó.
+746	\nLỗi:
+747	Không đọc được thư mục {0}: {1}
+748	Đã bị ngắt.
+749	Tệp {0} lớn hơn 4 GB: định dạng ISO 9660 không chứa được.
+750	Tệp đã thay đổi trong lúc ghi: {0}
+751	cần ảnh PNG
+752	mã Huffman không hợp lệ
+753	cây Huffman không hợp lệ
+754	không hỗ trợ kích thước cửa sổ 2^{0}
+755	tham chiếu vượt ra ngoài cửa sổ
+756	đoạn khớp vượt qua ranh giới khối
+757	loại khối LZX không xác định
+758	không phải OLE2
+759	Không tìm thấy nguồn: {0}
+760	Đĩa {0}: lấy thư mục {1}.
+761	Đĩa {0}: đang giải nén {1}.
+762	Đĩa {0}: đang đặt tệp {1}.
+763	Không giải nén được {0}.
+764	(ký tự không in được)
+765	Đã ghi mật khẩu vào {0}. Nếu không đúng, hãy sửa PasswordHex trong tệp này.
+766	Tìm mật khẩu: cần innounp.exe (đặt bên cạnh hoặc trong tools/).
+767	Đang tìm mật khẩu tệp nén trong tập lệnh của trình cài đặt.
+768	Không tìm thấy mật khẩu trong tập lệnh cài đặt: sẽ giải nén không dùng mật khẩu.
+769	Đã tìm thấy mật khẩu tệp nén: {0} [HEX: {1}]
+770	Tìm mật khẩu: không trích xuất được tập lệnh của trình cài đặt (CompiledCode).
+771	 (phương án dựa trên dấu hiệu gián tiếp, có thể không đúng)
+772	  phương án khác: HEX {0}
+773	Không ghi được {0} cạnh trình cài đặt: {1}
+774	Tìm mật khẩu: không đọc được {0}: {1}
+775	Xóa và bắt đầu
+776	Xanh dương (mẫu Qt)
+777	Phiên bản triệt để (rủi ro).\n\nKhông giữ lại nguồn: sau khi dựng thành công, tệp nguồn (mọi volume của tệp nén), thư mục nguồn và nhiều đĩa, cùng các bản sao tạm sẽ BỊ XÓA. Thư mục portable được tạo cạnh nguồn.\n\nChỉ xóa sau khi đã kiểm tra, thư mục gốc của ổ đĩa và thư mục người dùng không bao giờ bị xóa. Nếu ngắt giữa lúc di chuyển, thư mục nguồn sẽ không còn đầy đủ, và không thể khôi phục những gì đã xóa. Trước mỗi lần chạy, chương trình đều hỏi xác nhận. 
+778	Phiên bản này đã được bật.
+779	Thay thế
+780	không có thư mục Data
+781	Install.lua không có danh sách tệp
+782	VC++ 2005: không phải Windows, bỏ qua (nếu chưa có msvcr80.dll, hãy đặt nó cạnh trò chơi).
+783	không có Install.lua
+784	VC++ 2005: trong Data không có vcredist.zip chứa runtime cần thiết - bỏ qua.
+785	VC++ 2005: expand.exe trả về mã {0}
+786	VC++ 2005 SP1: đã đặt {0} tệp runtime cạnh trò chơi.
+787	VC++ 2005: không tìm thấy tệp cần thiết trong tệp nén runtime.
+788	VC++ 2005: không chuẩn bị được runtime ({0})
+789	Install.lua.zip rỗng
+790	zip rỗng
+791	Không đủ dung lượng: cần khoảng {0} MB, còn trống {1} MB
+792	: lỗi ({0})
+793	Visual C++: đã đặt {0} {1} ({2}) cạnh trò chơi, không cần quyền quản trị.
+794	Visual C++ {0} {1}: không đọc được bộ gói ({2})
+795	tệp ngắn hơn phần đầu
+796	chỉ hỗ trợ truecolor (loại 2 và 10)
+797	hỗ trợ 24 và 32 bit
+798	kích thước bất thường
+799	dữ liệu ít hơn mức cần
+800	RLE bị đứt

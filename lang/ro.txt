@@ -494,3 +494,307 @@
 494	folder
 495	fișier
 496	Nu a reușit, iar pentru această cauză nu există o sugestie gata făcută. Cauza se află de obicei în ultimele rânduri ale jurnalului de mai sus. Dacă nu e clar, trimiteți portabilizer.log dezvoltatorului.
+497	{0} h {1} min
+498	{0} min {1} s
+499	{0} s
+500	Dezarhivare (ISDone)
+501	program de instalare pentru componente de sistem (dosarul redist etc.)
+502	În jocul instalat nu s-a găsit fsgame.ltx (de obicei îl creează scriptul programului de instalare), așa că s-a creat unul standard: salvările și jurnalele vor fi în App\\_appdata_. Dacă jocul reclamă căile, înlocuiți-l cu fișierul dintr-o copie instalată.
+503	fsgame.ltx a fost înlocuit cu cel standard (conform bifei dvs.): salvările, setările și jurnalele vor fi în App\\_appdata_. Fișierul anterior a fost păstrat ca fsgame.ltx.orig.
+504	În fsgame.ltx, calea datelor jocului (salvări, setări, jurnale) indica alt calculator ({0}): a fost înlocuită cu App\\_appdata_ lângă joc. Originalul a fost păstrat ca fsgame.ltx.orig.
+505	În fsgame.ltx lipsea calea datelor jocului (o adaugă programul de instalare): liniile au fost adăugate, salvările, setările și jurnalele vor fi în App\\_appdata_. Originalul a fost păstrat ca fsgame.ltx.orig.
+506	Joc pe motorul X-Ray cu suport DirectX 11: în _appdata_\\user.ltx este ales rendererul renderer_r4 (DirectX 11). Vechiul renderer DirectX 9 nu compilează shaderele pe unele plăci video, iar jocul se închide cu o eroare despre placa video. Dacă placa nu suportă DirectX 10/11, înlocuiți linia din acest fișier cu renderer renderer_r1.
+507	Joc pe motorul X-Ray: în _appdata_\\user.ltx au fost scrise comenzile implicite. Fără ele tastele ar funcționa abia după apăsarea „Implicit” în setări.
+508	Scanare antivirus
+509	Dosar de aplicație gata făcut: {0}. Nu conține program de instalare, copiez în App.
+510	Copierea dosarului
+511	Fișiere copiate: {0}.
+512	GOG: sunt necesare innoextract și 7-Zip (7z.exe + 7z.dll).
+513	Lipsesc părți ale programului de instalare: {0}. Descărcați-le în același dosar, altfel dezarhivarea sau instalarea se va opri la jumătate.
+514	Limba jocului: {0} (din languages\\{1} în localization, de obicei face asta programul de instalare).
+515	fsgame.ltx înlocuit cu cel standard (App\\_appdata_)
+516	fsgame.ltx creat (calea salvărilor: App\\_appdata_)
+517	fsgame.ltx completat cu căile salvărilor (App\\_appdata_)
+518	fsgame.ltx: datele jocului sunt acum în App\\_appdata_
+519	X-Ray: creat dosarul de date al jocului din fsgame.ltx
+520	X-Ray: limba jocului pusă în localization
+521	X-Ray: ales rendererul DirectX 11 (_appdata_\\user.ltx)
+522	X-Ray: comenzile implicite scrise în _appdata_\\user.ltx
+523	ATENȚIE: acesta este dosarul de proiect al unui joc pe Unreal Engine, dar lângă el lipsește dosarul Engine. Fără el jocul se închide imediat după pornire (în jurnalul Saved\\Logs va apărea „Failed to load DLL ../../../Engine/...”). Alegeți ca sursă rădăcina build-ului: dosarul în care se află alături Engine și dosarul proiectului, sau arhiva lui.
+524	Unreal: lipsește dosarul Engine, jocul nu va porni
+525	Antivirus conectat: {0} (protocol {1}).
+526	dosar de aplicație gata făcut
+527	Indicați exe în câmpul 'Exe principal' (calea în dosar, de ex. bin\\game.exe) și porniți din nou.
+528	--on-threat acceptă: stop, delete, quarantine, continue
+529	--on-threat=continue necesită și --yes. Nu s-a făcut nimic.
+530	  Total: {0}
+531	 (sunt mai mici decât celelalte părți). Descărcați-le din nou.
+532	fsgame.ltx nu a fost creat: {0}
+533	fsgame.ltx nu a fost înlocuit: {0}
+534	fsgame.ltx nu a fost corectat: {0}
+535	fsgame.ltx nu a fost completat: {0}
+536	Atenție: dosarul localization este gol și nu s-au găsit limbi în joc. Dacă jocul nu pornește sau rulează fără text și voci, sursa este incompletă.
+537	Limba jocului nu a fost setată: {0}
+538	 Mai există: {0} - pentru a schimba, înlocuiți fișierele din localization.
+539	Dosarul de date al jocului din fsgame.ltx nu exista și a fost creat: {0}. Fără el motorul X-Ray se închide cu eroarea path_exist($app_data_root$).
+540	Dosarul de date al jocului nu a fost creat: {0}
+541	user.ltx cu rendererul DirectX 11 nu a fost creat: {0}
+542	Comenzile implicite nu au fost scrise în user.ltx: {0}
+543	Nu s-a putut crea Install_redist.bat: {0}
+544	Pentru comoditate s-a creat Install_redist.bat: instalează silențios componentele găsite (rulați ca administrator, o singură dată pe calculatorul cu jocul).
+545	Dosar de proiect Unreal Engine: alături s-a găsit Engine ({0}), îl iau și pe acesta. Structura în App: {1}\\ și Engine\\.
+546	Nu s-a putut copia {0}: {1}
+547	Oprit de scanarea antivirus: {0}. Nu rulați nimic din rezultat.
+548	scanare antivirus: {0}
+549	Timp pe etape:
+550	Fișiere de părți goale: 
+551	Par descărcate incomplet: 
+552	Cauza: 
+553	Jocul X-Ray nu are fișierul default_controls.ltx în formă deschisă (datele sunt probabil în gamedata.db*). Dacă la prima pornire tastele nu funcționează, deschideți o dată Setări → Comenzi și apăsați „Implicit”.
+554	În dosar nu există program de instalare (msi, Inno, NSIS, WiX) și niciun exe: nu e nimic de construit. Indicați un program de instalare, o arhivă sau un dosar cu un program gata făcut.
+555	Alegeți dosarul cu programul sau jocul
+556	X-Ray: înlocuiește fsgame.ltx cu cel standard (dacă jocul nu pornește din cauza căilor)
+557	Fișier suspect
+558	Antivirusul consideră fișierul suspect:\n{0}\n\n{1}\n\nDa - deschide antivirusul și rezolvați acolo (lucrul se oprește).\nNu - continuați pe propriul risc.\nAnulare - opriți lucrul.
+559	S-au găsit amenințări
+560	Dimensiunea interfeței:
+561	Transparența ferestrei:
+562	Pentru a lucra fără scanare, adăugați --unscanned-ok.
+563	Fișierul este suspect. Pentru a continua pe propriul risc, adăugați --unscanned-ok.
+564	Deschid antivirusul: decideți acolo ce faceți cu fișierul și porniți lucrul din nou.
+565	Antivirusul nu s-a deschis.
+566	Arhiva nu se scanează separat (așa e mai rapid): voi scana conținutul dezarhivat.
+567	Alege dosarul...
+568	Scanarea nu a reușit
+569	Microsoft Defender nu a putut scana:\n{0}\n\nCauza: {1}\n\nAsta NU înseamnă că fișierul este curat. Continuați fără scanare?
+570	Sigur continuați? Fișierul poate dăuna calculatorului.
+571	Șterge
+572	imaginea nu poate fi citită
+573	Nu s-a putut folosi imaginea: {0}
+574	Alege o imagine de fundal...
+575	Elimină imaginea
+576	Mai întâi așteptați sfârșitul sarcinii sau întrerupeți-o.
+577	Program de instalare GOG: jocul este în .bin (volume RAR), le dezarhivez fără a porni programul de instalare.
+578	Alături se află archives.cfg: repackul se dezarhivează cu motorul ISDone, fără program de instalare.
+579	Programul de instalare nu a funcționat. Pentru un repack ISDone încerc direct motorul lui.
+580	Imagini
+581	Fereastră nouă (Qt)
+582	Dezarhivarea .bin de la GOG nu a reușit. Nu pornesc programul de instalare, ca să nu apară cererea de drepturi.
+583	Dezarhivarea cu motorul ISDone nu a reușit. Programul de instalare al repackului nu pornește fără drepturi de administrator, de aceea nu încerc instalarea silențioasă (altfel ar apărea cereri UAC). Căutați cauza mai sus în jurnal: parola din archives.cfg, lista arhivelor, configurația arc*.ini, spațiul pe disc.
+584	Sigur continuați? Un fișier cu amenințare poate dăuna calculatorului.
+585	Amenințări:\n{0}\n\nFișiere:\n{1}\n\n„Șterge” elimină definitiv aceste fișiere. Închiderea ferestrei oprește lucrul și nu atinge nimic.
+586	În carantină
+587	Continuă oricum
+588	Program de instalare, arhivă sau program
+589	Dosar cu programul sau jocul
+590	Exe principal
+591	Programe (*.exe)
+592	Închide
+593	Fișier sau dosar:
+594	Animație fără cusur: sfârșitul trece lin în început
+595	Fundal animat (când nu există imagine)
+596	Versiunea veche
+597	Fereastra veche Tkinter: modul R, mai multe discuri
+598	Imagine
+599	Imagine animată
+600	Program principal:
+601	\n\nLucrul este în pauză.
+602	Gata.
+603	Nu a reușit. Detalii în jurnal.
+604	Opriți lucrul?
+605	Pornire:
+606	Transparența butoanelor, filelor și panourilor:
+607	Alege imaginea...
+608	Adaugă imagine animată...
+609	Aspectul fundalului animat:
+610	Valuri
+611	Pete de culoare
+612	Animație
+613	Unde se pune rezultatul
+614	\n\nFișiere:\n{0}\n\n„Șterge” elimină definitiv aceste fișiere.
+615	Comandă rapidă
+616	Creați pe desktop comanda rapidă „{0}”?
+617	Anulează lucrul
+618	Pauză: eliberați spațiu și apăsați „Continuă” în fereastră.
+619	Întrerupeți sarcina și ieșiți?
+620	Fișier...
+621	Dosar...
+622	Alege...
+623	Da
+624	Nu
+625	Microsoft Defender nu a putut scana:\n{0}\n\nCauza: {1}\n\nAsta NU înseamnă că fișierul este curat.
+626	Antivirusul consideră fișierul suspect:\n{0}\n\n
+627	Amenințări:\n
+628	Oprește
+629	nu este o animație sau fișierul nu poate fi citit
+630	Deschide antivirusul
+631	Continuă pe propriul risc
+632	Pune lângă joc
+633	Omite
+634	Creează
+635	Ieșire
+636	Continuă fără scanare
+637	Da, continuă
+638	Pornește oricum
+639	nu răspunde conform protocolului Portabilizer (lipsește câmpul protocol)
+640	versiunea de protocol {0} nu este acceptată (este necesară {1}-{2})
+641	antivirusul nu a putut scana
+642	nu a răspuns la --protocol ({0})
+643	răspunsul conține o versiune de protocol incorectă
+644	Antivirusul {0} a fost omis: {1}
+645	versiunea de protocol {0} nu este acceptată
+646	fără nume
+647	antivirusul nu a returnat rezultat (cod {0})
+648	antivirusul a răspuns cu codul {0}
+649	fișierul nu mai este la locul lui
+650	vezi antivirusul
+651	antivirusul nu a pornit: {0}
+652	compresia cab {0} nu este acceptată
+653	bloc MSZIP defect
+654	Nu s-a putut stabili ce fișiere să fie șterse: nu s-a șters nimic. Eliminați-le manual.
+655	Mutarea în carantină nu a reușit: deschideți „Securitate Windows” și rezolvați manual.
+656	Scanare {0}: {1}
+657	s-au găsit amenințări
+658	Defender a sărit peste fișier fără a-l scana
+659	Microsoft Defender nu a fost găsit
+660	fișierul nu mai este la locul lui (poate l-a eliminat deja antivirusul)
+661	Șters: {0}
+662	Defender nu a eliminat fișierul, este încă la locul lui: {0}
+663	Defender a eliminat fișierul: {0}. Verificați „Securitate Windows” > „Istoric de protecție”.
+664	Nu s-au găsit amenințări (aceasta nu garantează siguranța).
+665	Scanarea nu a reușit: {0}
+666	fișier nescanat
+667	fișier suspect
+668	AMENINȚĂRI GĂSITE: 
+669	  fișier: {0}
+670	Continui în ciuda amenințărilor, conform deciziei dvs.
+671	numele nu a fost recunoscut
+672	MpCmdRun nu a pornit: {0}
+673	Continui FĂRĂ scanare, conform deciziei dvs.
+674	FIȘIER SUSPECT: 
+675	Continui cu fișierul suspect, conform deciziei dvs.
+676	cod de ieșire {0}. {1}
+677	Patch de compatibilitate „{0}”: {1} - {2}
+678	Nu s-a găsit {0} lângă msi (se află pe discul {1}). Puneți-l lângă programul de instalare sau în dosarul vecin al discului {2}.
+679	Fișiere de pe disc: {0} mutate din {1} în {2}
+680	Cabinetul {0} (disc {1}) a fost găsit în {2} și conectat la programul de instalare.
+681	INI: nu s-a putut scrie {0} ({1})
+682	Patch {0}: nu s-a putut scrie ({1})
+683	Nu s-a putut conecta {0}: {1}
+684	GOG: 7-Zip nu a putut deschide arhiva din .bin.
+685	GOG: nu s-a putut citi ID-ul jocului din programul de instalare.
+686	GOG: programul de instalare nu conține ID-ul jocului, parola arhivei nu poate fi obținută.
+687	Legătura fizică nu poate fi creată, copiez {0} (va ocupa spațiu pe disc).
+688	GOG: nu s-au putut pregăti volumele: {0}
+689	lipsește fișierul data{0}.cab lângă data1.cab ({1})
+690	alături nu există data1.hdr / data1.cab InstallShield
+691	în cabinet nu s-au găsit fișiere de joc
+692	pe disc lipsesc fișierele care stau separat de cabinet ({0}): {1}. Copiați întregul disc, nu doar data1.cab și data2.cab
+693	Grupul {0}: fișierele au fost puse în dosarul {1} conform structurii cabinetului (presupunere: scriptul programului de instalare este criptat). Dacă jocul nu-și găsește fișierele, mutați-le manual.
+694	InstallShield {0}: fișiere de joc {1}, {2:.0f} MB; grupuri de instalare omise: 
+695	antetul InstallShield este prea scurt
+696	acesta nu este un antet InstallShield (lipsește semnătura ISc()
+697	InstallShield {0} nu este acceptat (sunt necesare versiunile 6-16)
+698	antetul nu are tabel de fișiere (este necesar data1.hdr lângă data1.cab)
+699	tabelul de fișiere InstallShield este deteriorat
+700	{0}: fișier obfuscat (FILE_OBFUSCATED), astfel de fișiere nu sunt încă acceptate
+701	data1.cab nu are antet: puneți alături data1.hdr
+702	{0} este mai scurt decât trebuie ({1} < {2} octeți): fișierul este împărțit între volume sau volumul nu este descărcat complet
+703	{0}: s-au obținut {1} octeți în loc de {2}
+704	{0}: suma de control MD5 nu corespunde (volum deteriorat?)
+705	{0}: fișierul extern nu a fost găsit lângă cabinet
+706	{0}: sfârșit neașteptat de volum
+707	{0}: bloc de date deteriorat
+708	Eroare: 
+709	{0}: eroare la dezarhivare ({1})
+710	Windows nu permite pornirea dezarhivatorului compilat (WinError 5, „Acces refuzat”): politica acestui calculator interzice rularea programelor noi și modificate. Dezarhivarea unui repack ISDone nu este posibilă aici: are nevoie atât de un dezarhivator proaspăt compilat, cât și de compresoare modificate, pe care o asemenea politică le blochează de asemenea. Creați dosarul portabil pe alt calculator fără această restricție și mutați-l aici.
+711	S-a potrivit configurația {0}: scrisă în {1} (CfgName), data viitoare va fi încercată prima.
+712	Extrag fișierele motorului cu innounp.
+713	innounp.exe nu a fost găsit, încerc innoextract: pentru motorul ISDone acest lucru nu a fost verificat.
+714	Avertisment: records.inf nu a fost găsit, dezarhivarea s-ar putea să nu meargă.
+715	csc.exe nu a fost găsit (.NET Framework 4 face parte din Windows): nu există cu ce compila C#.
+716	Compilarea dezarhivatorului nu a reușit.
+717	Dezarhivarea cu ISDone funcționează numai în Windows.
+718	Setările repackului: {0}
+719	Fișierul {0} nu există lângă programul de instalare: încerc fără parolă și cu toate .bin (aceasta e o presupunere). Dacă arhivele au parolă, puneți alături {1} cu $PasswordHex = '...' (hex) și $Archives = @('data.bin', ...).
+720	Lângă programul de instalare nu există fișiere .bin: nu e nimic de dezarhivat.
+721	Spațiu insuficient: pe disc sunt {0:.1f} GB, iar pentru dezarhivare sunt necesari circa {1:.1f} GB ({2} din mărimea arhivelor). FreeArc nu poate relua de la jumătate, deci e mai bine să eliberați spațiu sau să alegeți alt disc.
+722	Nu s-a putut scrie configurația în {0}: {1}
+723	Compresoare modificate pentru a funcționa fără drepturi de administrator: 
+724	Este necesar innounp.exe (puneți-l alături sau în tools/) sau innoextract.exe.
+725	. Prin urmare, nu este un repack ISDone sau fișierele nu au fost extrase complet.
+726	În {0}, PasswordHex este scris greșit (sunt necesare perechi de caractere hex, de ex. 03050304).
+727	Arhive negăsite: 
+728	Avertisment: calea {0} conține caractere nelatine. ISDone lucrează cu căi ANSI și s-ar putea să nu dezarhiveze cu chirilice sau alte caractere.
+729	Programul de instalare nu conține configurația arhivelor (arc.ini / arc,1.ini).
+730	Dezarhivez {0} arhive, configurația {1} ({2:.1f} GB de arhive, poate dura ore)...
+731	În programul de instalare nu s-au găsit fișierele motorului: 
+732	Memoria srep/lolz redusă (cls.ini), ca să nu umfle fișierul de paginare.
+733	ISDone a afișat o fereastră de eroare: dezarhivarea nu este considerată reușită.
+734	Motorul a raportat o metodă de compresie neacceptată: încerc următoarea configurație.
+735	Parola nu se potrivește. Verificați PasswordHex în {0}.
+736	Eșec după {0:.0f} s: așa se întâmplă cu o configurație greșită a arhivelor. Încerc următoarea (este o euristică, programul nu vede textul erorii ISDone).
+737	Dezarhivarea nu a reușit. Fișierele de lucru au rămas în 
+738	Mesajul motorului: 
+739	 (care conține $PasswordHex în hex) lângă programul de instalare sau în dosarul bin.
+740	Eșec după {0:.0f} s, nu mai sunt configurații. Cel mai des se întâmplă când arhivele au parolă și aceasta nu a fost dată: verificați 
+741	descriptorul de volum a încălcat dimensiunea sectorului
+742	\nGata: {0} ({1:.1f} MB)
+743	Dosarul nu a fost găsit: {0}
+744	Utilizare: python pzp_iso.py DOSAR IMAGINE.iso ETICHETĂ_VOLUM
+745	Fișierul imagine nu poate fi salvat în dosarul din care se creează.
+746	\nEroare:
+747	Nu s-a putut citi dosarul {0}: {1}
+748	Întrerupt.
+749	Fișierul {0} depășește 4 GB: formatul ISO 9660 nu permite așa ceva.
+750	Fișierul s-a modificat în timpul scrierii: {0}
+751	este necesară o imagine PNG
+752	cod Huffman nevalid
+753	arbore Huffman nevalid
+754	dimensiunea ferestrei 2^{0} nu este acceptată
+755	referință în afara ferestrei
+756	potrivirea traversează limita blocului
+757	tip de bloc LZX necunoscut
+758	nu este OLE2
+759	Sursa nu a fost găsită: {0}
+760	Discul {0}: iau dosarul {1}.
+761	Discul {0}: dezarhivez {1}.
+762	Discul {0}: pun fișierul {1}.
+763	Nu s-a putut dezarhiva {0}.
+764	(caractere neimprimabile)
+765	Parola a fost scrisă în {0}. Dacă nu se potrivește, corectați PasswordHex în acest fișier.
+766	Căutarea parolei: este necesar innounp.exe (puneți-l alături sau în tools/).
+767	Caut parola arhivelor în scriptul programului de instalare.
+768	Parola nu a fost găsită în scriptul programului de instalare: dezarhivarea va continua fără ea.
+769	Parola arhivelor găsită: {0} [HEX: {1}]
+770	Căutarea parolei: scriptul programului de instalare (CompiledCode) nu a fost extras.
+771	 (variantă bazată pe indicii indirecte, s-ar putea să nu se potrivească)
+772	  altă variantă: HEX {0}
+773	Nu s-a putut scrie {0} lângă programul de instalare: {1}
+774	Căutarea parolei: nu se poate citi {0}: {1}
+775	Șterge și începe
+776	Albastră (modelul Qt)
+777	Versiune radicală (risc).\n\nSursa nu rămâne: după o construire reușită SE ȘTERG fișierul sursă (toate volumele arhivei), dosarele sursă și celelalte discuri, precum și copiile temporare. Dosarul portabil se creează lângă sursă.\n\nȘtergerea are loc numai după verificare, rădăcina discului și dosarele utilizatorului nu se șterg niciodată. Dacă întrerupeți mutarea la mijloc, dosarul sursă va rămâne incomplet, iar ce s-a șters nu poate fi recuperat. Înaintea fiecărei porniri programul cere confirmare. 
+778	Această versiune este deja activată.
+779	Înlocuiește
+780	lipsește dosarul Data
+781	în Install.lua lipsește lista fișierelor
+782	VC++ 2005: nu este Windows, omit (puneți msvcr80.dll lângă joc dacă lipsește).
+783	lipsește Install.lua
+784	VC++ 2005: în Data nu există vcredist.zip cu runtime-ul necesar - omit.
+785	VC++ 2005: expand.exe a returnat codul {0}
+786	VC++ 2005 SP1: am pus {0} fișier(e) runtime lângă joc.
+787	VC++ 2005: fișierele necesare nu au fost găsite în arhiva runtime.
+788	VC++ 2005: runtime-ul nu a putut fi pregătit ({0})
+789	Install.lua.zip este gol
+790	zip gol
+791	Spațiu insuficient: sunt necesari circa {0} MB, liberi {1} MB
+792	: eroare ({0})
+793	Visual C++: {0} {1} ({2}) pus lângă joc, nu sunt necesare drepturi de administrator.
+794	Visual C++ {0} {1}: setul nu poate fi citit ({2})
+795	fișierul este mai scurt decât antetul
+796	este acceptat numai truecolor (tipurile 2 și 10)
+797	sunt acceptați 24 și 32 de biți
+798	dimensiune ciudată
+799	mai puține date decât este necesar
+800	RLE s-a întrerupt

@@ -494,3 +494,307 @@
 494	mapa
 495	datoteka
 496	Nije uspjelo, a za ovaj razlog nema gotovog savjeta. Razlog se obično nalazi u posljednjim redcima zapisnika iznad. Ako nije jasno, pošaljite portabilizer.log razvojnom programeru.
+497	{0} h {1} min
+498	{0} min {1} s
+499	{0} s
+500	Raspakiravanje (ISDone)
+501	instalacijski program sistemskih komponenti (mapa redist i sl.)
+502	U instaliranoj igri nije bilo fsgame.ltx (obično ga stvara skripta instalacijskog programa), pa je stvoren standardni: spremljene igre i zapisnici ići će u App\\_appdata_. Ako se igra požali na putanje, zamijenite ga datotekom iz instalirane kopije.
+503	fsgame.ltx zamijenjen je standardnim (prema vašoj kvačici): spremljene igre, postavke i zapisnici ići će u App\\_appdata_. Prijašnja datoteka spremljena je kao fsgame.ltx.orig.
+504	U fsgame.ltx putanja podataka igre (spremljene igre, postavke, zapisnici) vodila je na tuđe računalo ({0}): zamijenjena je s App\\_appdata_ pokraj igre. Izvornik je spremljen kao fsgame.ltx.orig.
+505	U fsgame.ltx nije bilo putanje podataka igre (dopisuje je instalacijski program): dodani su redci, spremljene igre, postavke i zapisnici bit će u App\\_appdata_. Izvornik je spremljen kao fsgame.ltx.orig.
+506	Igra na pogonu X-Ray s podrškom za DirectX 11: u _appdata_\\user.ltx odabran je renderer renderer_r4 (DirectX 11). Stari DirectX 9 renderer na nekim grafičkim karticama ne kompajlira shadere i igra se zatvara s greškom o grafičkoj kartici. Ako kartica ne podržava DirectX 10/11, zamijenite u toj datoteci redak s renderer renderer_r1.
+507	Igra na pogonu X-Ray: u _appdata_\\user.ltx zapisane su zadane kontrole. Bez toga bi tipke radile tek nakon pritiska na „Zadano“ u postavkama.
+508	Provjera na viruse
+509	Gotova mapa aplikacije: {0}. U njoj nema instalacijskog programa, kopiram u App.
+510	Kopiranje mape
+511	Kopirano datoteka: {0}.
+512	GOG: potrebni su innoextract i 7-Zip (7z.exe + 7z.dll).
+513	Nedostaju dijelovi instalacijskog programa: {0}. Preuzmite ih u istu mapu, inače će raspakiravanje ili instalacija stati na pola.
+514	Jezik igre: {0} (iz languages\\{1} u localization, to obično radi instalacijski program).
+515	fsgame.ltx zamijenjen standardnim (App\\_appdata_)
+516	stvoren fsgame.ltx (putanja spremljenih igara: App\\_appdata_)
+517	fsgame.ltx dopunjen putanjama spremljenih igara (App\\_appdata_)
+518	fsgame.ltx: podaci igre sada su u App\\_appdata_
+519	X-Ray: stvorena mapa podataka igre iz fsgame.ltx
+520	X-Ray: jezik igre stavljen u localization
+521	X-Ray: odabran renderer DirectX 11 (_appdata_\\user.ltx)
+522	X-Ray: zadane kontrole zapisane u _appdata_\\user.ltx
+523	UPOZORENJE: ovo je mapa projekta igre na Unreal Engineu, a pokraj nje nema mape Engine. Bez nje se igra zatvara odmah nakon pokretanja (u zapisniku Saved\\Logs bit će „Failed to load DLL ../../../Engine/...“). Kao izvor odaberite korijen builda: mapu u kojoj su Engine i mapa projekta jedna pokraj druge, ili njezinu arhivu.
+524	Unreal: nema mape Engine, igra se neće pokrenuti
+525	Povezan antivirus {0} (protokol {1}).
+526	gotova mapa aplikacije
+527	Navedite exe u polju 'Glavni exe' (putanja unutar mape, npr. bin\\game.exe) i pokrenite ponovno.
+528	--on-threat prihvaća: stop, delete, quarantine, continue
+529	--on-threat=continue zahtijeva i --yes. Ništa nije učinjeno.
+530	  Ukupno: {0}
+531	 (manji su od ostalih dijelova). Preuzmite ih ponovno.
+532	fsgame.ltx nije stvoren: {0}
+533	fsgame.ltx nije zamijenjen: {0}
+534	fsgame.ltx nije ispravljen: {0}
+535	fsgame.ltx nije dopunjen: {0}
+536	Upozorenje: mapa localization je prazna, a u igri nisu pronađeni jezici. Ako se igra ne pokrene ili bude bez teksta i glasova, izvor je nepotpun.
+537	Jezik igre nije instaliran: {0}
+538	 Postoje i: {0} - za promjenu zamijenite datoteke u localization.
+539	Mapa podataka igre iz fsgame.ltx nije postojala, stvorena je: {0}. Bez nje se pogon X-Ray zatvara s greškom path_exist($app_data_root$).
+540	Mapa podataka igre nije stvorena: {0}
+541	user.ltx s rendererom DirectX 11 nije stvoren: {0}
+542	Zadane kontrole nisu zapisane u user.ltx: {0}
+543	Nije uspjelo stvaranje Install_redist.bat: {0}
+544	Radi praktičnosti stvoren je Install_redist.bat: tiho će instalirati pronađene komponente (pokrenite kao administrator, jednom na računalu s igrom).
+545	Mapa projekta Unreal Engine: pokraj je pronađena Engine ({0}), uzimam i nju. Struktura u App: {1}\\ i Engine\\.
+546	Nije uspjelo kopiranje {0}: {1}
+547	Zaustavljeno provjerom na viruse: {0}. Ne pokrećite ništa iz rezultata.
+548	provjera na viruse: {0}
+549	Vrijeme po fazama:
+550	Prazne datoteke dijelova: 
+551	Čini se da nisu preuzete do kraja: 
+552	Razlog: 
+553	U X-Ray igri nema zasebne datoteke default_controls.ltx (podaci su vjerojatno u gamedata.db*). Ako pri prvom pokretanju tipke ne rade, jednom otvorite Postavke → Kontrole i pritisnite „Zadano“.
+554	U mapi nema instalacijskog programa (msi, Inno, NSIS, WiX) niti ijednog exe: nema se što sastaviti. Dajte instalacijski program, arhivu ili mapu s gotovim programom.
+555	Odaberite mapu s programom ili igrom
+556	X-Ray: zamijeni fsgame.ltx standardnim (ako se igra ne pokreće zbog putanja)
+557	Sumnjiva datoteka
+558	Antivirus smatra datoteku sumnjivom:\n{0}\n\n{1}\n\nDa - otvori antivirus i riješi ondje (rad će se zaustaviti).\nNe - nastavi na vlastitu odgovornost.\nOdustani - zaustavi rad.
+559	Pronađene su prijetnje
+560	Veličina sučelja:
+561	Prozirnost prozora:
+562	Za rad bez provjere dodajte --unscanned-ok.
+563	Datoteka je sumnjiva. Za nastavak na vlastitu odgovornost dodajte --unscanned-ok.
+564	Otvaram antivirus: ondje odlučite što s datotekom i ponovno pokrenite rad.
+565	Antivirus se nije otvorio.
+566	Arhiva se ne provjerava zasebno (tako je brže): provjerit ću raspakirano.
+567	Odaberi mapu...
+568	Provjera nije uspjela
+569	Microsoft Defender nije mogao provjeriti:\n{0}\n\nRazlog: {1}\n\nTo NE znači da je datoteka čista. Nastaviti bez provjere?
+570	Sigurno nastaviti? Datoteka može naštetiti računalu.
+571	Izbriši
+572	slika se ne može pročitati
+573	Nije uspjela upotreba slike: {0}
+574	Odaberi sliku za pozadinu...
+575	Ukloni sliku
+576	Najprije pričekajte kraj zadatka ili ga prekinite.
+577	GOG instalacijski program: igra je u .bin (RAR volumeni), raspakiravam ih bez pokretanja instalacijskog programa.
+578	Pokraj je archives.cfg: repack se raspakirava pogonom ISDone, bez instalacijskog programa.
+579	Instalacijski program nije uspio. Za ISDone repack izravno pokušavam s njegovim pogonom.
+580	Slike
+581	Novi prozor (Qt)
+582	Nije uspjelo raspakiravanje GOG .bin datoteka. Ne pokrećem instalacijski program kako ne bi bilo zahtjeva za dopuštenja.
+583	Raspakiravanje pogonom ISDone nije uspjelo. Instalacijski program repacka ne pokreće se bez administratorskih prava, pa ne pokušavam tihu instalaciju (inače bi iskakali UAC zahtjevi). Razlog potražite iznad u zapisniku: lozinka u archives.cfg, popis arhiva, konfiguracija arc*.ini, prostor na disku.
+584	Sigurno nastaviti? Datoteka s prijetnjom može naštetiti računalu.
+585	Prijetnje:\n{0}\n\nDatoteke:\n{1}\n\n„Izbriši“ trajno briše te datoteke. Zatvaranje prozora zaustavlja rad i ništa ne dira.
+586	U karantenu
+587	Ipak nastavi
+588	Instalacijski program, arhiva ili program
+589	Mapa s programom ili igrom
+590	Glavni exe
+591	Programi (*.exe)
+592	Zatvori
+593	Datoteka ili mapa:
+594	Animacija bez šava: kraj glatko prelazi u početak
+595	Pokretna pozadina (kad nema slike)
+596	Stara verzija
+597	Stari Tkinter prozor: način R, više diskova
+598	Slika
+599	Animirana slika
+600	Glavni program:
+601	\n\nRad je pauziran.
+602	Gotovo.
+603	Nije uspjelo. Pojedinosti su u zapisniku.
+604	Zaustaviti rad?
+605	Pokretanje:
+606	Prozirnost gumba, kartica i ploča:
+607	Odaberi sliku...
+608	Dodaj animiranu sliku...
+609	Izgled pokretne pozadine:
+610	Valovi
+611	Šarene mrlje
+612	Animacija
+613	Kamo spremiti rezultat
+614	\n\nDatoteke:\n{0}\n\n„Izbriši“ trajno briše te datoteke.
+615	Prečac
+616	Stvoriti prečac „{0}“ na radnoj površini?
+617	Otkaži rad
+618	Pauza: oslobodite prostor i pritisnite „Nastavi“ u prozoru.
+619	Prekinuti zadatak i izaći?
+620	Datoteka...
+621	Mapa...
+622	Odaberi...
+623	Da
+624	Ne
+625	Microsoft Defender nije mogao provjeriti:\n{0}\n\nRazlog: {1}\n\nTo NE znači da je datoteka čista.
+626	Antivirus smatra datoteku sumnjivom:\n{0}\n\n
+627	Prijetnje:\n
+628	Zaustavi
+629	ovo nije animacija ili se datoteka ne može pročitati
+630	Otvori antivirus
+631	Nastavi na vlastitu odgovornost
+632	Stavi pokraj igre
+633	Preskoči
+634	Stvori
+635	Izađi
+636	Nastavi bez provjere
+637	Da, nastavi
+638	Ipak započni
+639	ne odgovara po protokolu Portabilizera (nema polja protocol)
+640	verzija protokola {0} nije podržana (potrebna je {1}-{2})
+641	antivirus nije mogao provjeriti
+642	nije odgovorio na --protocol ({0})
+643	neispravna verzija protokola u odgovoru
+644	Antivirus {0} preskočen: {1}
+645	verzija protokola {0} nije podržana
+646	bez naziva
+647	antivirus nije vratio rezultat (kod {0})
+648	antivirus je odgovorio kodom {0}
+649	datoteka nije na mjestu
+650	pogledajte antivirus
+651	antivirus se nije pokrenuo: {0}
+652	cab kompresija {0} nije podržana
+653	loš MSZIP blok
+654	Nije uspjelo utvrditi koje datoteke izbrisati: ništa nije izbrisano. Uklonite ih ručno.
+655	Stavljanje u karantenu nije uspjelo: otvorite „Sigurnost u sustavu Windows“ i riješite ručno.
+656	Provjera {0}: {1}
+657	pronađene su prijetnje
+658	Defender je preskočio datoteku bez provjere
+659	Microsoft Defender nije pronađen
+660	datoteka nije na mjestu (možda ju je antivirus već uklonio)
+661	Izbrisano: {0}
+662	Defender nije uklonio datoteku, još je na mjestu: {0}
+663	Defender je uklonio datoteku: {0}. Provjerite „Sigurnost u sustavu Windows“ > „Povijest zaštite“.
+664	Prijetnje nisu pronađene (to nije jamstvo sigurnosti).
+665	Provjera nije uspjela: {0}
+666	datoteka nije provjerena
+667	sumnjiva datoteka
+668	PRONAĐENE SU PRIJETNJE: 
+669	  datoteka: {0}
+670	Nastavljam unatoč prijetnjama prema vašoj odluci.
+671	naziv nije prepoznat
+672	MpCmdRun se nije pokrenuo: {0}
+673	Nastavljam BEZ provjere prema vašoj odluci.
+674	SUMNJIVA DATOTEKA: 
+675	Nastavljam sa sumnjivom datotekom prema vašoj odluci.
+676	izlazni kod {0}. {1}
+677	Zakrpa za kompatibilnost „{0}“: {1} - {2}
+678	{0} nije pronađen pokraj msi (nalazi se na disku {1}). Stavite ga pokraj instalacijskog programa ili u susjednu mapu diska {2}.
+679	Datoteke s diska: preneseno {0} kom. iz {1} u {2}
+680	Kabinet {0} (disk {1}) pronađen je u {2} i povezan s instalacijskim programom.
+681	INI: nije uspio zapis {0} ({1})
+682	Zakrpa {0}: zapis nije uspio ({1})
+683	Nije uspjelo povezivanje {0}: {1}
+684	GOG: 7-Zip nije mogao otvoriti arhivu iz .bin.
+685	GOG: nije uspjelo čitanje ID-a igre iz instalacijskog programa.
+686	GOG: u instalacijskom programu nema ID-a igre, lozinka za arhivu ne može se dobiti.
+687	Čvrsta veza ne može se stvoriti, kopiram {0} (zauzet će prostor na disku).
+688	GOG: nije uspjela priprema volumena: {0}
+689	nema datoteke data{0}.cab pokraj data1.cab ({1})
+690	pokraj nema InstallShield data1.hdr / data1.cab
+691	u kabinetu nisu pronađene datoteke igre
+692	na disku nema datoteka koje su odvojene od kabineta ({0}): {1}. Kopirajte cijeli disk, a ne samo data1.cab i data2.cab
+693	Grupa {0}: datoteke su stavljene u mapu {1} prema strukturi kabineta (pretpostavka: skripta instalacijskog programa je šifrirana). Ako igra ne nalazi svoje datoteke, premjestite ih ručno.
+694	InstallShield {0}: datoteka igre {1}, {2:.0f} MB; preskočene grupe instalacijskog programa: 
+695	InstallShield zaglavlje je prekratko
+696	ovo nije InstallShield zaglavlje (nema potpisa ISc()
+697	InstallShield {0} nije podržan (potrebne su verzije 6-16)
+698	u zaglavlju nema tablice datoteka (potrebna je datoteka data1.hdr pokraj data1.cab)
+699	InstallShield tablica datoteka je oštećena
+700	{0}: datoteka je „zamagljena“ (FILE_OBFUSCATED), takve još nisu podržane
+701	u data1.cab nema zaglavlja: stavite pokraj data1.hdr
+702	{0} je kraći nego što treba ({1} < {2} bajtova): datoteka je podijeljena između volumena ili volumen nije preuzet do kraja
+703	{0}: dobiveno {1} bajtova umjesto {2}
+704	{0}: MD5 kontrolni zbroj ne odgovara (volumen oštećen?)
+705	{0}: vanjska datoteka nije pronađena pokraj kabineta
+706	{0}: neočekivan kraj volumena
+707	{0}: oštećen blok podataka
+708	Greška: 
+709	{0}: greška pri raspakiravanju ({1})
+710	Windows ne dopušta pokretanje kompajliranog raspakivača (WinError 5, „Pristup je odbijen“): na ovom računalu pravilo zabranjuje pokretanje novih i izmijenjenih programa. Raspakiravanje ISDone repacka ovdje nije moguće: trebaju mu svježe kompajliran raspakivač i prerađeni kompresori, koje takvo pravilo također blokira. Napravite prijenosnu mapu na drugom računalu bez takve zabrane i prebacite je ovamo.
+711	Odgovara konfiguracija {0}: zapisana je u {1} (CfgName), sljedeći put isprobava se prva.
+712	Datoteke pogona vadim pomoću innounp.
+713	innounp.exe nije pronađen, pokušavam s innoextract: za pogon ISDone to nije provjereno.
+714	Upozorenje: records.inf nije pronađen, raspakiravanje možda neće uspjeti.
+715	csc.exe nije pronađen (.NET Framework 4 dio je sustava Windows): nema čime kompajlirati C#.
+716	Kompajliranje raspakivača nije uspjelo.
+717	ISDone raspakiravanje radi samo u sustavu Windows.
+718	Postavke repacka: {0}
+719	Datoteke {0} nema pokraj instalacijskog programa: pokušavam bez lozinke i sa svim .bin (to je pretpostavka). Ako su arhive pod lozinkom, stavite pokraj {1} s $PasswordHex = '...' (hex) i $Archives = @('data.bin', ...).
+720	Pokraj instalacijskog programa nema .bin datoteka: nema se što raspakirati.
+721	Nema dovoljno prostora: na disku je {0:.1f} GB, a za raspakiravanje treba oko {1:.1f} GB ({2} veličine arhiva). FreeArc ne može nastaviti od sredine, pa je bolje osloboditi prostor ili odabrati drugi disk.
+722	Nije uspio zapis konfiguracije u {0}: {1}
+723	Kompresori su prerađeni da rade bez administratora: 
+724	Potreban je innounp.exe (stavite ga pokraj ili u tools/) ili innoextract.exe.
+725	. Dakle, ovo nije ISDone repack ili datoteke nisu izvađene u cijelosti.
+726	U {0} PasswordHex je neispravno zapisan (potrebni su parovi hex znakova, npr. 03050304).
+727	Arhive nisu pronađene: 
+728	Upozorenje: u putanji {0} ima nelatiničnih znakova. ISDone radi s ANSI putanjama i s ćirilicom i drugim znakovima možda neće raspakirati.
+729	U instalacijskom programu nema konfiguracije arhiva (arc.ini / arc,1.ini).
+730	Raspakiravam arhive: {0}, konfiguracija {1} ({2:.1f} GB arhiva, ovo može trajati satima)...
+731	U instalacijskom programu nisu pronađene datoteke pogona: 
+732	Memorija za srep/lolz smanjena je (cls.ini) da se ne bi napuhala straničnu datoteku.
+733	ISDone je prikazao prozor s greškom: raspakiravanje se ne smatra uspješnim.
+734	Pogon je javio nepodržanu metodu kompresije: pokušavam sa sljedećom konfiguracijom.
+735	Lozinka ne odgovara. Provjerite PasswordHex u {0}.
+736	Neuspjeh nakon {0:.0f} s: tako biva pri pogrešnoj konfiguraciji arhiva. Pokušavam sa sljedećom (to je heuristika, program ne vidi tekst ISDone greške).
+737	Raspakiravanje nije uspjelo. Radne datoteke ostavljene su u 
+738	Poruka pogona: 
+739	 (s $PasswordHex u hex) pokraj instalacijskog programa ili u mapi bin.
+740	Neuspjeh nakon {0:.0f} s, nema više konfiguracija. Najčešće se to događa kad su arhive pod lozinkom, a ona nije zadana: provjerite 
+741	deskriptor volumena premašio je veličinu sektora
+742	\nGotovo: {0} ({1:.1f} MB)
+743	Mapa nije pronađena: {0}
+744	Upotreba: python pzp_iso.py MAPA SLIKA.iso OZNAKA_VOLUMENA
+745	Datoteka slike ne može se spremiti unutar mape od koje se izrađuje.
+746	\nGreška:
+747	Nije uspjelo čitanje mape {0}: {1}
+748	Prekinuto.
+749	Datoteka {0} veća je od 4 GB: format ISO 9660 to ne može primiti.
+750	Datoteka se promijenila tijekom zapisivanja: {0}
+751	potrebna je PNG slika
+752	neispravan Huffmanov kod
+753	neispravno Huffmanovo stablo
+754	veličina prozora 2^{0} nije podržana
+755	referenca izvan prozora
+756	podudaranje prelazi granicu bloka
+757	nepoznata vrsta LZX bloka
+758	nije OLE2
+759	Izvor nije pronađen: {0}
+760	Disk {0}: uzimam mapu {1}.
+761	Disk {0}: raspakiravam {1}.
+762	Disk {0}: stavljam datoteku {1}.
+763	Nije uspjelo raspakiravanje {0}.
+764	(znakovi koji se ne mogu ispisati)
+765	Lozinka je zapisana u {0}. Ako ne bude odgovarala, ispravite PasswordHex u toj datoteci.
+766	Traženje lozinke: potreban je innounp.exe (stavite ga pokraj ili u tools/).
+767	Tražim lozinku arhiva u skripti instalacijskog programa.
+768	Lozinka nije pronađena u skripti instalacijskog programa: raspakiravanje će ići bez nje.
+769	Pronađena je lozinka arhiva: {0} [HEX: {1}]
+770	Traženje lozinke: skripta instalacijskog programa (CompiledCode) nije izvađena.
+771	 (varijanta prema neizravnim znakovima, možda neće odgovarati)
+772	  druga varijanta: HEX {0}
+773	Nije uspio zapis {0} pokraj instalacijskog programa: {1}
+774	Traženje lozinke: {0} se ne može pročitati: {1}
+775	Izbriši i započni
+776	Plava (Qt uzorak)
+777	Radikalna verzija (rizik).\n\nIzvor ne ostaje: nakon uspješnog sastavljanja BRIŠU SE izvorna datoteka (svi volumeni arhive), izvorne mape i više diskova te privremene kopije. Prijenosna mapa stvara se pokraj izvora.\n\nBrisanje se obavlja tek nakon provjere, korijen diska i korisničke mape nikad se ne brišu. Ako prekinete premještanje na pola, izvorna mapa ostat će nepotpuna, a izbrisano se ne može vratiti. Prije svakog pokretanja program traži potvrdu. 
+778	Ta je verzija već uključena.
+779	Zamijeni
+780	nema mape Data
+781	u Install.lua nema popisa datoteka
+782	VC++ 2005: nije Windows, preskačem (stavite msvcr80.dll pokraj igre ako ga nema).
+783	nema Install.lua
+784	VC++ 2005: u Data nema vcredist.zip s potrebnim okruženjem - preskačem.
+785	VC++ 2005: expand.exe vratio je kod {0}
+786	VC++ 2005 SP1: datoteke okruženja stavljene pokraj igre: {0}.
+787	VC++ 2005: potrebne datoteke nisu pronađene u arhivi okruženja.
+788	VC++ 2005: nije uspjela priprema okruženja ({0})
+789	Install.lua.zip je prazan
+790	prazan zip
+791	Nema dovoljno prostora: potrebno je oko {0} MB, slobodno {1} MB
+792	: greška ({0})
+793	Visual C++: {0} {1} ({2}) stavljen je pokraj igre, administratorska prava nisu potrebna.
+794	Visual C++ {0} {1}: komplet se ne može pročitati ({2})
+795	datoteka je kraća od zaglavlja
+796	podržan je samo truecolor (tip 2 i 10)
+797	podržana su 24 i 32 bita
+798	čudna veličina
+799	podataka je manje nego što treba
+800	RLE se prekinuo

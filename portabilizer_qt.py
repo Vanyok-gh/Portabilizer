@@ -112,11 +112,11 @@ class Window(QWidget):
                 ("Куда:", self.dst, (("Выбрать...", self.pick_dst),)),
                 ("Главный exe:", self.main_exe, (("Выбрать...", self.pick_exe),)))
         for row, (name, edit, buttons) in enumerate(rows):
-            g.addWidget(QLabel(name), row, 0)
+            g.addWidget(QLabel(P.tr(name)), row, 0)
             g.addWidget(edit, row, 1)
             box = QHBoxLayout()
             for text, slot in buttons:
-                b = QPushButton(text)
+                b = QPushButton(P.tr(text))
                 b.clicked.connect(slot)
                 box.addWidget(b)
             g.addLayout(box, row, 2)
@@ -138,7 +138,7 @@ class Window(QWidget):
             opts.addWidget(box, i // 2, i % 2)
         g.addLayout(opts, 5, 0, 1, 3)
         buttons = QHBoxLayout()
-        self.start_btn, self.cancel_btn = QPushButton("Сделать портативным"), QPushButton("Прервать")
+        self.start_btn, self.cancel_btn = QPushButton(P.tr("Сделать портативным")), QPushButton(P.tr("Прервать"))
         self.start_btn.clicked.connect(self.start)
         self.cancel_btn.clicked.connect(self.cancel)
         self.cancel_btn.setEnabled(False)
@@ -432,23 +432,23 @@ class Window(QWidget):
 
     # ------------------------------------------------------------ выбор путей
     def pick_file(self):
-        path, _ = QFileDialog.getOpenFileName(self, "Установщик, архив или программа")
+        path, _ = QFileDialog.getOpenFileName(self, P.tr("Установщик, архив или программа"))
         if path:
             self.src.setText(path)
             self.dst.setText(self.dst.text() or str(Path(path).parent))
 
     def pick_folder(self):
-        path = QFileDialog.getExistingDirectory(self, "Папка с программой или игрой")
+        path = QFileDialog.getExistingDirectory(self, P.tr("Папка с программой или игрой"))
         if path:
             old = self.src.text().strip()
             self.src.setText(f"{old}{P.SOURCES_SEP}{path}" if self.radical and old and Path(old.split(P.SOURCES_SEP)[0]).is_dir() else path)
             self.dst.setText(self.dst.text() or str(Path(path).parent))
 
     def pick_dst(self):
-        self.dst.setText(QFileDialog.getExistingDirectory(self, "Куда сложить результат") or self.dst.text())
+        self.dst.setText(QFileDialog.getExistingDirectory(self, P.tr("Куда сложить результат")) or self.dst.text())
 
     def pick_exe(self):
-        path, _ = QFileDialog.getOpenFileName(self, "Главный exe", "", "Программы (*.exe)")
+        path, _ = QFileDialog.getOpenFileName(self, P.tr("Главный exe"), "", P.tr("Программы (*.exe)"))
         if path:
             self.main_exe.setText(path)
 
@@ -503,11 +503,11 @@ class Window(QWidget):
     def question(self, title, text, buttons, default):
         """Окно с кнопками. buttons: [(надпись, ответ)]. Закрытие окна даёт default."""
         box = QMessageBox(self)
-        box.setWindowTitle(title)
+        box.setWindowTitle(P.trx(title))
         box.setTextFormat(Qt.PlainText)
-        box.setText(text)
-        made = {box.addButton(label, QMessageBox.ActionRole): value for label, value in buttons}
-        closer = box.addButton("Закрыть", QMessageBox.RejectRole)
+        box.setText(P.trx(text))
+        made = {box.addButton(P.trx(label), QMessageBox.ActionRole): value for label, value in buttons}
+        closer = box.addButton(P.tr("Закрыть"), QMessageBox.RejectRole)
         box.setEscapeButton(closer)
         box.exec()
         return made.get(box.clickedButton(), default)
@@ -548,7 +548,7 @@ class Window(QWidget):
     def choose_exe(self, options):
         def ask():
             labels = [label for label, _path in options]
-            label, ok = QInputDialog.getItem(self, "Какую программу запускать?", "Главная программа:",
+            label, ok = QInputDialog.getItem(self, P.tr("Какую программу запускать?"), P.tr("Главная программа:"),
                                              labels, 0, False)
             return dict(options).get(label) if ok else None
         return self.bridge.ask(ask)
@@ -569,7 +569,7 @@ class Window(QWidget):
         elif choice == "cancel":
             job.cancel()
         else:
-            self.status.setText("Пауза: освободите место и нажмите «Продолжить» в окне.")
+            self.status.setText(P.tr("Пауза: освободите место и нажмите «Продолжить» в окне."))
             QTimer.singleShot(15000, lambda: self.job is job and job.paused and self.low_space(job, text))
 
     # ------------------------------------------------------------ работа
@@ -670,7 +670,7 @@ class Window(QWidget):
         job = self.job
         if not job:
             return
-        self.status.setText(str(job.stage or ""))
+        self.status.setText(P.trx(str(job.stage or "")))
         if job.progress is None:
             self.bar.setRange(0, 0)
         else:
@@ -683,7 +683,7 @@ class Window(QWidget):
         self.cancel_btn.setEnabled(False)
         self.bar.setRange(0, 100)
         self.bar.setValue(100 if ok else 0)
-        self.status.setText("Готово." if ok else "Не получилось. Подробности в журнале.")
+        self.status.setText(P.tr("Готово.") if ok else P.tr("Не получилось. Подробности в журнале."))
         self.history_tab.refresh()
 
     def cancel(self):
