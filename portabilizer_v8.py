@@ -1250,16 +1250,46 @@ def digitize_disc_game(msi: Path, app: Path, target: Path, log, job=None, info=N
     return did
 
 
+def innounp_extract(tool: str, setup: Path, out: Path, log, job=None) -> bool:
+    """Inno Setup новее, чем понимает innoextract: распаковка через innounp 2.x. Он кладёт файлы программы
+    в папку {app}, они переносятся в out. Временные файлы установщика ({tmp}) и скрипт не нужны."""
+    tmp = out / "_innounp"
+    shutil.rmtree(tmp, ignore_errors=True)
+    try:
+        # -b: не задавать вопросов (пароль, следующий диск), -y: перезаписывать без вопросов
+        ok = run([tool, "-x", "-b", "-y", f"-d{tmp}", str(setup)], log, job=job)
+        app = tmp / "{app}"
+        if not ok or not app.is_dir():
+            return False
+        rest = [p for p in tmp.iterdir() if p.is_dir() and p.name not in ("{app}", "{tmp}")]
+        for item in list(app.iterdir()) + rest:
+            if not (out / item.name).exists():
+                shutil.move(str(item), str(out / item.name))
+        return True
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def extract(exe: Path, kind: str, out: Path, log, job=None) -> bool:
     out.mkdir(parents=True, exist_ok=True)
     if job:
         job.stage = "Распаковка"
     if kind == "inno":
         tool = find_tool("innoextract.exe", "innoextract")
-        if not tool:
+        newer = find_tool("innounp2.exe")
+        if not tool and not newer:
             log("Нужен innoextract.exe (положите рядом или в tools/).")
             return False
-        ok = run([tool, "-e", "-d", str(out), str(exe)], log, job=job)
+        before = set(out.iterdir())
+        ok = bool(tool) and run([tool, "-e", "-d", str(out), str(exe)], log, job=job)
+        if not ok and newer:
+            for item in set(out.iterdir()) - before:       # остатки неудачной попытки
+                if item.is_dir():
+                    shutil.rmtree(item, ignore_errors=True)
+                else:
+                    item.unlink()
+            log("innoextract не справился, пробую innounp.")
+            return innounp_extract(newer, exe, out, log, job)
         app = out / "app"          # innoextract кладёт файлы в app/
         if ok and app.is_dir():
             for item in app.iterdir():
@@ -4303,7 +4333,7 @@ def portabilize(exe_path, out_root, log, mode="auto", manual_exe="", job=None, h
 
 # ------------------------------------------------------------------ проверка новой версии
 
-APP_VERSION = "11.9"
+APP_VERSION = "11.10"
 UPDATE_URL = "https://api.github.com/repos/Vanyok-gh/Portabilizer/releases"
 
 

@@ -133,5 +133,6 @@ Python, когда он установлен и рядом (или в папке
 2. Создать тег `vX.Y` (Releases -> Draft a new release -> новый тег -> Publish, либо `git tag vX.Y && git push --tags`).
 3. GitHub сам соберёт `Portabilizer.exe` (`.github/workflows/release-portabilizer.yml`) и создаст релиз с описанием из CHANGELOG.
 
-Локальная сборка: `build.bat` (нужны Python, `7z.exe` + `7z.dll` рядом, по желанию `innoextract.exe` и `innounp.exe`). Наборы библиотек
+Локальная сборка: `build.bat` (нужны Python, `7z.exe` + `7z.dll` рядом, по желанию `innoextract.exe`, `innounp.exe` и `innounp2.exe`;
+`innounp2.exe` это innounp 2.71.4 (GPL, [сайт проекта](https://rathlev-home.de/tools/download/innounp.htm)), запасной распаковщик для новых Inno Setup). Наборы библиотек
 для папки `dx` собирает `tools\collect_redist.bat`.
