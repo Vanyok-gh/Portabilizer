@@ -26,7 +26,7 @@ jobs:
       - name: Build
         shell: pwsh
         run: |
-          $add = @("--add-binary","7z.exe;.","--add-binary","7z.dll;.","--add-binary","innoextract.exe;.","--add-binary","innounp.exe;.","--add-data","dx;dx")
+          $add = @("--add-binary","7z.exe;.","--add-binary","7z.dll;.","--add-binary","innoextract.exe;.","--add-binary","innounp.exe;.","--add-binary","innounp2.exe;.","--add-data","dx;dx")
           python -m PyInstaller --noconfirm --clean --onefile --windowed --name Portabilizer --hidden-import portabilizer_qt --hidden-import pzp_qt_history --hidden-import pzp_qt_look --hidden-import pzp_qt_tabs --exclude-module PySide6.QtWebEngineCore --exclude-module PySide6.QtQml --exclude-module PySide6.QtQuick --exclude-module PySide6.Qt3DCore --exclude-module PySide6.QtMultimedia --icon "assets\portabilizer.ico" @add portabilizer_v8.py
       - name: Pack
         shell: pwsh
@@ -42,7 +42,7 @@ jobs:
           # исходники для запуска через Python, если компьютер блокирует exe: bat ищет их в папке source рядом
           $s = "$n\source"
           New-Item -ItemType Directory $s | Out-Null
-          Copy-Item *.py, 7z.exe, 7z.dll, innoextract.exe, innounp.exe, Portabilizer-py.bat, Portabilizer-qt.bat $s\
+          Copy-Item *.py, 7z.exe, 7z.dll, innoextract.exe, innounp.exe, innounp2.exe, Portabilizer-py.bat, Portabilizer-qt.bat $s\
           foreach ($d in "dx", "lang", "themes", "assets") { Copy-Item $d "$s\$d" -Recurse }
           Compress-Archive -Path $n -DestinationPath "$n.zip"
       - name: Publish release
