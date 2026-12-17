@@ -1957,9 +1957,18 @@ def dotnet_present(name: str, version: str, target: Path, program_files=None) ->
     return False
 
 
-def dotnet_check(main: Path, target: Path, log, program_files=None):
-    """Если программе нужен .NET, которого нет, создаёт Install_dotnet.bat/.ps1 и пишет подсказку."""
-    missing = [(n, v) for n, v in needed_dotnet(main)
+DOTNET_INSTALLER_RE = re.compile(r"(?i)^(windowsdesktop-runtime|aspnetcore-runtime|dotnet-runtime|dotnet-sdk)-\d.*\.exe$")
+
+
+def dotnet_check(main: Path, target: Path, log, program_files=None, runner=None):
+    """Если программе нужен .NET, которого нет, создаёт Install_dotnet.bat/.ps1.
+
+    runner(ps1) - необязательно: сразу запускает скрипт. Не вышло - остаётся подсказка."""
+    wanted = needed_dotnet(main)
+    # Desktop и ASP.NET лежат поверх базового рантайма: без него нет и dotnet.exe
+    base = [("Microsoft.NETCore.App", v) for n, v in wanted
+            if n in ("Microsoft.WindowsDesktop.App", "Microsoft.AspNetCore.App")]
+    missing = [(n, v) for n, v in base + wanted
                if not dotnet_present(n, v, target, program_files)]
     if not missing:
         return []
@@ -1970,13 +1979,14 @@ def dotnet_check(main: Path, target: Path, log, program_files=None):
         if not arg or not major.isdigit() or (arg, major) in seen:
             continue
         seen.add((arg, major))
+        arch = " -Architecture x86" if analyze_exe(main)["arch"] == "x86" else ""
         lines.append(f"& .\\dotnet-install.ps1 -Runtime {arg} -Channel {major}.0 "
-                     "-InstallDir (Join-Path $PSScriptRoot 'dotnet') -NoPath")
+                     "-InstallDir (Join-Path $PSScriptRoot 'dotnet') -NoPath" + arch)
     if not lines:
         return missing
     ps = ("$ErrorActionPreference = 'Stop'\n"
           "Set-Location -LiteralPath $PSScriptRoot\n"
-          "Invoke-WebRequest https://dot.net/v1/dotnet-install.ps1 -OutFile dotnet-install.ps1\n"
+          "Invoke-WebRequest https://dot.net/v1/dotnet-install.ps1 -OutFile dotnet-install.ps1 -UseBasicParsing\n"
           + "\n".join(lines) + "\n"
           "Remove-Item dotnet-install.ps1\n")
     bat = ("@echo off\nchcp 65001 >nul\n"
@@ -1988,7 +1998,14 @@ def dotnet_check(main: Path, target: Path, log, program_files=None):
     except OSError as e:
         log(f"Не удалось создать Install_dotnet.bat: {e}")
         return missing
-    need = ", ".join(f"{n} {v}" for n, v in missing)
+    need = ", ".join(dict.fromkeys(f"{n} {v}" for n, v in missing))
+    if runner:
+        log(f"Нужен .NET ({need}), скачиваю в папку dotnet рядом с программой...")
+        if runner(Path(target) / "Install_dotnet.ps1") and not [
+                1 for n, v in missing if not dotnet_present(n, v, target, program_files)]:
+            log(".NET установлен в папку dotnet, Launch.bat подхватит его сам.")
+            return []
+        log("Скачать .NET не получилось (нет сети или скрипт заблокирован).")
     log(f"Нужен .NET ({need}) для {main.name}, а на этом компьютере его не нашлось. "
         "Запустите Install_dotnet.bat в папке результата: он скачает рантайм в папку dotnet "
         "внутри портативной копии (права администратора не нужны), Launch.bat подхватит его сам.")
@@ -3341,7 +3358,16 @@ def finish(target: Path, app: Path, main: Path, log, info=None, direct_unreal=Tr
             "закрывается сразу после запуска (в логе Saved\\Logs будет «Failed to load DLL ../../../Engine/...»). "
             "Выберите источником корень сборки: папку, где рядом лежат Engine и папка проекта, или её архив.")
         notes.append("Unreal: нет папки Engine, игра не запустится")
-    dotnet_check(main, target, log)
+    runner = None
+    if os.name == "nt":
+        def runner(ps1):
+            try:
+                return run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ps1)],
+                           log, job=(info or {}).get("job"))
+            except OSError as e:
+                log(f"PowerShell не запустился: {e}")
+                return False
+    dotnet_check(main, target, log, runner=runner)
     sysinst = system_installers(app)
     if sysinst:
         log("Внутри App лежат установщики системных компонентов: " + ", ".join(sysinst)
@@ -3655,6 +3681,12 @@ def _portabilize(exe_path, out_root, log, mode, manual_exe, target_override, job
     if target.exists() and target_override is None:
         log(f"Папка уже есть: {target}")
         log("Удалите её, либо выберите режим 'Только Launch.bat'.")
+        return False
+
+    if DOTNET_INSTALLER_RE.match(exe.name):
+        log(f"{exe.name} - это установщик .NET, а не программа: делать его портативным не нужно. "
+            "Конвертируйте саму программу, которой нужен .NET: Portabilizer положит его в её папку "
+            "без прав администратора.")
         return False
 
     if target_override is None:
@@ -4257,7 +4289,7 @@ def portabilize(exe_path, out_root, log, mode="auto", manual_exe="", job=None, h
     info = {"set_target": (lambda p: history.update(rec["id"], target=p)) if rec
             else (lambda p: None), "chooser": chooser, "radical": bool(radical),
             "dx_prompt": dx_prompt, "shortcut_prompt": shortcut_prompt,
-            "av_prompt": av_prompt}
+            "av_prompt": av_prompt, "job": job}
     ok, status = False, "failed"
     try:
         if job:
@@ -4333,7 +4365,7 @@ def portabilize(exe_path, out_root, log, mode="auto", manual_exe="", job=None, h
 
 # ------------------------------------------------------------------ проверка новой версии
 
-APP_VERSION = "11.10"
+APP_VERSION = "11.11"
 UPDATE_URL = "https://api.github.com/repos/Vanyok-gh/Portabilizer/releases"
 
 
