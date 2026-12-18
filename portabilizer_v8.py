@@ -138,6 +138,7 @@ import pzp_pwfinder
 import pzp_multi
 import pzp_relic
 import pzp_sxs
+import pzp_physx
 import pzp_tga
 
 try:
@@ -2107,7 +2108,7 @@ SHOT_OPTIONS = {"png": False}      # создавать флаг конверт�
 INVOKER_LINE = 'rem exe requires admin: run without UAC prompt (RunAsInvoker)\r\nset "__COMPAT_LAYER=RunAsInvoker"\r\n'
 
 
-COMPAT_OPTIONS = {"nofso": False, "force_fsgame": False}   # отключить оптимизацию во весь экран (чёрный экран у старых игр на Windows 10/11)
+COMPAT_OPTIONS = {"nofso": False, "force_fsgame": False, "physx_local": False}   # отключить оптимизацию во весь экран (чёрный экран у старых игр на Windows 10/11)
 FSO_LAYER = "DISABLEDXMAXIMIZEDWINDOWEDMODE"
 
 
@@ -3337,6 +3338,12 @@ def finish(target: Path, app: Path, main: Path, log, info=None, direct_unreal=Tr
             notes.append(f"нет {name} {ver}")
     if needs_admin:
         notes.append("exe требует админа: Launch.bat идёт через RunAsInvoker")
+    if COMPAT_OPTIONS.get("physx_local"):
+        try:
+            if pzp_physx.apply(app, log):
+                notes.append("PhysX: PhysXCore.dll рядом с игрой, загрузчик исправлен (без админа)")
+        except Exception as e:  # noqa: необязательная доработка не должна ломать сборку
+            log(f"PhysX без админа не получилось: {e}")
     if COMPAT_OPTIONS.get("force_fsgame") and replace_fsgame(app, log):
         notes.append("fsgame.ltx заменён стандартным (App\\_appdata_)")
     if ensure_fsgame(app, log):
@@ -4365,7 +4372,7 @@ def portabilize(exe_path, out_root, log, mode="auto", manual_exe="", job=None, h
 
 # ------------------------------------------------------------------ проверка новой версии
 
-APP_VERSION = "11.11"
+APP_VERSION = "12.0"
 UPDATE_URL = "https://api.github.com/repos/Vanyok-gh/Portabilizer/releases"
 
 
@@ -5002,6 +5009,8 @@ def gui(_hook=None, start_radical=False):
     orow.add(ttk.Checkbutton(orow, text=tr("Сжать папку средствами NTFS"), variable=comp_var))
     fsg_var = tk.BooleanVar(value=bool(settings.get("force_fsgame", False)))
     orow.add(ttk.Checkbutton(orow, text=tr("X-Ray: заменить fsgame.ltx стандартным (если игра не стартует из-за путей)"), variable=fsg_var))
+    phx_var = tk.BooleanVar(value=bool(settings.get("physx_local", False)))
+    orow.add(ttk.Checkbutton(orow, text=tr("PhysX без админа (старые игры: положить PhysXCore.dll рядом, исправить physxloader.dll)"), variable=phx_var))
 
     hint = (tr("Файл: exe, msi, msix/appx, архив (rar, zip, 7z...). Главный exe - необязательно: "
             "имя (App.exe), путь внутри App или файл из папки App. "
@@ -5295,6 +5304,10 @@ def gui(_hook=None, start_radical=False):
         COMPAT_OPTIONS["force_fsgame"] = bool(fsg_var.get())
         if settings.get("force_fsgame", False) != COMPAT_OPTIONS["force_fsgame"]:
             settings["force_fsgame"] = COMPAT_OPTIONS["force_fsgame"]
+            save_settings(settings)
+        COMPAT_OPTIONS["physx_local"] = bool(phx_var.get())
+        if settings.get("physx_local", False) != COMPAT_OPTIONS["physx_local"]:
+            settings["physx_local"] = COMPAT_OPTIONS["physx_local"]
             save_settings(settings)
         COMPAT_OPTIONS["nofso"] = bool(fso_var.get())
         if settings.get("nofso", False) != COMPAT_OPTIONS["nofso"]:
@@ -6494,6 +6507,7 @@ def cli(argv):
         return 1
     COMPAT_OPTIONS["nofso"] = "nofso" in opts
     COMPAT_OPTIONS["force_fsgame"] = "force-fsgame" in opts
+    COMPAT_OPTIONS["physx_local"] = "physx-local" in opts
     log = make_logger(print)
     radical = "radical" in opts
     if radical and "yes" not in opts:
