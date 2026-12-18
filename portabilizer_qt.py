@@ -28,7 +28,8 @@ OPTIONS = (("tga_png", "Скриншоты игры: TGA в PNG после вы�
            ("nofso", "Отключить оптимизацию во весь экран (старые игры)"),
            ("slim_trim", "Убрать лишнее (установщики VC/DirectX, чужие Readme)"),
            ("slim_compress", "Сжать папку средствами NTFS"),
-           ("force_fsgame", "X-Ray: заменить fsgame.ltx стандартным (если игра не стартует из-за путей)"))
+           ("force_fsgame", "X-Ray: заменить fsgame.ltx стандартным (если игра не стартует из-за путей)"),
+           ("physx_local", "PhysX без админа (старые игры: положить PhysXCore.dll рядом, исправить physxloader.dll)"))
 MODES = (("Авто", "auto"), ("Только распаковка", "extract"), ("Только установка (в App)", "install"),
          ("Только Launch.bat", "launcher"))
 
@@ -631,6 +632,7 @@ class Window(QWidget):
         P.RUN_POLICY["value"] = s.get("run_policy", "auto")
         P.COMPAT_OPTIONS["nofso"] = bool(s.get("nofso"))
         P.COMPAT_OPTIONS["force_fsgame"] = bool(s.get("force_fsgame"))
+        P.COMPAT_OPTIONS["physx_local"] = bool(s.get("physx_local"))
         P.SHOT_OPTIONS["png"] = bool(s.get("tga_png"))
         P.SLIM_OPTIONS["trim"] = bool(s.get("slim_trim"))
         P.SLIM_OPTIONS["compress"] = bool(s.get("slim_compress"))
