@@ -139,6 +139,7 @@ import pzp_multi
 import pzp_relic
 import pzp_sxs
 import pzp_physx
+import pzp_java
 import pzp_tga
 
 try:
@@ -2029,6 +2030,8 @@ set "LOCALAPPDATA=%DATA%\AppData\Local"
 set "TEMP=%DATA%\Temp"
 set "TMP=%DATA%\Temp"
 if exist "%ROOT%dotnet\dotnet.exe" set "DOTNET_ROOT=%ROOT%dotnet"
+if exist "%ROOT%java\bin\java.exe" set "JAVA_HOME=%ROOT%java"
+if exist "%ROOT%java\bin\java.exe" set "PATH=%ROOT%java\bin;%PATH%"
 {invoker}if exist "%ROOT%Portable.ps1" (
   powershell -NoProfile -ExecutionPolicy Bypass -File "%ROOT%Portable.ps1" -Root "%ROOT:~0,-1%" -Dir "{dir_arg}" -Exe "App\{rel_exe}"
   goto :end
@@ -3375,6 +3378,10 @@ def finish(target: Path, app: Path, main: Path, log, info=None, direct_unreal=Tr
                 log(f"PowerShell не запустился: {e}")
                 return False
     dotnet_check(main, target, log, runner=runner)
+    try:
+        pzp_java.java_check(main, app, target, analyze_exe(main)["arch"], log, runner=runner)
+    except Exception as e:  # noqa: Java докачивается по возможности, сборку это не должно ломать
+        log(f"Проверка Java не удалась: {e}")
     sysinst = system_installers(app)
     if sysinst:
         log("Внутри App лежат установщики системных компонентов: " + ", ".join(sysinst)
@@ -4372,7 +4379,7 @@ def portabilize(exe_path, out_root, log, mode="auto", manual_exe="", job=None, h
 
 # ------------------------------------------------------------------ проверка новой версии
 
-APP_VERSION = "12.1"
+APP_VERSION = "12.2"
 UPDATE_URL = "https://api.github.com/repos/Vanyok-gh/Portabilizer/releases"
 
 
