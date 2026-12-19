@@ -2296,10 +2296,13 @@ RUNTIME_FAMILIES = (
     ("DirectX", DX_NAMES),
     ("Visual C++ 2015-2022", ("vcruntime140", "vcruntime140_1", "msvcp140", "msvcp140_1",
                               "msvcp140_2", "msvcp140_atomic_wait", "msvcp140_codecvt_ids",
-                              "concrt140", "vcomp140")),
-    ("Visual C++ 2013", ("msvcr120", "msvcp120", "vcomp120")),
-    ("Visual C++ 2012", ("msvcr110", "msvcp110", "vcomp110")),
-    ("Visual C++ 2010", ("msvcr100", "msvcp100", "vcomp100")),
+                              "concrt140", "vcomp140", "mfc140", "mfc140u", "mfcm140", "mfcm140u")),
+    ("Visual C++ 2013", ("msvcr120", "msvcp120", "vcomp120", "vcamp120", "vccorlib120",
+                         "mfc120", "mfc120u", "mfcm120", "mfcm120u")),
+    ("Visual C++ 2012", ("msvcr110", "msvcp110", "vcomp110", "mfc110", "mfc110u", "mfcm110",
+                         "mfcm110u", "atl110")),
+    ("Visual C++ 2010", ("msvcr100", "msvcp100", "vcomp100", "mfc100", "mfc100u", "mfcm100",
+                         "mfcm100u", "atl100")),
     ("OpenAL", ("openal32",)),
 )
 RUNTIME_NAMES = tuple(n for _, names in RUNTIME_FAMILIES for n in names)
@@ -4372,7 +4375,7 @@ def portabilize(exe_path, out_root, log, mode="auto", manual_exe="", job=None, h
 
 # ------------------------------------------------------------------ проверка новой версии
 
-APP_VERSION = "12.1"
+APP_VERSION = "12.3"
 UPDATE_URL = "https://api.github.com/repos/Vanyok-gh/Portabilizer/releases"
 
 
