@@ -28,6 +28,10 @@ FILE_INVALID = 0x8
 DESC_SIZE = 0x57                # размер записи файла в версиях 6+
 MAX_GROUPS = 71
 ZERO_MD5 = b"\0" * 16
+# файлы справки и оформления: игре не нужны, поэтому несовпавшая сумма MD5 (при верном размере) не считается
+# провалом всей распаковки. У дисков с такими файлами сумма в таблице бывает от другой версии файла.
+SOFT_EXT = frozenset((".db", ".htm", ".html", ".gif", ".jpg", ".jpeg", ".png", ".ico", ".txt", ".rtf", ".pdf",
+                      ".chm", ".hlp", ".url", ".css", ".inf"))
 
 
 class ISCError(Exception):
@@ -196,9 +200,11 @@ class Cabinet:
         """Внешние файлы диска, которых нет на месте (их данные не в кабинете)."""
         return [e for e in entries if e.loose and self.loose_path(e) is None]
 
-    def extract(self, e: Entry, dest: Path, progress=None, verify=True):
+    def extract(self, e: Entry, dest: Path, progress=None, verify=True, soft=False):
         """Записывает файл в dest. progress(байты) вызывается по ходу записи. MD5 проверяется всегда,
-        если он есть в таблице; при расхождении ISCError (недописанный файл удаляется)."""
+        если он есть в таблице; при расхождении ISCError (недописанный файл удаляется).
+        soft=True: у файлов справки и оформления (SOFT_EXT) несовпавший MD5 при верном размере не ошибка,
+        файл остаётся, а возвращается строка-предупреждение (иначе None)."""
         if e.flags & FILE_OBFUSCATED:
             raise ISCError(f"{e.relpath}: файл «затуманен» (FILE_OBFUSCATED), такие пока не поддерживаются")
         dest = Path(dest)
@@ -216,6 +222,8 @@ class Cabinet:
             if done != e.size:
                 raise ISCError(f"{e.relpath}: получено {done} байт вместо {e.size}")
             if verify and e.md5 != ZERO_MD5 and md5.digest() != e.md5:
+                if soft and os.path.splitext(e.name)[1].lower() in SOFT_EXT:
+                    return f"{e.relpath}: контрольная сумма MD5 не совпала, файл оставлен как есть (справка/оформление)"
                 raise ISCError(f"{e.relpath}: контрольная сумма MD5 не совпала (том повреждён?)")
         except BaseException:
             try:
@@ -426,7 +434,7 @@ def extract_game(cab: Cabinet, dest, language="en", log=print, progress=None, ca
         if cancelled and cancelled():
             raise ISCError("прервано")
 
-    errors, count, size = [], 0, 0
+    errors, count, size, soft_n = [], 0, 0, 0
     for g, d in cab.inferred.items():
         log(f"Группа {g}: файлы положены в папку {d} по структуре кабинета (предположение: скрипт установщика "
             f"зашифрован). Если игра не находит свои файлы, переложите их вручную.")
@@ -435,14 +443,19 @@ def extract_game(cab: Cabinet, dest, language="en", log=print, progress=None, ca
         + (", ".join(f"{n} ({c})" for n, c in skipped) or "нет"))
     for e, rel in files:
         try:
-            cab.extract(e, dest / rel, progress=tick)
+            warn = cab.extract(e, dest / rel, progress=tick, soft=True)
             count += 1
             size += e.size
+            if warn:
+                soft_n += 1
         except ISCError as err:
             if str(err) == "прервано":
                 raise
             errors.append(str(err))
             log("Ошибка: " + str(err))
+    if soft_n:
+        log(f"У {soft_n} файлов справки и оформления (Thumbs.db, htm, gif и т.п.) не сошёлся MD5: они оставлены как "
+            "есть, игре не нужны, это не ошибка распаковки.")
     if redist:
         for e, rel in redist:
             try:
