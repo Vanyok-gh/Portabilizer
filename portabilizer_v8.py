@@ -140,6 +140,7 @@ import pzp_relic
 import pzp_sxs
 import pzp_physx
 import pzp_java
+import pzp_squirrel
 import pzp_tga
 
 try:
@@ -315,6 +316,8 @@ def detect_type(exe: Path) -> str:
         return "nsis"
     if b"WiX" in blob or b"Wix Toolset" in blob:
         return "wix"
+    if suffix == ".exe" and pzp_squirrel.looks_like_squirrel(head):
+        return "squirrel"               # Setup.exe Squirrel.Windows: пакет приложения вшит в exe
     return "plain"
 
 
@@ -1303,6 +1306,8 @@ def extract(exe: Path, kind: str, out: Path, log, job=None) -> bool:
         return msi_admin_extract(exe, out, log, job)
     if kind == "installshield":
         return extract_installshield(exe, out, log, job)
+    if kind == "squirrel":
+        return pzp_squirrel.extract(exe, out, log)
     tool = find_tool("7z.exe", "7za.exe", "7z", "7zz")
     if not tool:
         log("Нужен 7z.exe: не найден ни рядом с программой, ни в установленном 7-Zip. "
