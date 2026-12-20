@@ -26,9 +26,12 @@ PACKS = (
     ("vc140", "Visual C++ 2015-2022",
      ("vcruntime140", "vcruntime140_1", "msvcp140", "msvcp140_1", "msvcp140_2",
       "msvcp140_atomic_wait", "msvcp140_codecvt_ids", "concrt140", "vcomp140")),
-    ("vc120", "Visual C++ 2013", ("msvcr120", "msvcp120", "vcomp120")),
-    ("vc110", "Visual C++ 2012", ("msvcr110", "msvcp110", "vcomp110")),
-    ("vc100", "Visual C++ 2010", ("msvcr100", "msvcp100", "vcomp100")),
+    ("vc120", "Visual C++ 2013", ("msvcr120", "msvcp120", "vcomp120", "vcamp120", "vccorlib120",
+                                  "mfc120", "mfc120u", "mfcm120", "mfcm120u")),
+    ("vc110", "Visual C++ 2012", ("msvcr110", "msvcp110", "vcomp110", "mfc110", "mfc110u",
+                                  "mfcm110", "mfcm110u", "atl110")),
+    ("vc100", "Visual C++ 2010", ("msvcr100", "msvcp100", "vcomp100", "mfc100", "mfc100u",
+                                  "mfcm100", "mfcm100u", "atl100")),
     ("openal", "OpenAL", ("openal32", "wrap_oal")),
 )
 MACHINE = {"x86": 0x014C, "x64": 0x8664}
@@ -106,13 +109,49 @@ def system_dirs(root: str, x86_dir=None, x64_dir=None) -> dict:
     return {"x64": d64, "x86": d32}
 
 
-def collect(dirs: dict, out: Path, dry_run=False, log=print) -> int:
+def bundle_dlls(exe: Path) -> dict:
+    """DLL из установщика Visual C++ Redistributable (burn-пакет с cab внутри) без запуска:
+    {(arch, имя.dll в нижнем регистре): байты}. В cab файлы названы F_CENTRAL_<имя>_<x86|x64>."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    import pzp_cab
+    found = {}
+
+    def scan(data, depth=0):
+        pos = 0
+        while True:
+            pos = data.find(b"MSCF\0\0\0\0", pos)
+            if pos < 0:
+                return
+            try:
+                files = pzp_cab.parse(data, pos)
+            except Exception:
+                files = []
+            for name, blob in files:
+                if blob[:4] == b"MSCF" and depth < 2:      # в burn-пакете cab лежат друг в друге
+                    scan(blob, depth + 1)
+                elif name.startswith("F_CENTRAL_") and pe_machine(blob):
+                    base, _, arch = name[len("F_CENTRAL_"):].rpartition("_")
+                    if MACHINE.get(arch) == pe_machine(blob):
+                        found[(arch, base.lower() + ".dll")] = blob
+            pos += 4
+
+    scan(Path(exe).read_bytes())
+    return found
+
+
+def collect(dirs: dict, out: Path, dry_run=False, log=print, extra=None) -> int:
+    extra = extra or {}
     made = 0
     for pack, title, names in PACKS:
         for arch in ("x86", "x64"):
             got, miss = {}, []
             for n in names:
                 p = dirs[arch] / (n + ".dll")
+                if (arch, n + ".dll") in extra:
+                    data = extra[(arch, n + ".dll")]
+                    got[n + ".dll"] = data
+                    log(f"  {title} {arch}: {n}.dll {len(data) // 1024} КБ (из установщика)")
+                    continue
                 if not p.is_file():
                     miss.append(n)
                     continue
@@ -144,12 +183,21 @@ def main(argv=None) -> int:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--x86-dir")
     ap.add_argument("--x64-dir")
+    ap.add_argument("--bundle", action="append", default=[],
+                    help="vcredist_x86.exe / vcredist_x64.exe: взять DLL прямо из установщика "
+                         "(без запуска, без прав администратора); можно указать несколько раз")
     a = ap.parse_args(argv)
+    extra = {}
+    for b in a.bundle:
+        extra.update(bundle_dlls(Path(b)))
     root = os.environ.get("SystemRoot", "")
+    if extra and not root:
+        a.x86_dir = a.x86_dir or os.devnull
+        a.x64_dir = a.x64_dir or os.devnull
     if not root and not (a.x86_dir and a.x64_dir):
         print("Не найдена папка Windows. Запустите на Windows или укажите --x86-dir и --x64-dir.")
         return 1
-    n = collect(system_dirs(root, a.x86_dir, a.x64_dir), Path(a.out), a.dry_run)
+    n = collect(system_dirs(root, a.x86_dir, a.x64_dir), Path(a.out), a.dry_run, extra=extra)
     print(f"\nГотово: наборов {n}." + (" Файлы не записаны (--dry-run)." if a.dry_run else
                                       f" Они лежат в {a.out}. Теперь запустите build.bat."))
     return 0 if n else 1
