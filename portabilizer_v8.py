@@ -34,6 +34,9 @@ Portabilizer v8.9 - превращает установщик, пакет или
     столько же, как в обычной версии. Командная строка: --radical --yes;
   - галочка «Отключить оптимизацию во весь экран» (командная строка: --nofso): Launch.bat задаёт
     для игры слой совместимости DISABLEDXMAXIMIZEDWINDOWEDMODE через __COMPAT_LAYER, реестр не меняется;
+  - галочка «Старая графика (dgVoodoo2)» (командная строка: --dgvoodoo): для 32-разрядных программ
+    на DirectDraw и Direct3D 8 создаётся dgVoodoo_fix.bat, он скачивает dgVoodoo2 с GitHub автора и
+    кладёт ddraw/d3dimm/d3d8.dll рядом с exe (без прав администратора; свои файлы сохраняются как *.orig);
   - игры на Unreal Engine: Launch.bat запускает ...-Shipping.exe напрямую (Launch_stub.bat -
     запуск через корневой exe); если в системе нет xinput1_3.dll (DirectX June 2010), создаётся
     DX_fix.bat: он кладёт нужные библиотеки рядом с игрой без прав администратора;
@@ -138,6 +141,7 @@ import pzp_pwfinder
 import pzp_multi
 import pzp_relic
 import pzp_sxs
+import pzp_dgvoodoo
 import pzp_physx
 import pzp_tga
 
@@ -2108,7 +2112,7 @@ SHOT_OPTIONS = {"png": False}      # создавать флаг конверт�
 INVOKER_LINE = 'rem exe requires admin: run without UAC prompt (RunAsInvoker)\r\nset "__COMPAT_LAYER=RunAsInvoker"\r\n'
 
 
-COMPAT_OPTIONS = {"nofso": False, "force_fsgame": False, "physx_local": False}   # отключить оптимизацию во весь экран (чёрный экран у старых игр на Windows 10/11)
+COMPAT_OPTIONS = {"nofso": False, "force_fsgame": False, "physx_local": False, "dgvoodoo": False}   # отключить оптимизацию во весь экран (чёрный экран у старых игр на Windows 10/11)
 FSO_LAYER = "DISABLEDXMAXIMIZEDWINDOWEDMODE"
 
 
@@ -3265,7 +3269,7 @@ def finish(target: Path, app: Path, main: Path, log, info=None, direct_unreal=Tr
         if hints.get("legacy_gfx") and not COMPAT_OPTIONS.get("nofso"):
             log("Подсказка: exe использует старую графику (DirectDraw/Direct3D 8). Если на Windows 10/11 экран "
                 "чернеет или мигает, включите «Отключить оптимизацию во весь экран» и запустите режим "
-                "«Только Launch.bat».")
+                "«Только Launch.bat». Если не помогло, включите «Старая графика (dgVoodoo2)».")
         if hints["disc_check"]:
             log("Подсказка: exe проверяет диск (GetVolumeInformation/GetDriveType). Если игра просит диск, "
                 "соберите образ диска во вкладке ISO (метка тома как у диска) и положите его в папку Discs.")
@@ -3347,6 +3351,12 @@ def finish(target: Path, app: Path, main: Path, log, info=None, direct_unreal=Tr
                 notes.append("PhysX: PhysXCore.dll рядом с игрой, загрузчик исправлен (без админа)")
         except Exception as e:  # noqa: необязательная доработка не должна ломать сборку
             log(f"PhysX без админа не получилось: {e}")
+    if COMPAT_OPTIONS.get("dgvoodoo"):
+        try:
+            if pzp_dgvoodoo.write_fix(target, launch, log, analyze_exe(launch)["arch"]):
+                notes.append("dgVoodoo2: запустите dgVoodoo_fix.bat")
+        except Exception as e:  # noqa: необязательная доработка не должна ломать сборку
+            log(f"dgVoodoo2 не получилось: {e}")
     if COMPAT_OPTIONS.get("force_fsgame") and replace_fsgame(app, log):
         notes.append("fsgame.ltx заменён стандартным (App\\_appdata_)")
     if ensure_fsgame(app, log):
@@ -4375,7 +4385,7 @@ def portabilize(exe_path, out_root, log, mode="auto", manual_exe="", job=None, h
 
 # ------------------------------------------------------------------ проверка новой версии
 
-APP_VERSION = "12.3"
+APP_VERSION = "12.4"
 UPDATE_URL = "https://api.github.com/repos/Vanyok-gh/Portabilizer/releases"
 
 
@@ -5013,6 +5023,8 @@ def gui(_hook=None, start_radical=False):
     fsg_var = tk.BooleanVar(value=bool(settings.get("force_fsgame", False)))
     orow.add(ttk.Checkbutton(orow, text=tr("X-Ray: заменить fsgame.ltx стандартным (если игра не стартует из-за путей)"), variable=fsg_var))
     phx_var = tk.BooleanVar(value=bool(settings.get("physx_local", False)))
+    dgv_var = tk.BooleanVar(value=bool(settings.get("dgvoodoo", False)))
+    orow.add(ttk.Checkbutton(orow, text=tr("Старая графика (dgVoodoo2: DirectDraw и Direct3D 8, скачивается с GitHub)"), variable=dgv_var))
     orow.add(ttk.Checkbutton(orow, text=tr("PhysX без админа (старые игры: положить PhysXCore.dll рядом, исправить physxloader.dll)"), variable=phx_var))
 
     hint = (tr("Файл: exe, msi, msix/appx, архив (rar, zip, 7z...). Главный exe - необязательно: "
@@ -5307,6 +5319,10 @@ def gui(_hook=None, start_radical=False):
         COMPAT_OPTIONS["force_fsgame"] = bool(fsg_var.get())
         if settings.get("force_fsgame", False) != COMPAT_OPTIONS["force_fsgame"]:
             settings["force_fsgame"] = COMPAT_OPTIONS["force_fsgame"]
+            save_settings(settings)
+        COMPAT_OPTIONS["dgvoodoo"] = bool(dgv_var.get())
+        if settings.get("dgvoodoo", False) != COMPAT_OPTIONS["dgvoodoo"]:
+            settings["dgvoodoo"] = COMPAT_OPTIONS["dgvoodoo"]
             save_settings(settings)
         COMPAT_OPTIONS["physx_local"] = bool(phx_var.get())
         if settings.get("physx_local", False) != COMPAT_OPTIONS["physx_local"]:
@@ -6511,6 +6527,7 @@ def cli(argv):
     COMPAT_OPTIONS["nofso"] = "nofso" in opts
     COMPAT_OPTIONS["force_fsgame"] = "force-fsgame" in opts
     COMPAT_OPTIONS["physx_local"] = "physx-local" in opts
+    COMPAT_OPTIONS["dgvoodoo"] = "dgvoodoo" in opts
     log = make_logger(print)
     radical = "radical" in opts
     if radical and "yes" not in opts:
